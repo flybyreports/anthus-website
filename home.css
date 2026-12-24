@@ -402,3 +402,7 @@ html { scroll-padding-top: 80px; }
 .gear { background: radial-gradient(ellipse 42% 62% at 31% 50%, #EDE3DA 0%, #EAE0D7 45%, #E7DDD4 80%); }
 @media (max-width: 860px) { .gear { background: radial-gradient(ellipse 80% 30% at 50% 22%, #EDE3DA 0%, #EAE0D7 45%, #E7DDD4 80%); } }
 .dlg-mark { width: 48px; height: 48px; border-radius: 12px; }
+/* Cutout pencils: no mask or glow needed; the band uses the site's warm tone */
+.gear { background: var(--band); color: var(--fg); }
+.gear-img img { -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 860px) { .gear { background: var(--band); } }
