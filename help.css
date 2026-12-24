@@ -1,0 +1,99 @@
+/* Help page (13 December 2026). Builds on home.css: same colors, type, 12-column grid (1072px, 32px gutters). */
+.hp-top { width: min(1072px, 100% - 48px); margin: 0 auto; padding: 28px 0 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.hp-top .brand { margin: 0; }
+.hp-top nav { display: flex; gap: 18px; font-size: 15px; }
+.hp-top nav a { color: var(--fg); text-decoration: none; font-weight: 500; }
+.hp-top nav a:hover { color: var(--brand); }
+
+.hp-hero { width: min(1072px, 100% - 48px); margin: 0 auto; padding: 48px 0 32px; }
+.hp-hero h1 { font-size: 44px; max-width: 18ch; }
+.hp-hero .lead { font-size: 19px; color: var(--muted); max-width: 60ch; margin: 0 0 22px; }
+.hp-avail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 28px; }
+.hp-avail .btn { min-height: 48px; }
+.hp-avail p { margin: 0; color: var(--muted); font-size: 15px; }
+.hp-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hp-toc a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 15px; font-weight: 500; }
+.hp-toc a:hover { background: var(--soft); color: var(--on-soft); }
+
+/* Quick start: five steps beside a phone */
+.hp-quick { background: var(--card); padding: 48px 0; margin: 8px 0 0; }
+.hp-quick-in { width: min(1072px, 100% - 48px); margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
+.hp-quick-text { grid-column: span 7; }
+.hp-quick .phone { grid-column: 9 / span 3; }
+.hp-quick h2 { font-size: 28px; line-height: 1.2; font-weight: 500; margin: 0 0 6px; }
+.hp-quick .sub { color: var(--muted); margin: 0 0 22px; }
+.hp-steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 16px; }
+.hp-steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; }
+.hp-steps li::before { content: counter(s); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-weight: 500; }
+.hp-steps b { display: block; font-weight: 500; font-size: 17px; }
+.hp-steps span { color: var(--muted); font-size: 15.5px; }
+.hp-quick .bezel { border-radius: 40px; padding: 8px; }
+.hp-quick .bezel img { border-radius: 32px; }
+.hp-quick .bezel::before { top: 16px; width: 70px; height: 20px; }
+
+/* Topic sections: heading on the left (4 columns), detail on the right (8 columns) */
+.hp-sec { width: min(1072px, 100% - 48px); margin: 0 auto; padding: 44px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+.hp-quick + .hp-sec { border-top: 0; }
+.hp-sec > header { grid-column: span 4; }
+.hp-sec > .hp-body { grid-column: span 8; }
+.hp-sec .eyebrow { margin-top: 0; }
+.hp-sec h2 { font-size: 28px; line-height: 1.2; font-weight: 500; margin: 0 0 8px; }
+.hp-sec header p { color: var(--muted); margin: 0; }
+.hp-body h3 { font-size: 18px; font-weight: 500; margin: 26px 0 6px; }
+.hp-body h3:first-child { margin-top: 0; }
+.hp-body p, .hp-body li { color: var(--muted); font-size: 16px; }
+.hp-body p { margin: 0 0 10px; }
+.hp-body ol, .hp-body ul { margin: 0 0 12px; padding-left: 1.3em; }
+.hp-body li { margin: 0 0 6px; }
+.hp-body b { color: var(--fg); font-weight: 500; }
+.hp-path { font-weight: 500; color: var(--fg); background: var(--card); border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+.hp-tip { margin: 16px 0 0; padding: 14px 16px; background: var(--card); border-radius: 14px; font-size: 15px; color: var(--fg); }
+.hp-tip b { color: var(--brand); }
+.hp-shot { float: right; width: 190px; margin: 0 0 16px 28px; }
+.hp-shot .bezel { border-radius: 30px; padding: 6px; }
+.hp-shot .bezel img { border-radius: 25px; }
+.hp-shot .bezel::before { top: 12px; width: 52px; height: 15px; }
+.hp-shot figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 8px; }
+.hp-body::after { content: ""; display: block; clear: both; }
+
+/* Plans table */
+.hp-plans { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 15.5px; }
+.hp-plans th, .hp-plans td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+.hp-plans th { font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--fg); }
+.hp-plans td:first-child { font-weight: 500; color: var(--fg); }
+
+/* Questions */
+.hp-faq details { border-bottom: 1px solid var(--line); }
+.hp-faq details:first-child { border-top: 2px solid var(--fg); }
+.hp-faq summary { cursor: pointer; list-style: none; padding: 16px 36px 16px 0; font-size: 17px; font-weight: 500; position: relative; min-height: 24px; }
+.hp-faq summary::-webkit-details-marker { display: none; }
+.hp-faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; font-size: 24px; font-weight: 400; color: var(--brand); }
+.hp-faq details[open] summary::after { content: "–"; }
+.hp-faq details p { margin: 0 0 16px; }
+
+/* Still stuck */
+.hp-help { width: min(1072px, 100% - 48px); margin: 0 auto 8px; padding: 32px; border-radius: 24px; background: var(--brand); color: var(--on-brand); display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.hp-help h2 { font-size: 26px; font-weight: 500; margin: 0 0 4px; }
+.hp-help p { margin: 0; opacity: .9; }
+.hp-help a.btn { background: var(--on-brand); color: var(--brand); }
+
+@media (max-width: 900px) {
+  .hp-quick-text { grid-column: span 8; } .hp-quick .phone { grid-column: span 4; }
+  .hp-sec > header, .hp-sec > .hp-body { grid-column: 1 / -1; }
+  .hp-sec { gap: 16px; }
+}
+@media (max-width: 700px) {
+  .hp-top, .hp-hero, .hp-quick-in, .hp-sec, .hp-help { width: calc(100% - 32px); }
+  .hp-top nav { gap: 14px; font-size: 14px; }
+  .hp-hero { padding: 32px 0 24px; } .hp-hero h1 { font-size: 34px; }
+  .hp-quick { padding: 36px 0; }
+  .hp-quick-text, .hp-quick .phone { grid-column: 1 / -1; }
+  .hp-quick .phone { max-width: 220px; margin: 0 auto; }
+  .hp-sec { padding: 32px 0; }
+  .hp-shot { float: none; width: 180px; margin: 0 auto 18px; }
+  .hp-help { padding: 24px; }
+  .hp-plans { font-size: 14.5px; }
+}
+
+.brand .wm { height: 22px; width: auto; display: block; }
+.brand { color: var(--fg); text-decoration: none; }

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /cloud/
+
+Sitemap: https://anthusapp.com/sitemap.xml
