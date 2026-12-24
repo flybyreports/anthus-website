@@ -382,3 +382,22 @@ html { scroll-padding-top: 80px; }
 .brandfoot footer a:hover { color: #FBC403; }
 @media (prefers-color-scheme: dark) { .brandfoot { background: #000; } }
 @media (max-width: 700px) { .brandfoot { padding-top: 48px; } .brandfoot footer { margin-top: 32px; } }
+.brandfoot { position: relative; }
+.brandfoot .bf-canvas { display: none; margin: 0 auto; touch-action: pan-y; }
+.brandfoot .bf-wrap { position: relative; width: min(1400px, 100% - 32px); margin: 0 auto; }
+.brandfoot .bf-wrap .bf-mark { width: 100%; }
+.brandfoot .bf-wrap .bf-canvas { position: absolute; left: 0; top: 0; }
+/* Pencils sit on the band itself: band matches the photo's stone backdrop, no frame, soft edges */
+.gear { background: #E7DDD4; color: #151515; }
+.gear-img img { border-radius: 0; box-shadow: none; background: none;
+  -webkit-mask-image: radial-gradient(ellipse 98% 92% at 50% 50%, #000 72%, transparent 100%);
+          mask-image: radial-gradient(ellipse 98% 92% at 50% 50%, #000 72%, transparent 100%); }
+.gear-img figcaption { color: #6B635C; text-align: center; margin-top: 0; }
+.gear-copy > p, .gear .small, .gear .vmail .opt-note, .gear-prices span { color: #5E5750; }
+.gear-copy h2, .gear .vmail { color: #151515; }
+.gear-prices li { background: rgba(255,255,255,.72); box-shadow: 0 0 0 1px rgba(21,21,21,.06); }
+.gear .vmail input { background: #fff; border-color: #B9AFA6; color: #151515; }
+.gear button { background: #151515; color: #fff; }
+#gear-note.good { color: #151515; }
+.gear { background: radial-gradient(ellipse 42% 62% at 31% 50%, #EDE3DA 0%, #EAE0D7 45%, #E7DDD4 80%); }
+@media (max-width: 860px) { .gear { background: radial-gradient(ellipse 80% 30% at 50% 22%, #EDE3DA 0%, #EAE0D7 45%, #E7DDD4 80%); } }
