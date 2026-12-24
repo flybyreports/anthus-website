@@ -406,3 +406,4 @@ html { scroll-padding-top: 80px; }
 .gear { background: var(--band); color: var(--fg); }
 .gear-img img { -webkit-mask-image: none; mask-image: none; }
 @media (max-width: 860px) { .gear { background: var(--band); } }
+.gear .eyebrow { border-radius: 4px; padding: 4px 8px; }
