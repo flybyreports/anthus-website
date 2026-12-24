@@ -350,3 +350,21 @@ html { scroll-padding-top: 80px; }
 .plan, .vopt { border-color: var(--line); }
 .sample { background: var(--band); }
 .steps .n { background: var(--gold); color: var(--on-gold); }
+
+/* Anthus gear (coming soon): a warm band, image left, copy right */
+.gear { background: var(--band); padding: 64px max(24px, calc((100% - 1072px) / 2)); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.gear-img { margin: 0; }
+.gear-img img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: var(--lift), 0 24px 60px rgba(21, 21, 21, .10); background: var(--card); }
+.gear-img figcaption { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.gear-copy h2 { font-size: 36px; line-height: 1.1; font-weight: 500; letter-spacing: -.01em; margin: 0 0 12px; }
+.gear-copy > p { color: var(--muted); margin: 0 0 24px; font-size: 17px; max-width: 40ch; }
+.gear .eyebrow { display: inline-block; background: var(--gold); color: var(--on-gold); padding: 4px 10px; border-radius: 999px; margin: 0 0 14px; }
+.gear form { display: grid; gap: 12px; }
+.gear .vmail input { background: var(--card); }
+.gear button { justify-self: start; background: var(--brand); color: var(--on-brand); border: 0; border-radius: 999px; padding: 0 26px; min-height: 48px; font: inherit; font-weight: 500; cursor: pointer; }
+.gear button[disabled] { opacity: .6; }
+.gear .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+#gear-note { margin: 0; min-height: 1.4em; font-size: 14.5px; }
+#gear-note.good { color: var(--brand); } #gear-note.bad { color: #b3261e; }
+@media (prefers-color-scheme: dark) { #gear-note.bad { color: #ffb4ab; } }
+@media (max-width: 860px) { .gear { grid-template-columns: 1fr; gap: 28px; padding: 48px 16px; } .gear-copy h2 { font-size: 29px; } }

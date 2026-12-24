@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=14"><link rel="canonical" href="https://anthusapp.com/">
+<link rel="stylesheet" href="home.css?v=15"><link rel="canonical" href="https://anthusapp.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
 <meta property="og:title" content="Anthus: job site photos and reports">
@@ -207,6 +207,24 @@
 </section>
 
 
+<section class="gear" id="gear" aria-labelledby="gear-h">
+  <figure class="gear-img">
+    <img src="field-pencil.jpg" width="1600" height="800" alt="Two yellow Anthus Field Pencils, a stylus for phones and tablets, in two lengths" loading="lazy">
+    <figcaption>Design preview</figcaption>
+  </figure>
+  <div class="gear-copy">
+    <p class="eyebrow">Coming soon</p>
+    <h2 id="gear-h">Anthus Field Pencil</h2>
+    <p>A carpenter-style stylus for your phone or tablet, made for the job site and the truck.</p>
+    <form id="gear-form" novalidate>
+      <label class="vmail">Email <span class="opt-note">(we'll tell you when it's available, nothing else)</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Tell me when it's ready</button>
+      <p id="gear-note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
 <section class="vote" id="next" aria-labelledby="vote-h">
   <div class="vote-head">
     <p class="eyebrow">What's next</p>
@@ -345,6 +363,24 @@
     </div>
   </div>
 </dialog>
+<script>
+(function () {
+  var form = document.getElementById('gear-form'), note = document.getElementById('gear-note');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.elements.email.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(email)) { note.className = 'bad'; note.textContent = 'Please enter your email.'; form.elements.email.focus(); return; }
+    var button = form.querySelector('button'); button.disabled = true; note.className = ''; note.textContent = 'Sending…';
+    var body = { name: 'Field Pencil', email: email, company: '', kind: 'vote', website: form.elements.website.value, message: 'Field Pencil: wants a note when it is available' };
+    fetch('https://flyby-team.boogli.workers.dev/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || ''); }); })
+      .then(function () { form.reset(); note.className = 'good'; note.textContent = 'Thanks! We\'ll let you know when it\'s ready.'; })
+      .catch(function (err) { note.className = 'bad'; note.textContent = (err && err.message) || 'That didn\'t send. Please try again, or email anthusapp@gmail.com.'; })
+      .then(function () { button.disabled = false; });
+  });
+})();
+</script>
 <script>
 (function () {
   var form = document.getElementById('vote-form'), note = document.getElementById('vote-note');
