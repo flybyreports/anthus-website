@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Shared job · Anthus</title>
+<style>
+:root{--ink:#1c1b22;--soft:#6b6877;--line:#e6e3ee;--bg:#f7f6fb;--card:#fff;--brand:#5b3fd6;--ok:#16794a;--okbg:#e5f5ec}
+@media (prefers-color-scheme:dark){:root{--ink:#f1eff8;--soft:#a9a5b8;--line:#34313f;--bg:#14131a;--card:#1e1c27;--brand:#a895ff;--ok:#6fd6a2;--okbg:#17352a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 56px}header{margin-bottom:20px}.co{color:var(--brand);font-weight:600;font-size:14px;letter-spacing:.02em}
+h1{font-size:26px;line-height:1.2;margin:4px 0 4px}h2{font-size:20px;margin:0 0 2px}h3{font-size:16px;margin:18px 0 6px}.soft{color:var(--soft);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--line);color:var(--soft);margin-top:8px}
+.pill.ok{background:var(--okbg);color:var(--ok)}p{margin:8px 0;white-space:pre-wrap}ul{margin:8px 0;padding-left:22px}
+figure{margin:14px 0}figure img,figure video{width:100%;height:auto;border-radius:10px;display:block;background:var(--line)}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}.grid a{display:block}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+a{color:var(--brand)}.btn{display:inline-block;margin-top:12px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
+.view{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:10;cursor:zoom-out}.view img{max-width:100%;max-height:100%;object-fit:contain}
+.view button{position:absolute;top:12px;right:12px;font:600 15px/1 inherit;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
+/* Client approval: only drawn when the service says the company asked. Body size, h3 for the heading, the page's own colors. */
+.approve{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.approve h3{margin:0 0 4px}.approve p{margin:6px 0}
+.approve label{display:block;font-weight:600;margin:14px 0 6px}
+.approve input{display:block;width:100%;max-width:420px;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px}
+.approve button{display:block;width:100%;max-width:420px;min-height:48px;margin-top:14px;padding:10px 18px;font:inherit;font-weight:600;color:var(--card);background:var(--brand);border:0;border-radius:10px;cursor:pointer}
+.approve button:disabled{opacity:.6;cursor:progress}
+.approve input:focus-visible,.approve button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.err{color:var(--ink);font-weight:600;border-left:4px solid var(--ink);padding-left:10px}
+.done{margin:0;padding:12px 14px;border-radius:10px;background:var(--okbg);color:var(--ok);font-weight:600}.done.old{background:var(--line);color:var(--ink)}.done span{display:block;font-weight:400;margin-top:4px}.done[tabindex]:focus{outline:none}
+/* Payment request: only drawn when the service sends `payment`. Sits outside the reports. */
+/* "Report this page": at the foot of every payment page. */
+.report{margin-top:28px;text-align:center;font-size:14px}.report summary{display:inline-block;color:var(--soft);text-decoration:underline;cursor:pointer;min-height:44px;line-height:44px;padding:0 8px}
+.report form,.report .done{text-align:left;max-width:460px;margin:8px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.report fieldset{border:0;margin:0;padding:0}.report legend{font-weight:600;margin-bottom:6px;font-size:16px}.report label{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:16px}
+.report input[type=radio]{width:20px;height:20px;margin:2px 0 0;flex:none}.report .email{display:block;margin-top:14px}.report .email span{display:block;font-weight:600;margin-bottom:6px}
+.report input[type=email]{display:block;width:100%;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px}
+.report button{display:block;width:100%;min-height:48px;margin-top:14px;padding:10px 18px;font:inherit;font-weight:600;color:var(--ink);background:var(--line);border:0;border-radius:10px;cursor:pointer}.report button:disabled{opacity:.6;cursor:progress}
+.report summary:focus-visible,.report input:focus-visible,.report button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.report .done{color:var(--ok);background:var(--okbg);border-color:var(--okbg);font-weight:600;font-size:16px}.report .done span{display:block;font-weight:400;margin-top:4px}
+.payarea .amt{font-size:34px;font-weight:700;line-height:1.2;margin:6px 0 2px}.payarea h3{margin:18px 0 4px}
+.payarea .done{margin:12px 0 0;white-space:normal}
+.paybtn{display:block;width:100%;max-width:420px;min-height:48px;margin-top:14px;padding:12px 18px;text-align:center;font-weight:600;text-decoration:none;color:var(--card);background:var(--brand);border-radius:10px}
+.paybtn:focus-visible,.jump:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.jump{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:52px;padding:8px 16px;margin:12px 0 0;font:inherit;font-weight:600;color:var(--brand);text-align:left;cursor:pointer}.jump span{color:var(--ink);font-weight:400}
+footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
+/* A company's own report colour (sent by the service as `look`, only when the company chose one).
+   Words and links use the darkened --look-ink, which is tuned for white, so it is used in light mode only;
+   in dark mode words keep the page's own light purple. Filled areas use the colour itself with the text colour sent for it. */
+:root.look{--brand:var(--look-ink)}
+@media (prefers-color-scheme:dark){:root.look{--brand:#a895ff}}
+.look .btn{background:var(--look-fill);color:var(--look-on-fill);border-color:var(--look-fill)}
+.look .paybtn{background:var(--look-fill);color:var(--look-on-fill)}
+</style></head>
+<body><main id="page"><p class="soft" id="wait">Loading…</p></main>
+<noscript><main><h1>This page needs JavaScript</h1><p class="soft">Turn JavaScript on in your browser to see the shared job.</p></main></noscript>
+<script>
+// A client link: the code after the # names one shared job, or one payment request. The same file is served at
+// anthusapp.com/cloud/ (job links) and anthusapp.com/pay/ (payment links). The job is fetched from the Anthus service and drawn here.
+// Everything is put on the page as text, never as HTML, so nothing typed into a report can run as code.
+(function () {
+  var API = "https://flyby-team.boogli.workers.dev";
+  // A copy of this page running on a developer's own machine can be pointed at a test service.
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") API = new URLSearchParams(location.search).get("api") || API;
+  var page = document.getElementById("page");
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
+  function show() { page.textContent = ""; for (var i = 0; i < arguments.length; i++) if (arguments[i]) page.appendChild(arguments[i]); page.appendChild(el("footer", "", "Shared with Anthus")); }
+  function unavailable() {
+    document.title = "Link not available · Anthus";
+    show(add(el("header"), el("h1", "", "This link isn't available"), el("p", "soft", "It may have been switched off. Ask the company that sent it for a new one.")));
+  }
+  // Full-size photos open over the page, and PDFs are fetched and opened from here, so the address bar keeps this site's address.
+  function enlarge(link, url, alt) {
+    link.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var v = el("div", "view"), i = el("img"), b = el("button", "", "Close");
+      i.src = url; i.alt = alt || "Job photo"; b.type = "button";
+      function close() { v.remove(); document.removeEventListener("keydown", key); }
+      function key(e) { if (e.key === "Escape") close(); }
+      v.addEventListener("click", close); document.addEventListener("keydown", key);
+      add(v, i, b); document.body.appendChild(v); b.focus();
+    });
+  }
+  function openPdf(link, url) {
+    link.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      if (link.dataset.busy) return;
+      link.dataset.busy = "1"; var label = link.textContent; link.textContent = "Opening…";
+      fetch(url, { referrerPolicy: "no-referrer" })
+        .then(function (r) { if (!r.ok) throw new Error("gone"); return r.blob(); })
+        .then(function (b) { location.assign(URL.createObjectURL(new Blob([b], { type: "application/pdf" }))); })
+        .catch(function () { location.assign(url); })
+        .then(function () { setTimeout(function () { link.textContent = label; delete link.dataset.busy; }, 1500); });
+    });
+  }
+  function media(p) {
+    if (!p) return null;
+    var f = el("figure"), m;
+    if (p.video) { m = el("video"); m.controls = true; m.preload = "metadata"; m.src = p.url; f.appendChild(m); }
+    else { m = el("img"); m.loading = "lazy"; m.alt = p.caption || "Job photo"; m.src = p.url; var a = el("a"); a.href = p.url; a.appendChild(m); enlarge(a, p.url, p.caption); f.appendChild(a); }
+    if (p.caption) f.appendChild(el("figcaption", "", p.caption));
+    return f;
+  }
+  function report(r) {
+    var c = el("section", "card");
+    add(c, el("h2", "", r.title), el("div", "soft", [r.type, r.date].filter(Boolean).join(" · ")));
+    if (r.signoff) c.appendChild(el("span", "pill ok", "Signed off by " + r.signoff.name + (r.signoff.role ? ", " + r.signoff.role : "") + " on " + r.signoff.date));
+    else if (r.awaitingSignoff) c.appendChild(el("span", "pill", "Waiting for sign-off"));
+    r.sections.forEach(function (s) {
+      if (s.kind === "heading") c.appendChild(el("h3", "", s.text));
+      else if (s.kind === "bullets") { var ul = el("ul"); s.items.forEach(function (i) { ul.appendChild(el("li", "", i)); }); c.appendChild(ul); }
+      else if (s.kind === "photo") { var m = media(s.photo); if (m) c.appendChild(m); }
+      else if (s.text) c.appendChild(el("p", "", s.text));
+    });
+    // A draft shown for approval has no PDF yet.
+    if (r.pdf) { var pdf = el("a", "btn", "Open the PDF"); pdf.href = r.pdf; openPdf(pdf, r.pdf); c.appendChild(pdf); }
+    return c;
+  }
+  // ---- Client approval ----
+  // Only when the service sends `approval` (the company asked on this link). Without it the page is exactly as before.
+  // The name the client types is only ever set as text. The form only ever posts back to the Anthus service itself.
+  function when(ms) {
+    var t = new Date(Number(ms));
+    return isNaN(t) ? "" : t.toLocaleString("en-US", { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+  }
+  function approvedBox(a, gone) {
+    var box = el("p", "done", "Approved by " + (a.name || "") + " on " + when(a.at)); box.setAttribute("role", "status");
+    if (a.state === "approved_earlier_version") {
+      box.className = "done old";
+      box.appendChild(el("span", "", "This approval was for an earlier version of this report. " + (gone ? "That report is no longer shown on this page." : "The report has changed since then.")));
+    }
+    return box;
+  }
+  function approvalArea(a, note, gone) {
+    var area = el("div", "approve"); area.id = "approval";
+    if (a.state === "approved" || a.state === "approved_earlier_version") return add(area, approvedBox(a, gone));
+    if (a.state !== "asked") return null;
+    var title = el("h3", "", "Approve this report"); title.id = "approve-title";
+    var earlier = a.earlier && a.earlier.name ? el("p", "", a.earlier.name + " approved an earlier version of this report on " + when(a.earlier.at) + ". It has changed since then.") : null;
+    var means = el("p", "", a.means || "Approving tells the company that sent this link you have read this report and accept it."); means.id = "approve-means";
+    var err = el("p", "err"); err.id = "approve-error"; err.setAttribute("role", "alert"); err.hidden = true;
+    var form = el("form"); form.noValidate = true; form.setAttribute("aria-labelledby", "approve-title");
+    var label = el("label", "", "Your full name"); label.htmlFor = "approve-name";
+    var input = el("input"); input.type = "text"; input.id = "approve-name"; input.name = "name"; input.required = true; input.maxLength = 80;
+    input.autocomplete = "name"; input.setAttribute("autocapitalize", "words"); input.spellcheck = false; input.setAttribute("aria-describedby", "approve-means");
+    var button = el("button", "", "Approve"); button.type = "submit";
+    add(form, label, input, button);
+    add(area, title, earlier, means, err, form);
+    function problem(text, onField) {
+      err.textContent = text; err.hidden = false;
+      if (onField) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", "approve-error approve-means"); input.focus(); }
+    }
+    function clear() { err.hidden = true; err.textContent = ""; input.removeAttribute("aria-invalid"); input.setAttribute("aria-describedby", "approve-means"); }
+    if (note && note.error) problem(note.error, false);
+    input.addEventListener("input", function () { if (input.getAttribute("aria-invalid")) clear(); });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (button.disabled) return;
+      var name = input.value.trim();
+      if (!name) return problem("Enter your name to approve this report.", true);
+      if (typeof a.approveUrl !== "string" || a.approveUrl.indexOf(API + "/") !== 0) return problem("Approving isn't available on this link right now.", false);
+      clear(); button.disabled = true; form.setAttribute("aria-busy", "true");
+      fetch(a.approveUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, version: a.version }), referrerPolicy: "no-referrer" })
+        .then(function (r) {
+          if (r.status === 404) return unavailable();
+          return r.json().catch(function () { return {}; }).then(function (b) {
+            var text = b && typeof b.error === "string" && b.error ? b.error : "Something went wrong. Try again.";
+            if (r.ok && b && b.approval) { var done = approvalArea(b.approval); if (done) { area.replaceWith(done); done.firstChild.setAttribute("tabindex", "-1"); done.firstChild.focus(); } return; }
+            if (r.status === 409 && b && b.code === "report_changed") return load({ error: text });
+            button.disabled = false; form.removeAttribute("aria-busy");
+            problem(text, r.status === 400);
+          });
+        })
+        .catch(function () { button.disabled = false; form.removeAttribute("aria-busy"); problem("Couldn't reach Anthus. Check your connection and try again.", false); });
+    });
+    return area;
+  }
+  // The company's report colour, if it chose one. Each value must be exactly six hex digits, and is only ever set as a
+  // CSS variable. Anything else is ignored and the page keeps its own purple.
+  function look(l) {
+    var hex = /^[0-9A-Fa-f]{6}$/;
+    if (!l || typeof l !== "object") return;
+    if (typeof l.ink !== "string" || typeof l.colour !== "string" || typeof l.textOn !== "string") return;
+    if (!hex.test(l.ink) || !hex.test(l.colour) || !hex.test(l.textOn)) return;
+    var s = document.documentElement.style;
+    s.setProperty("--look-ink", "#" + l.ink); s.setProperty("--look-fill", "#" + l.colour); s.setProperty("--look-on-fill", "#" + l.textOn);
+    document.documentElement.classList.add("look");
+  }
+  // ---- Payment request ----
+  // Only when the service sends `payment`. Amounts are whole cents. The page takes no input about payment and never says a
+  // payment happened online; "Pay online" opens the company's own page, whose address is checked again here.
+  function money(c) { c = typeof c === "number" && isFinite(c) && c > 0 ? Math.floor(c) : 0; return "$" + ((c - c % 100) / 100).toLocaleString("en-US") + "." + String(c % 100).padStart(2, "0"); }
+  function payTo(l) {
+    if (!l || typeof l.url !== "string" || /[\s"'<>\\`]/.test(l.url) || !/^https:\/\/[^\/?#@]+([\/?#]|$)/i.test(l.url)) return null;
+    var u; try { u = new URL(l.url); } catch (e) { return null; }
+    if (u.protocol !== "https:" || u.username || u.password || !/^[a-z0-9.-]+\.[a-z0-9-]{2,}$/i.test(u.hostname)) return null;
+    return { href: u.href, host: u.host };
+  }
+  var WAYS = { check: "check", cash: "cash", card: "card", bank: "bank transfer" };
+  function payDay(d) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
+    return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }) : "";
+  }
+  function paymentArea(p, company) {
+    var paid = p.state === "paid", c = el("section", "card payarea"), h = el("h2", "", paid ? "Payment complete" : "Payment request");
+    c.id = "payment"; h.id = "payment-title"; c.setAttribute("aria-labelledby", "payment-title");
+    add(c, h, el("div", "amt", money(paid ? p.amountCents : p.leftCents)), p.what ? el("p", "", p.what) : null);
+    if (paid) {
+      var done = el("p", "done", "Paid. Thank you."), lines = el("span"); done.setAttribute("role", "status");
+      (p.payments || []).forEach(function (x, i) { if (i) lines.appendChild(el("br")); lines.appendChild(document.createTextNode(money(x.amountCents) + " by " + (WAYS[x.method] || "check") + (payDay(x.receivedOn) ? " on " + payDay(x.receivedOn) : ""))); });
+      return add(c, add(done, lines));
+    }
+    if (p.receivedCents > 0) add(c, add(el("p", "done", money(p.receivedCents) + " received"), el("span", "", "of " + money(p.amountCents))));
+    var to = payTo(p.link);
+    if (to) {
+      var a = el("a", "paybtn", "Pay online"); a.href = to.href; a.target = "_blank"; a.rel = "noopener noreferrer";
+      add(c, a, el("p", "soft", "Opens " + to.host + ", " + company + "'s own payment page."));
+    }
+    if (p.how) add(c, el("h3", "", to ? "Other ways to pay" : "How to pay"), el("p", "", p.how));
+    if (!to && !p.how) add(c, el("p", "", "Contact " + company + " to arrange payment."));
+    return add(c, el("p", "soft", "Questions? Reply to the message this link came in."));
+  }
+  function payJump(p, area) {
+    var b = el("button", "jump"); b.type = "button";
+    add(b, el("span", "", p.state === "paid" ? "Paid" : "Payment requested"), document.createTextNode((p.state === "paid" ? "Thank you" : money(p.leftCents)) + " \u2193"));
+    b.addEventListener("click", function () { area.scrollIntoView({ behavior: "smooth", block: "start" }); area.setAttribute("tabindex", "-1"); area.focus({ preventScroll: true }); });
+    return b;
+  }
+  function payGone() {
+    document.title = "Payment request not available · Anthus";
+    show(add(el("header"), el("h1", "", "This payment request is no longer available"), el("p", "soft", "Ask the company that sent it if you have a question.")), reportForm());
+  }
+  // "Report this page": a small form at the foot of every payment page. The report goes to Anthus; the page says
+  // only that, never more. Nothing is sent until the person presses Send report.
+  var REASONS = [["scam", "It looks like a scam or a fake payment page"], ["unknown", "I don't know this company or didn't expect this"], ["other", "Something else is wrong"]];
+  function reportForm() {
+    var box = el("details", "report"), sum = el("summary", "", "Report this page"), form = el("form"), set = el("fieldset"), err = el("p", "err");
+    box.id = "report"; form.noValidate = true; err.setAttribute("role", "alert"); err.hidden = true; err.id = "report-error";
+    add(set, el("legend", "", "What's wrong with this page?"), err);
+    REASONS.forEach(function (r) {
+      var l = el("label"), i = el("input"); i.type = "radio"; i.name = "reason"; i.value = r[0];
+      add(l, i, el("span", "", r[1])); set.appendChild(l);
+    });
+    var lab = el("label", "email"), lspan = el("span", "", "Your email (optional, if you'd like a reply)"), mail = el("input"), button = el("button", "", "Send report");
+    lab.htmlFor = "report-email"; mail.type = "email"; mail.id = "report-email"; mail.name = "email"; mail.maxLength = 200; mail.autocomplete = "email"; button.type = "submit";
+    add(form, set, add(lab, lspan), mail, button, el("p", "soft", "This goes to Anthus, the app the company uses. The company isn't told who sent it."));
+    add(box, sum, form);
+    function problem(t) { err.textContent = t; err.hidden = false; }
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (button.disabled) return;
+      var picked = form.querySelector("input[name=reason]:checked");
+      if (!picked) return problem("Choose what's wrong with this page.");
+      err.hidden = true; button.disabled = true;
+      fetch(API + "/s/" + code + "/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reason: picked.value, email: mail.value.trim() }), referrerPolicy: "no-referrer" })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) {
+          if (r.ok && b && b.ok) { var done = add(el("p", "done", "Thank you. Your report was sent to Anthus."), el("span", "", "The company isn't told who sent it.")); done.setAttribute("role", "status"); form.replaceWith(done); return; }
+          button.disabled = false; problem(b && typeof b.error === "string" && b.error ? b.error : "Your report wasn't sent. Try again.");
+        }); })
+        .catch(function () { button.disabled = false; problem("Couldn't reach Anthus. Check your connection and try again."); });
+    });
+    return box;
+  }
+  function draw(d, note) {
+    look(d.look);
+    var p = d.payment && typeof d.payment === "object" ? d.payment : null;
+    if (d.paymentOnly) {
+      if (!p) return payGone();
+      document.title = "Payment request · " + d.company;
+      return show(add(el("header"), el("div", "co", d.company), el("h1", "", "Payment request")), paymentArea(p, d.company), reportForm());
+    }
+    document.title = d.job.name + " · " + d.company;
+    var head = add(el("header"), el("div", "co", d.company), el("h1", "", d.job.name), d.job.address ? el("div", "soft", d.job.address) : null);
+    var a = d.approval && typeof d.approval === "object" && d.approval.asked ? d.approval : null, placed = false;
+    var parts = [head].concat(d.reports.map(function (r, i) {
+      var c = report(r);
+      if (a && a.report === i) { var area = approvalArea(a, note); if (area) { c.appendChild(area); placed = area.querySelector("form") !== null; } }
+      return c;
+    }));
+    // The payment area, right after the reports (as on the page the service draws); a button at the top jumps to it.
+    if (p) { var pa = paymentArea(p, d.company); parts.push(pa); if (d.reports.length) head.appendChild(payJump(p, pa)); }
+    // Approved, but that report is no longer on the link.
+    if (a && a.at && (a.report == null || !d.reports[a.report])) { var gone = approvalArea(a, null, true); if (gone) parts.push(add(el("section", "card"), gone)); }
+    // A message from approving that has no form to sit beside (the report changed and there is nothing to approve now).
+    if (note && note.error && !placed) { var e = el("p", "err", note.error); e.setAttribute("role", "alert"); head.appendChild(e); }
+    if (d.photos.length) {
+      var g = el("div", "grid");
+      d.photos.forEach(function (p) { var a = el("a"), i = el("img"); a.href = p.url; i.loading = "lazy"; i.alt = p.caption || "Job photo"; i.src = p.url; a.appendChild(i); enlarge(a, p.url, p.caption); g.appendChild(a); });
+      parts.push(add(el("section", "card"), el("h2", "", "Photos"), el("div", "soft", d.photos.length + " from this job"), g));
+    }
+    if (!d.reports.length && !d.photos.length && !p) parts.push(add(el("section", "card"), el("p", "soft", "Nothing has been shared for this job yet. Reports appear here once they're finished.")));
+    if (p) parts.push(reportForm());
+    show.apply(null, parts);
+  }
+  var code = (location.hash || "").replace(/^#\/?/, "");
+  // A job's link (40 hex), or a payment link: "<company>-<CODE>" (12 letters and digits; the company part is only for people).
+  if (!/^[a-f0-9]{40}$/.test(code) && !/^([A-Za-z0-9-]{0,80}-)?[A-Za-z0-9]{12}$/.test(code)) return unavailable();
+  function load(note) {
+    return fetch(API + "/s/" + code + ".json", { referrerPolicy: "no-referrer", cache: note ? "no-store" : "default" })
+      .then(function (r) { if (r.status === 410) throw new Error("payment"); if (r.status === 429) throw new Error("tries"); if (!r.ok) throw new Error("gone"); return r.json(); })
+      .then(function (d) { draw(d, note); if (note) { var f = document.getElementById("approve-name") || document.getElementById("approval"); if (f) f.scrollIntoView({ block: "center" }); } })
+      .catch(function (e) {
+        if (e && e.message === "gone") return unavailable();
+        if (e && e.message === "payment") return payGone();
+        if (e && e.message === "tries") return show(add(el("header"), el("h1", "", "Too many tries"), el("p", "soft", "Wait a few minutes, then open the link again.")));
+        show(add(el("header"), el("h1", "", "This page couldn't load"), el("p", "soft", "Check your connection and try again.")));
+      });
+  }
+  load();
+  window.addEventListener("hashchange", function () { location.reload(); });
+})();
+</script>
+</body></html>
