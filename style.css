@@ -1,5 +1,5 @@
-:root { --bg:#FEF7FF; --fg:#1D1B20; --muted:#49454F; --brand:#6750A4; --card:#F3EDF7; }
-@media (prefers-color-scheme: dark) { :root { --bg:#141218; --fg:#E6E0E9; --muted:#CAC4D0; --brand:#D0BCFF; --card:#211F26; } }
+:root { --bg:#FEFDF9; --fg:#151515; --muted:#5B5B57; --brand:#151515; --card:#F4F3ED; }
+@media (prefers-color-scheme: dark) { :root { --bg:#151515; --fg:#ECECEC; --muted:#A8A8A8; --brand:#FFFFFF; --card:#1F1F1F; } }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 Roboto, -apple-system, "Segoe UI", sans-serif; }
 main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }

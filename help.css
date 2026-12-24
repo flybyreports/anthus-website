@@ -16,7 +16,7 @@
 .hp-toc a:hover { background: var(--soft); color: var(--on-soft); }
 
 /* Quick start: five steps beside a phone */
-.hp-quick { background: var(--card); padding: 48px 0; margin: 8px 0 0; }
+.hp-quick { background: var(--band); padding: 48px 0; margin: 8px 0 0; }
 .hp-quick-in { width: min(1072px, 100% - 48px); margin: 0 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
 .hp-quick-text { grid-column: span 7; }
 .hp-quick .phone { grid-column: 9 / span 3; }
@@ -99,3 +99,6 @@
 .brand { color: var(--fg); text-decoration: none; }
 
 .brand .tm { font-size: 10px; font-weight: 400; align-self: flex-start; margin-left: -5px; line-height: 1; }
+
+.hp-steps li::before { background: var(--gold); color: var(--on-gold); }
+.hp-tip { box-shadow: var(--lift); }
