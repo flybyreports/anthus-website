@@ -97,3 +97,5 @@
 
 .brand .wm { height: 22px; width: auto; display: block; }
 .brand { color: var(--fg); text-decoration: none; }
+
+.brand .tm { font-size: 10px; font-weight: 400; align-self: flex-start; margin-left: -5px; line-height: 1; }
