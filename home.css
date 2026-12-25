@@ -414,3 +414,5 @@ html { scroll-padding-top: 80px; }
 .gear-prices b { color: var(--fg); }
 .gear .vmail input { background: var(--card); border-color: var(--line); color: var(--fg); }
 .gear button { background: var(--brand); color: var(--on-brand); }
+/* Walk and talk bird above the tour heading; follows the text color in light and dark mode. */
+.tour-bird { display: block; width: 112px; height: 112px; margin: 0 0 8px -12px; background: var(--fg); -webkit-mask: url(walk-talk-bird.svg) center / contain no-repeat; mask: url(walk-talk-bird.svg) center / contain no-repeat; }
