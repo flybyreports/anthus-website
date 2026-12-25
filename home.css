@@ -420,3 +420,15 @@ html { scroll-padding-top: 80px; }
 .tour-call { display: flex; align-items: flex-start; gap: 0; margin: 0 0 8px -12px; }
 .tour-call .tour-bird { margin: 0; flex: none; }
 .tour-squawk { display: block; width: 170px; aspect-ratio: 953 / 310; margin-top: 6px; background: var(--fg); -webkit-mask: url(squawkity.svg) center / contain no-repeat; mask: url(squawkity.svg) center / contain no-repeat; transform: rotate(-4deg); }
+/* Bird stands on the heading line, at the right of "Walk. Talk. Report." */
+.how-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.how-head h2 { margin: 0; }
+.how-head .tour-call { margin: 0 0 -18px 0; flex-direction: row-reverse; align-items: flex-start; }
+.how-head .tour-squawk { width: 150px; margin: 4px 4px 0 0; transform: rotate(4deg) scaleX(1); }
+.how-head .tour-call .tour-bird { transform: scaleX(-1); }
+@media (max-width: 700px) { .how-head .tour-call .tour-bird { width: 84px; height: 84px; } .how-head .tour-squawk { width: 110px; } .how-head .tour-call { margin-bottom: -14px; } }
+/* "Built for" reads as a plain list, not buttons: text with gold dots between, no pills. */
+.built ul { gap: 4px 0; }
+.built li, .built li:last-child { background: none; box-shadow: none; padding: 0; border-radius: 0; font-size: 15px; font-weight: 400; color: var(--fg); }
+.built li + li::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); margin: 0 12px; vertical-align: middle; position: relative; top: -1px; }
+.built li:last-child { color: var(--muted); }
