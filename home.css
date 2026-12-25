@@ -447,3 +447,33 @@ html { scroll-padding-top: 80px; }
 
 /* Header: just Help + Get the app, visible at every width */
 @media (max-width: 1000px) { .nav { display: flex; gap: 0; } .nav a { padding: 0 10px; } .bar .btn.sm { margin-left: 8px; } }
+
+/* Split pages: Features and Pricing open with a page title */
+.features h1, .pricing h1 { font-size: 44px; line-height: 1.1; font-weight: 500; margin: 0 0 14px; letter-spacing: -0.01em; }
+.features .lead { color: var(--muted); font-size: 18px; margin: 0 0 36px; max-width: 620px; }
+main > .features:first-child, main > .pricing:first-child { border-top: 0; padding-top: 56px; }
+.features-head h1 + .lead { margin-top: 0; }
+
+/* Home: two cards pointing to Features and Pricing */
+.next-row { width: min(1072px, 100% - 48px); margin: 0 auto; padding: 24px 0 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.next-card { display: block; background: var(--card); box-shadow: var(--lift); border-radius: 20px; padding: 28px; color: var(--fg); text-decoration: none; transition: transform .15s ease; }
+.next-card:hover { transform: translateY(-2px); }
+.next-card .eyebrow { margin: 0 0 8px; }
+.next-card h2 { font-size: 24px; line-height: 1.2; font-weight: 500; margin: 0 0 8px; }
+.next-card p { color: var(--muted); margin: 0 0 18px; }
+.next-card .go { font-weight: 500; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+.next-card .go::after { content: " \2192"; }
+
+/* Features: links to the detail pages */
+.deeper { width: min(1072px, 100% - 48px); margin: 0 auto; padding: 40px 0 48px; border-top: 1px solid var(--line); }
+.deeper .eyebrow { margin: 0 0 14px; }
+.deeper-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.deeper-links a { display: block; border-top: 2px solid var(--fg); padding-top: 14px; color: var(--fg); text-decoration: none; font-size: 19px; font-weight: 500; }
+.deeper-links a::after { content: none; }
+.deeper-links a:hover { color: var(--brand); }
+.deeper-links span { display: block; font-size: 15px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+
+@media (max-width: 700px) {
+  .features h1, .pricing h1 { font-size: 34px; }
+  .next-row, .deeper-links { grid-template-columns: 1fr; }
+}
