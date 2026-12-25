@@ -489,3 +489,20 @@ main > .features:first-child, main > .pricing:first-child { border-top: 0; paddi
 
 /* Bands touch: no paper strip between the pencil band (or sample band) and the gold band */
 .gear + .cta, .sample + .cta { margin-top: 0; }
+
+/* Phone header: logo, Get the app, menu button; links open in a panel */
+.menu-btn { display: none; }
+@media (max-width: 700px) {
+  .bar-in { position: relative; gap: 8px; }
+  .bar .btn.sm { margin-left: auto; white-space: nowrap; padding: 0 16px; }
+  .menu-btn { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; width: 44px; height: 44px; margin-right: -8px; border: 0; background: none; color: var(--fg); cursor: pointer; border-radius: 999px; }
+  .menu-btn span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform .2s ease; }
+  .bar.open .menu-btn span:first-child { transform: translateY(4px) rotate(45deg); }
+  .bar.open .menu-btn span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .nav { display: none; }
+  .bar.open .nav { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: -16px; right: -16px; margin: 0; padding: 8px 16px 16px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 12px 24px rgba(21, 21, 21, .08); }
+  .bar.open .nav a { min-height: 56px; padding: 0; font-size: 20px; border-radius: 0; border-bottom: 1px solid var(--line); background: none; box-shadow: none; }
+  .bar.open .nav a:last-child { border-bottom: 0; }
+  .bar.open .nav a[aria-current="page"] { color: var(--fg); background: none; box-shadow: none; }
+  .bar.open .nav a[aria-current="page"]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-left: 10px; }
+}
