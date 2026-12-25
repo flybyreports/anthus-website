@@ -102,3 +102,13 @@
 
 .hp-steps li::before { background: var(--gold); color: var(--on-gold); }
 .hp-tip { box-shadow: var(--lift); }
+
+/* "On this page": a quiet contents list, not a second menu */
+.hp-toc-label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 32px 0 10px; }
+.hp-toc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 24px; border-top: 1px solid var(--line); padding-top: 6px; }
+.hp-toc li { counter-increment: toc; }
+.hp-toc a { display: block; min-height: 0; padding: 8px 0; border-radius: 0; background: none; color: var(--fg); font-size: 15px; font-weight: 400; text-decoration: none; }
+.hp-toc a::before { content: counter(toc, decimal-leading-zero); color: var(--muted); font-size: 12px; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.hp-toc a:hover { background: none; color: var(--fg); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.hp-toc { counter-reset: toc; }
+@media (max-width: 860px) { .hp-toc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

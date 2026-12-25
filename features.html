@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=37"><link rel="canonical" href="https://anthusapp.com/features.html">
+<link rel="stylesheet" href="home.css?v=39"><link rel="canonical" href="https://anthusapp.com/features.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
 <meta property="og:title" content="Features: Anthus">
@@ -25,11 +25,53 @@
 </header>
 
 <main>
+<section class="page-head">
+  <p class="eyebrow">Features</p>
+  <h1>Everything Anthus does, from the first photo to the signed report.</h1>
+</section>
+
+<section class="stage tour" id="tour" aria-labelledby="tour-h">
+
+<nav class="screens" aria-label="App screens">
+  <p class="list-label">Screens</p>
+  <div class="list" id="screens">
+    <h2>Start</h2>
+    <button type="button" data-shot="home" data-note="Start a Walk &amp; Talk, a checklist or a report from Home." aria-pressed="true">Home</button>
+    <h2>On site</h2>
+    <button type="button" data-shot="jobs" data-note="Every job, with its address and where it stands." aria-pressed="false">Jobs</button>
+    <button type="button" data-shot="job" data-note="A job's photos, reports and paperwork in one place." aria-pressed="false">Job photos</button>
+    <button type="button" data-shot="photo" data-note="Each photo keeps its time, place, tags and notes." aria-pressed="false">Photo details</button>
+    <button type="button" data-shot="map" data-note="See where on the site each photo was taken." aria-pressed="false">Photo map</button>
+    <button type="button" data-shot="library" data-note="Search every photo across all your jobs." aria-pressed="false">Photo library</button>
+    <h2>Reports</h2>
+    <button type="button" data-shot="report" data-note="The report is drafted from your photos and what you said." aria-pressed="false">Report</button>
+    <button type="button" data-shot="signoff" data-note="Get a client or manager to sign off, then send the PDF." aria-pressed="false">Sign-off</button>
+    <h2>Team</h2>
+    <button type="button" data-shot="team" data-note="Admins, editors and free view-only members." aria-pressed="false">My team</button>
+    <button type="button" data-shot="invite" data-note="Invite someone by email and pick what they can do." aria-pressed="false">Invite</button>
+    <h2>Account</h2>
+    <button type="button" data-shot="plans" data-note="Pick a plan in the app. One plan covers the whole team." aria-pressed="false">Plans</button>
+    <button type="button" data-shot="account" data-note="Your profile, team, plan and integrations." aria-pressed="false">Account</button>
+  </div>
+</nav>
+
+<figure class="phone">
+  <div class="bezel"><img id="shot" src="shots/home.jpg" width="690" height="1500" alt="Anthus on an iPhone: Home"></div>
+  <figcaption id="note" aria-live="polite">Start a Walk &amp; Talk, a checklist or a report from Home.</figcaption>
+</figure>
+
+<div class="tour-text">
+  <p class="eyebrow">Take a tour</p>
+  <h2 id="tour-h">See every screen</h2>
+  <p>Pick a screen from the list, or tap the phone to move to the next one.</p>
+  <p><a class="btn ghost" href="help.html">How it works, step by step</a></p>
+</div>
+</section>
+
 <section class="features" id="features">
   <div class="features-head">
-  <p class="eyebrow">Features</p>
-  <h1>More than photos and a PDF</h1>
-  <p class="lead">Everything Anthus does today, from the first photo to the signed report.</p>
+  <p class="eyebrow">In the app</p>
+  <h2>More than photos and a PDF</h2>
   </div>
   <div class="features-grid">
     <div><h3>Send it your client&#39;s way</h3><p>Email the PDF, share a link your client opens as a view-only page, print it, or export an editable copy for Word, Google Docs or Pages.</p></div>
@@ -86,43 +128,6 @@
   </div>
 </section>
 
-<section class="stage tour" id="tour" aria-labelledby="tour-h">
-
-<nav class="screens" aria-label="App screens">
-  <p class="list-label">Screens</p>
-  <div class="list" id="screens">
-    <h2>Start</h2>
-    <button type="button" data-shot="home" data-note="Start a photo, a scan or a report from Home." aria-pressed="true">Home</button>
-    <h2>On site</h2>
-    <button type="button" data-shot="jobs" data-note="Every job, with its address and where it stands." aria-pressed="false">Jobs</button>
-    <button type="button" data-shot="job" data-note="A job's photos, reports and paperwork in one place." aria-pressed="false">Job photos</button>
-    <button type="button" data-shot="photo" data-note="Each photo keeps its time, place, tags and notes." aria-pressed="false">Photo details</button>
-    <button type="button" data-shot="map" data-note="See where on the site each photo was taken." aria-pressed="false">Photo map</button>
-    <button type="button" data-shot="library" data-note="Search every photo across all your jobs." aria-pressed="false">Library</button>
-    <h2>Reports</h2>
-    <button type="button" data-shot="report" data-note="The report is drafted from your photos and what you said." aria-pressed="false">Report</button>
-    <button type="button" data-shot="signoff" data-note="Get a client or manager to sign off, then send the PDF." aria-pressed="false">Sign-off</button>
-    <h2>Team</h2>
-    <button type="button" data-shot="team" data-note="Admins, editors and free view-only members." aria-pressed="false">My team</button>
-    <button type="button" data-shot="invite" data-note="Invite someone by email and pick what they can do." aria-pressed="false">Invite</button>
-    <h2>Account</h2>
-    <button type="button" data-shot="plans" data-note="Pick a plan in the app. One plan covers the whole team." aria-pressed="false">Plans</button>
-    <button type="button" data-shot="account" data-note="Your profile, team, plan and integrations." aria-pressed="false">Account</button>
-  </div>
-</nav>
-
-<figure class="phone">
-  <div class="bezel"><img id="shot" src="shots/home.jpg" width="690" height="1500" alt="Anthus on an iPhone: Home"></div>
-  <figcaption id="note" aria-live="polite">Start a photo, a scan or a report from Home.</figcaption>
-</figure>
-
-<div class="tour-text">
-  <p class="eyebrow">Take a tour</p>
-  <h2 id="tour-h">See every screen</h2>
-  <p>Pick a screen from the list, or tap the phone to move to the next one.</p>
-  <p><a class="btn ghost" href="help.html">How it works, step by step</a></p>
-</div>
-</section>
 
 <section class="deeper" aria-label="More about">
   <p class="eyebrow">Go deeper</p>
