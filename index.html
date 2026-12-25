@@ -315,6 +315,7 @@
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var src = svg.outerHTML.replace(/<g transform="translate\(652[^]*?<\/g>/, '').replace(/fill="url\(#bf-hatch\)"/, 'fill="#fff"').replace(/stroke="#5A5A57"/, 'stroke="#fff"').replace(/<defs>[\s\S]*?<\/defs>/, '');
   src = src.replace(/<svg[^>]*>/, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 12 640 148" width="1280" height="296">');
+  var edge = new Image(); edge.onload = function () { if (!raf) draw(); };
   var img = new Image(), ctx = c.getContext('2d'), dots = [], W = 0, H = 0, gap = 6, rad = 1.6, dpr = 1, raf = 0;
   var BASE = [74, 74, 71], PEAK = [251, 196, 3];
   img.onload = build; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src);
@@ -325,7 +326,9 @@
     var o = document.createElement('canvas'); o.width = Math.round(W); o.height = Math.round(H);
     var x = o.getContext('2d'); x.drawImage(img, 0, 0, o.width, o.height);
     var d = x.getImageData(0, 0, o.width, o.height).data;
-    gap = Math.max(4, Math.round(W / 230)); rad = gap * 0.27; dots = [];
+    gap = W < 700 ? Math.max(2.4, W / 150) : Math.max(4, Math.round(W / 230)); rad = gap * 0.3; dots = [];
+    var sw = (1.1 * 640 / W).toFixed(3);
+    edge.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(src.replace('fill="#fff"', 'fill="none" stroke="#8A8A85" stroke-width="' + sw + '" stroke-linejoin="round"'));
     for (var y = gap / 2; y < o.height; y += gap) for (var xx = gap / 2; xx < o.width; xx += gap)
       if (d[((y | 0) * o.width + (xx | 0)) * 4 + 3] > 120) dots.push({ x: xx, y: y, v: 0 });
     svg.style.visibility = 'hidden'; c.style.display = 'block';
@@ -333,6 +336,7 @@
   }
   function draw() {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    if (edge.complete && edge.naturalWidth) ctx.drawImage(edge, 0, 0, W, H);
     var live = false;
     for (var i = 0; i < dots.length; i++) {
       var p = dots[i], v = p.v;
