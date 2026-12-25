@@ -432,3 +432,11 @@ html { scroll-padding-top: 80px; }
 .built li, .built li:last-child { background: none; box-shadow: none; padding: 0; border-radius: 0; font-size: 15px; font-weight: 400; color: var(--fg); }
 .built li + li::before { content: ""; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); margin: 0 12px; vertical-align: middle; position: relative; top: -1px; }
 .built li:last-child { color: var(--muted); }
+/* Bird moves to the gold call-to-action band: ink on gold, centered above the heading. */
+.how-head { display: block; margin-bottom: 0; }
+.how-head h2 { margin: 0 0 24px; }
+.cta-call { display: flex; justify-content: center; margin: -8px 0 8px; }
+.cta-bird-wrap { display: flex; align-items: flex-start; transform: translateX(40px); }
+.cta .tour-bird { width: 150px; height: 150px; margin: 0; background: #151515; }
+.cta .tour-squawk { width: 150px; margin: 10px 0 0 -6px; background: #151515; transform: rotate(-4deg); }
+@media (max-width: 700px) { .cta .tour-bird { width: 104px; height: 104px; } .cta .tour-squawk { width: 112px; } .cta-bird-wrap { transform: translateX(28px); } }
