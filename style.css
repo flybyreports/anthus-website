@@ -8,7 +8,7 @@ h2 { font-size: 20px; margin: 32px 0 8px; color: var(--brand); }
 p, li { color: var(--fg); } .muted { color: var(--muted); }
 a { color: var(--brand); }
 .card { background: var(--card); border-radius: 16px; padding: 20px; margin: 24px 0; }
-nav { margin-bottom: 32px; font-weight: 500; } nav a { margin-right: 16px; }
+main nav { margin-bottom: 32px; font-weight: 500; } main nav a { margin-right: 16px; }
 code { font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--card); padding: 1px 5px; border-radius: 4px; }
 pre { background: var(--card); border-radius: 12px; padding: 14px 16px; overflow-x: auto; } pre code { background: none; padding: 0; }
 table { width: 100%; border-collapse: collapse; margin: 12px 0; display: block; overflow-x: auto; }

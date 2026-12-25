@@ -442,3 +442,5 @@ html { scroll-padding-top: 80px; }
 @media (max-width: 700px) { .cta .tour-bird { width: 104px; height: 104px; } .cta .tour-squawk { width: 112px; } .cta-bird-wrap { transform: translateX(28px); } }
 .cta .tour-squawk { width: 173px; margin-top: 26px; }
 @media (max-width: 700px) { .cta .tour-squawk { width: 129px; margin-top: 18px; } }
+/* One header on every page; the page you are on is marked. */
+.nav a[aria-current="page"] { background: var(--card); box-shadow: var(--lift); }
