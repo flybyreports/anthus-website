@@ -440,3 +440,5 @@ html { scroll-padding-top: 80px; }
 .cta .tour-bird { width: 150px; height: 150px; margin: 0; background: #151515; }
 .cta .tour-squawk { width: 150px; margin: 10px 0 0 -6px; background: #151515; transform: rotate(-4deg); }
 @media (max-width: 700px) { .cta .tour-bird { width: 104px; height: 104px; } .cta .tour-squawk { width: 112px; } .cta-bird-wrap { transform: translateX(28px); } }
+.cta .tour-squawk { width: 173px; margin-top: 26px; }
+@media (max-width: 700px) { .cta .tour-squawk { width: 129px; margin-top: 18px; } }
