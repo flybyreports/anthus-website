@@ -416,3 +416,7 @@ html { scroll-padding-top: 80px; }
 .gear button { background: var(--brand); color: var(--on-brand); }
 /* Walk and talk bird above the tour heading; follows the text color in light and dark mode. */
 .tour-bird { display: block; width: 112px; height: 112px; margin: 0 0 8px -12px; background: var(--fg); -webkit-mask: url(walk-talk-bird.svg) center / contain no-repeat; mask: url(walk-talk-bird.svg) center / contain no-repeat; }
+/* The bird's call, set beside its beak. */
+.tour-call { display: flex; align-items: flex-start; gap: 0; margin: 0 0 8px -12px; }
+.tour-call .tour-bird { margin: 0; flex: none; }
+.tour-squawk { display: block; width: 170px; aspect-ratio: 953 / 310; margin-top: 6px; background: var(--fg); -webkit-mask: url(squawkity.svg) center / contain no-repeat; mask: url(squawkity.svg) center / contain no-repeat; transform: rotate(-4deg); }
