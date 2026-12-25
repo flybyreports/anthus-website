@@ -444,3 +444,6 @@ html { scroll-padding-top: 80px; }
 @media (max-width: 700px) { .cta .tour-squawk { width: 129px; margin-top: 18px; } }
 /* One header on every page; the page you are on is marked. */
 .nav a[aria-current="page"] { background: var(--card); box-shadow: var(--lift); }
+
+/* Header: just Help + Get the app, visible at every width */
+@media (max-width: 1000px) { .nav { display: flex; gap: 0; } .nav a { padding: 0 10px; } .bar .btn.sm { margin-left: 8px; } }
