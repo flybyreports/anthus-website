@@ -506,3 +506,8 @@ main > .features:first-child, main > .pricing:first-child { border-top: 0; paddi
   .bar.open .nav a[aria-current="page"] { color: var(--fg); background: none; box-shadow: none; }
   .bar.open .nav a[aria-current="page"]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-left: 10px; }
 }
+
+/* Footer social icons */
+footer .social { gap: 6px 14px; align-items: center; }
+footer .social a { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; }
+footer .social svg { width: 20px; height: 20px; fill: currentColor; }
