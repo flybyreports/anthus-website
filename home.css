@@ -838,3 +838,4 @@ html { scroll-padding-top: 96px; }
 .approach + .next-row { padding-top: 88px; }
 @media (max-width: 700px) { .approach { padding-top: 56px; padding-bottom: 56px; } }
 .approach + .cta { margin-top: 0; }
+.features .ways-types { margin: 44px auto 0; max-width: 720px; font-size: 17px; text-align: center; }
