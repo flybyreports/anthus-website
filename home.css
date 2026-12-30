@@ -800,3 +800,29 @@ html { scroll-padding-top: 96px; }
 .gear + .contact { padding-top: 64px; }
 .how { padding-bottom: 96px; }
 .how + .sample { background: var(--bg); }
+
+/* Features review pass (30 December 2026): outcome-first head, sample near the top, task groups, tour lower with prev/next */
+.page-head.big .ph-sub { font-size: 19px; color: var(--muted); max-width: 640px; margin: 18px auto 10px; }
+.page-head.big .ph-note { font-weight: 500; margin: 0 0 4px; }
+.page-head.big + .sample { margin-top: 48px; }
+.frow-note { font-size: 15.5px !important; margin-top: 14px !important; padding: 12px 14px; background: var(--card); box-shadow: var(--lift); border-radius: 14px; }
+.frow-link { margin-top: 14px !important; } .frow-link a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.ways { margin: 0 0 96px; text-align: center; }
+.ways-h { font-size: 32px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 8px; }
+.ways .approach-grid.four { text-align: left; }
+.ways-types { max-width: 720px; margin: 28px auto 0; color: var(--muted); font-size: 17px; }
+.ways-types b { color: var(--fg); font-weight: 500; }
+.fcards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 0 24px; }
+.fcards > div { background: var(--card); box-shadow: var(--lift); border-radius: 22px; padding: 26px 26px 24px; }
+.fcards .eyebrow { margin: 0 0 8px; }
+.fcards h3 { font-size: 21px; font-weight: 500; line-height: 1.2; margin: 0 0 8px; }
+.fcards p:not(.eyebrow) { color: var(--muted); margin: 0; }
+.fcards a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.features + .tour { border-top: 0; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); padding-top: 72px; padding-bottom: 72px; }
+.tour-nav { display: inline-flex; align-items: center; gap: 12px; margin: 6px 0 18px; background: var(--card); box-shadow: var(--lift); border-radius: 999px; padding: 6px; }
+.tour-nav button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--band); color: var(--fg); font-size: 20px; cursor: pointer; }
+.tour-nav button:hover { background: var(--gold); color: var(--on-gold); }
+.tour-nav span { min-width: 110px; text-align: center; font-weight: 500; }
+@media (max-width: 900px) { .fcards { grid-template-columns: 1fr; } .ways { margin-bottom: 72px; } }
+@media (max-width: 700px) { .ways-h { font-size: 26px; } .page-head.big .ph-sub { font-size: 17px; } }
+.ways .approach-grid.four { margin-bottom: 0; } .ways-types { margin-top: 40px; } .ways { padding-top: 8px; }
