@@ -842,3 +842,16 @@ html { scroll-padding-top: 96px; }
 footer .social a.foot-mail { width: auto; height: auto; margin-right: 6px; font-size: 14px; color: inherit; text-underline-offset: 3px; }
 .brandfoot footer .social a.foot-mail { color: #ECECEC; }
 .brandfoot footer .social a.foot-mail:hover { color: #FBC403; }
+
+/* Features updated review: report preview with philosophy, five workflow rows, concise supporting grid */
+.sample .own-line { font-weight: 500; color: var(--fg) !important; margin-top: 6px; }
+.also { width: min(1072px, 100% - 48px); margin: 0 auto; padding: 72px 0 40px; }
+.also h2 { font-size: 32px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 24px; text-align: center; }
+.also-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.also-grid li { background: var(--card); box-shadow: var(--lift); border-radius: 18px; padding: 18px 20px; display: grid; gap: 4px; }
+.also-grid b { font-weight: 500; font-size: 16.5px; }
+.also-grid span { color: var(--muted); font-size: 15px; }
+.also-grid a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.features .frows { margin-bottom: 72px; }
+@media (max-width: 900px) { .also-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .also-grid { grid-template-columns: 1fr; } .also { width: calc(100% - 32px); padding-top: 48px; } .also h2 { font-size: 26px; } }
