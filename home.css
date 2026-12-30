@@ -855,3 +855,11 @@ footer .social a.foot-mail { width: auto; height: auto; margin-right: 6px; font-
 .features .frows { margin-bottom: 72px; }
 @media (max-width: 900px) { .also-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .also-grid { grid-template-columns: 1fr; } .also { width: calc(100% - 32px); padding-top: 48px; } .also h2 { font-size: 26px; } }
+
+/* Features: Rivian-style rounded photo frame under the opening (real photo, Unsplash license) */
+.hero-photo { position: relative; width: min(1120px, 100% - 48px); margin: 40px auto 0; border-radius: 28px; overflow: hidden; aspect-ratio: 21 / 9; background: #151515; box-shadow: 0 30px 60px -30px rgba(21, 21, 21, .45); }
+.hero-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 45%; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .55), rgba(0, 0, 0, 0) 45%); pointer-events: none; }
+.hero-photo figcaption { position: absolute; left: 32px; bottom: 26px; z-index: 1; color: #fff; font-size: 26px; font-weight: 500; letter-spacing: -.01em; max-width: 70%; }
+.page-head.big + .hero-photo + .sample { margin-top: 56px; }
+@media (max-width: 700px) { .hero-photo { width: calc(100% - 32px); aspect-ratio: 4 / 3; border-radius: 22px; margin-top: 28px; } .hero-photo img { object-position: 30% 45%; } .hero-photo figcaption { left: 18px; bottom: 16px; font-size: 19px; max-width: 85%; } }
