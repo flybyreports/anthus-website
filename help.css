@@ -188,3 +188,4 @@ html { scroll-padding-top: 150px; }
 .hp-offline h3 { margin: 0 0 6px !important; }
 .hp-offline p { margin: 0; }
 @media (max-width: 600px) { .hp-offline { grid-template-columns: 1fr; } }
+.hp-soon a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
