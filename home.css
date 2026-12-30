@@ -692,3 +692,53 @@ html { scroll-padding-top: 96px; }
   .specs b { font-size: 22px; }
   .frow-text h3 { font-size: 28px; } .features-head h2 { font-size: 32px; }
 }
+
+/* Features tour: a studio shot in the right column (real report page + real app screen on a warm backdrop) */
+.studio { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden;
+  background: radial-gradient(120% 90% at 30% 20%, #FFFFFF 0%, #F4F3ED 55%, #E9E6DC 100%); box-shadow: 0 0 0 1px var(--line); }
+.studio::after { content: ""; position: absolute; left: 10%; right: 6%; bottom: 7%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(21, 21, 21, .22), transparent); }
+.studio-report { position: absolute; z-index: 1; width: 62%; height: auto; left: 9%; top: 12%; border-radius: 4px; transform: rotate(-6deg);
+  box-shadow: 0 2px 4px rgba(21, 21, 21, .10), 0 28px 50px -18px rgba(21, 21, 21, .40); }
+.studio-phone { position: absolute; z-index: 2; width: 38%; right: 9%; bottom: 10%; transform: rotate(4deg); }
+.studio-phone .bezel { border-radius: 30px; padding: 6px; box-shadow: 0 34px 50px -18px rgba(21, 21, 21, .50); }
+.studio-phone .bezel img { border-radius: 25px; }
+.studio-phone .bezel::before { top: 11px; width: 48px; height: 14px; }
+.studio-cap { color: var(--muted); margin: 20px 0 16px; }
+@media (prefers-color-scheme: dark) { .studio { background: radial-gradient(120% 90% at 30% 20%, #2A2A2A 0%, #1C1C1C 60%, #111 100%); } }
+@media (prefers-reduced-motion: no-preference) { .studio-report, .studio-phone { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .studio:hover .studio-report { transform: rotate(-4deg) translateY(-4px); } .studio:hover .studio-phone { transform: rotate(2deg) translateY(-6px); } }
+
+/* Review pass, 30 December 2026: smaller wordmark, bigger workflow screens, tighter spacing, four static trust cards, compact contact */
+.hero-word { width: 90%; margin: 0 auto; }
+.hero.big .hero-phone { margin-top: -150px; }
+.soon-note .how-link { margin-left: 6px; font-weight: 500; color: var(--fg); text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.how { padding-top: 88px; }
+.how-head { margin-bottom: 44px; }
+.steps li { grid-template-columns: 150px minmax(0, 1fr); }
+.how .btn-pair { margin-top: 52px; }
+.approach { margin-top: 32px; padding-top: 72px; }
+.approach-grid.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
+.approach-grid.four > div { padding: 24px 22px; border-radius: 22px; text-align: left; }
+.approach-grid.four h3 { font-size: 18px; color: var(--fg); margin: 0 0 8px; }
+.next-row { padding: 72px 0; }
+.next-row + .sample { margin-top: 0; }
+.sample .btn-pair { margin: 8px 0 10px; }
+.contact form { gap: 10px; }
+.contact input, .contact textarea { min-height: 44px; padding: 10px 12px; }
+@media (max-width: 1000px) { .approach-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps li { grid-template-columns: 120px minmax(0, 1fr); } .hero.big .hero-phone { margin-top: -100px; } }
+@media (max-width: 700px) { .approach-grid.four { grid-template-columns: 1fr; } .hero-word { width: 100%; } .hero.big .hero-phone { margin-top: 36px; } .next-row { padding: 48px 0; } .how { padding-top: 64px; } }
+
+/* Pricing review pass: free-first banner, four plans, worked example */
+.tryfirst { max-width: 880px; margin: 0 auto 36px; background: var(--gold); color: var(--on-gold); border-radius: 22px; padding: 22px 26px; text-align: center; }
+.tryfirst .eyebrow { color: var(--on-gold); margin: 0 0 6px; }
+.tryfirst p:last-child { margin: 0; font-size: 18px; font-weight: 500; }
+.plans.four { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1000px; margin: 0 auto; }
+.plan .who { flex: 1; margin-bottom: 6px; font-weight: 500; color: var(--fg); }
+.plan.pop .who { color: var(--on-brand); }
+.plan .alt { margin: 6px 0 0; font-size: 14px; font-weight: 500; color: #2F6B3A; }
+@media (prefers-color-scheme: dark) { .plan .alt { color: #9BD7A6; } }
+.example { max-width: 1000px; margin: 16px auto 0; background: var(--card); box-shadow: var(--lift); border-radius: 18px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; justify-content: center; text-align: center; }
+.example b { font-weight: 500; } .example span { color: var(--muted); }
+@media (max-width: 1000px) { .plans.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .tryfirst { padding: 18px; } .tryfirst p:last-child { font-size: 16px; } }
+@media (max-width: 700px) { .soon-note .how-link { display: block; margin: 6px 0 0; } }
