@@ -793,3 +793,10 @@ html { scroll-padding-top: 96px; }
 .how { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); padding-bottom: 88px; margin-top: 40px; }
 @media (max-width: 700px) { .how { padding-bottom: 56px; margin-top: 24px; } }
 .hero-word { width: 96%; }
+
+/* Story order (owner): sample right after How it works, Field Pencil after the closing band */
+.how + .sample { margin-top: 0; }
+.cta + .gear { margin-top: 0; }
+.gear + .contact { padding-top: 64px; }
+.how { padding-bottom: 96px; }
+.how + .sample { background: var(--bg); }
