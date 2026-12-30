@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=43"><link rel="canonical" href="https://anthusapp.com/features.html">
+<link rel="stylesheet" href="home.css?v=44"><link rel="canonical" href="https://anthusapp.com/features.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
 <meta property="og:title" content="Features: Anthus">
@@ -26,9 +26,11 @@
 </header>
 
 <main>
-<section class="page-head">
+<section class="page-head big">
   <p class="eyebrow">Features</p>
   <h1>Everything Anthus does, from the first photo to the signed report.</h1>
+  <ul class="specs" aria-label="At a glance"><li><b>12</b><span>report types</span></li><li><b>Unlimited</b><span>reports on every plan</span></li><li><b>No signal?</b><span>keep working</span></li><li><b>Free</b><span>view-only teammates</span></li></ul>
+  <div class="btn-pair center"><a class="btn primary" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get the app</a><a class="btn dark" href="#tour">Take the tour</a></div>
 </section>
 
 <section class="stage tour" id="tour" aria-labelledby="tour-h">
@@ -74,11 +76,27 @@
   <p class="eyebrow">In the app</p>
   <h2>More than photos and a PDF</h2>
   </div>
+  <div class="frows">
+  <div class="frow">
+    <figure class="phone frow-phone"><div class="bezel"><img src="shots/photo.jpg" width="690" height="1500" alt="A job photo in Anthus with its place, time and an on-site mark" loading="lazy"></div></figure>
+    <div class="frow-text"><p class="eyebrow">On site</p><h3>Photos with the facts attached</h3><p>Each photo keeps its time, place, the direction you faced and whether it was taken at the job address, printed with the photo. A map shows where on site each one was taken.</p></div>
+  </div>
+  <div class="frow flip">
+    <figure class="phone frow-phone"><div class="bezel"><img src="step-send.jpg?v=2" width="690" height="1500" alt="Previewing a finished roof inspection report before sending it" loading="lazy"></div></figure>
+    <div class="frow-text"><p class="eyebrow">Reports</p><h3>Send it your client&#39;s way</h3><p>Email the PDF, share a link your client opens as a view-only page, print it, or export an editable copy for Word, Google Docs or Pages.</p></div>
+  </div>
+  <div class="frow">
+    <figure class="phone frow-phone"><div class="bezel"><img src="shots/signoff.jpg" width="690" height="1500" alt="A report in Anthus marked as signed off by the client" loading="lazy"></div></figure>
+    <div class="frow-text"><p class="eyebrow">Sign-off</p><h3>Sign-off on the spot</h3><p>Your client or manager signs on your phone, or you ask them by text or email. The signature, name, time and place print on the report, and a signed report is locked.</p></div>
+  </div>
+  <div class="frow flip">
+    <figure class="phone frow-phone"><div class="bezel"><img src="shots/team.jpg" width="690" height="1500" alt="The team screen in Anthus with admins, editors and a viewer" loading="lazy"></div></figure>
+    <div class="frow-text"><p class="eyebrow">Team</p><h3>Bring your crew</h3><p>Invite your team in the app. View-only teammates are always free, so the office or a client can look without adding to the bill.</p></div>
+  </div>
+  </div>
+  <h2 class="more-h">And more in the app</h2>
   <div class="features-grid">
-    <div><h3>Send it your client&#39;s way</h3><p>Email the PDF, share a link your client opens as a view-only page, print it, or export an editable copy for Word, Google Docs or Pages.</p></div>
-    <div><h3>Sign-off on the spot</h3><p>Your client or manager signs on your phone, or you ask them by text or email. The signature, name, time and place print on the report, and a signed report is locked.</p></div>
     <div><h3>Reports that look like your company</h3><p>Add your logo, choose from three report styles and add a cover page if you want one.</p></div>
-    <div><h3>Photos with the facts attached</h3><p>Each photo keeps its time, place, the direction you faced and whether it was taken at the job address, printed with the photo. A map shows where on site each one was taken.</p></div>
     <div><h3>Video, markup, before and after</h3><p>Shoot video as well as photos, draw on a photo to point something out, and pair before and after shots.</p></div>
     <div><h3>Don&#39;t feel like talking?</h3><p>Build a report from a checklist or quick questions, by typing, or straight from the job&#39;s photos. Twelve report types, including roof inspection, storm damage, insurance documentation and remodel progress.</p></div>
     <div><h3>Scan the paperwork</h3><p>Contracts, change orders, permits, insurance, receipts and warranties, scanned and kept with the job.</p></div>
@@ -122,7 +140,7 @@
       <h2 id="sample-h">A report that looks like your company</h2>
       <p>Your logo and your color across the top. Every photo shown whole, never cropped, with the time and place it was taken and whether it was at the job address.</p>
       <p>Send it as a PDF, a view-only link your client opens in any browser, or an editable copy for Word, Google Docs or Pages.</p>
-      <p><a class="btn primary" href="sample-report.pdf?v=2" target="_blank" rel="noopener">See a sample report (PDF)</a></p>
+      <div class="btn-pair"><a class="btn primary" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get the app</a><a class="btn dark" href="sample-report.pdf?v=2" target="_blank" rel="noopener">See a sample report (PDF)</a></div>
       <p class="small">Sample report with made-up job details.</p>
     </div>
     <a class="sample-img" href="sample-report.pdf?v=2" target="_blank" rel="noopener" aria-label="Open the sample report (PDF, opens in a new tab)"><img src="sample-report.jpg?v=2" width="1100" height="1424" alt="First page of a sample Anthus roof inspection report: dark header, job details, summary, key observations and a photo with its time and place" loading="lazy"></a>
@@ -365,7 +383,7 @@
   // Everyone else (computers, iPhones, iPads): open the Get the app panel.
   var d = document.getElementById('getdlg');
   if (!d || typeof d.showModal !== 'function') return;
-  b.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
+  [b].concat([].slice.call(document.querySelectorAll('[data-getapp]'))).forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); }); });
   document.getElementById('getdlg-x').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
 })();

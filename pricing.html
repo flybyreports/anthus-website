@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=43"><link rel="canonical" href="https://anthusapp.com/pricing.html">
+<link rel="stylesheet" href="home.css?v=44"><link rel="canonical" href="https://anthusapp.com/pricing.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
 <meta property="og:title" content="Pricing: Anthus">
@@ -34,13 +34,15 @@
     <p>Your first job and first complete report are free, PDF included. Every plan has unlimited reports and a 14-day free trial. View-only teammates are always free.</p>
   </div>
   <div class="plans">
-    <div class="plan"><h3>Solo</h3><p class="price">$9.99<span> a month</span></p><p>1 admin or editor</p></div>
-    <div class="plan"><h3>Solo, yearly</h3><p class="price">$79.99<span> a year</span></p><p>1 admin or editor</p></div>
-    <div class="plan pop"><h3>Team</h3><p class="price">$24.99<span> a month</span></p><p>Up to 3 admins or editors</p></div>
-    <div class="plan"><h3>Business</h3><p class="price">$49.99<span> a month</span></p><p>Up to 10 admins or editors</p></div>
-    <div class="plan"><h3>Business 20</h3><p class="price">$99.99<span> a month</span></p><p>Up to 20 admins or editors</p></div>
+    <div class="plan"><h3>Solo</h3><p class="price">$9.99<span> a month</span></p><p>1 admin or editor</p><a class="btn dark sm" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Start free trial</a></div>
+    <div class="plan"><h3>Solo, yearly</h3><p class="price">$79.99<span> a year</span></p><p>1 admin or editor</p><a class="btn dark sm" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Start free trial</a></div>
+    <div class="plan pop"><span class="tag">Best for crews</span><h3>Team</h3><p class="price">$24.99<span> a month</span></p><p>Up to 3 admins or editors</p><a class="btn primary sm" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Start free trial</a></div>
+    <div class="plan"><h3>Business</h3><p class="price">$49.99<span> a month</span></p><p>Up to 10 admins or editors</p><a class="btn dark sm" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Start free trial</a></div>
+    <div class="plan"><h3>Business 20</h3><p class="price">$99.99<span> a month</span></p><p>Up to 20 admins or editors</p><a class="btn dark sm" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Start free trial</a></div>
   </div>
-  <p class="small">Choose and change your plan in the app. Billed by your app store, which shows the exact price where you are. Cancel anytime in your store's subscription settings.</p>
+  <div class="includes" aria-label="Every plan includes"><p class="eyebrow">Every plan includes</p><ul><li>Unlimited reports</li><li>14-day free trial</li><li>Works with no signal</li><li>Your logo on every report</li><li>Free view-only teammates</li><li>PDF or view-only link for clients</li></ul></div>
+  <p class="small center">Choose and change your plan in the app. Billed by your app store, which shows the exact price where you are. Cancel anytime in your store's subscription settings.</p>
+  <div class="btn-pair center"><a class="btn primary" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get the app</a><a class="btn dark" href="#questions">Questions about plans</a></div>
 </section>
 
 <section class="qa" id="questions" aria-labelledby="qa-h">
@@ -220,7 +222,7 @@
   // Everyone else (computers, iPhones, iPads): open the Get the app panel.
   var d = document.getElementById('getdlg');
   if (!d || typeof d.showModal !== 'function') return;
-  b.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
+  [b].concat([].slice.call(document.querySelectorAll('[data-getapp]'))).forEach(function (el) { el.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); }); });
   document.getElementById('getdlg-x').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
 })();

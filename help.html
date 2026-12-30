@@ -5,7 +5,8 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=43"><link rel="stylesheet" href="help.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=credit_card,description,download,group,help,palette,photo_camera,rocket_launch,search,send,share,wifi_off&display=block">
+<link rel="stylesheet" href="home.css?v=44"><link rel="stylesheet" href="help.css?v=4">
 <link rel="canonical" href="https://anthusapp.com/help.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
@@ -41,24 +42,43 @@
   <p class="eyebrow">Guide</p>
   <h1>How to use Anthus</h1>
   <p class="lead">Everything you need to go from the first photo to a report in your client's inbox, plus your team, your plan and the questions people ask most.</p>
-  <div class="hp-avail">
-    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a>
-    <p>iPhone and iPad app coming soon.</p>
+  <div class="hp-search" role="search">
+    <span class="ms" aria-hidden="true">search</span>
+    <input id="hp-q" type="search" placeholder="How do I…" aria-label="Search the guide" autocomplete="off">
   </div>
-  <p class="hp-toc-label">On this page</p>
-  <ul class="hp-toc" aria-label="On this page">
-    <li><a href="#start">Getting started</a></li>
-    <li><a href="#photos">Jobs and photos</a></li>
-    <li><a href="#report">Make a report</a></li>
-    <li><a href="#look">Your look</a></li>
-    <li><a href="#send">Send it</a></li>
-    <li><a href="#share">Share photos</a></li>
-    <li><a href="#team">Your team</a></li>
-    <li><a href="#plans">Plans and billing</a></li>
-    <li><a href="#offline">No signal</a></li>
-    <li><a href="#questions">Questions</a></li>
+  <p id="hp-none" class="hp-none" hidden>Nothing matches that yet. Email <a href="mailto:support@anthusapp.com">support@anthusapp.com</a> and we'll help.</p>
+  <ul class="hp-tiles" aria-label="Topics">
+    <li><a href="#start"><span class="ms" aria-hidden="true">rocket_launch</span>Getting started</a></li>
+    <li><a href="#photos"><span class="ms" aria-hidden="true">photo_camera</span>Jobs and photos</a></li>
+    <li><a href="#report"><span class="ms" aria-hidden="true">description</span>Make a report</a></li>
+    <li><a href="#look"><span class="ms" aria-hidden="true">palette</span>Your look</a></li>
+    <li><a href="#send"><span class="ms" aria-hidden="true">send</span>Send it</a></li>
+    <li><a href="#share"><span class="ms" aria-hidden="true">share</span>Share photos</a></li>
+    <li><a href="#team"><span class="ms" aria-hidden="true">group</span>Your team</a></li>
+    <li><a href="#plans"><span class="ms" aria-hidden="true">credit_card</span>Plans and billing</a></li>
+    <li><a href="#offline"><span class="ms" aria-hidden="true">wifi_off</span>No signal</a></li>
+    <li><a href="#guides"><span class="ms" aria-hidden="true">download</span>Free guides</a></li>
+    <li><a href="#questions"><span class="ms" aria-hidden="true">help</span>Questions</a></li>
   </ul>
+  <div class="btn-pair center hp-avail">
+    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a>
+    <a class="btn dark" href="#questions">Common questions</a>
+  </div>
+  <p class="hp-soon">iPhone and iPad app coming soon.</p>
 </section>
+<nav class="hp-sub" aria-label="Guide topics"><div class="hp-sub-in">
+  <a href="#start">Getting started</a>
+  <a href="#photos">Jobs and photos</a>
+  <a href="#report">Make a report</a>
+  <a href="#look">Your look</a>
+  <a href="#send">Send it</a>
+  <a href="#share">Share photos</a>
+  <a href="#team">Your team</a>
+  <a href="#plans">Plans and billing</a>
+  <a href="#offline">No signal</a>
+  <a href="#guides">Free guides</a>
+  <a href="#questions">Questions</a>
+</div></nav>
 
 <section class="hp-quick" aria-labelledby="quick-h">
   <div class="hp-quick-in">
@@ -264,8 +284,9 @@
 </main>
 
 <section class="hp-help" aria-labelledby="help-h">
-  <div><h2 id="help-h">Still stuck?</h2><p>Send us a note and we'll reply by email.</p></div>
-  <a class="btn" href="index.html#contact">Contact us</a>
+  <h2 id="help-h">Still need help?</h2>
+  <p>Send us a note and we'll reply by email.</p>
+  <div class="btn-pair center"><a class="btn primary" href="mailto:support@anthusapp.com">Email support</a><a class="btn dark" href="index.html#contact">Talk to us</a></div>
 </section>
 
 <footer>
@@ -278,5 +299,41 @@
   <a href="https://www.youtube.com/@anthusapp" rel="noopener" aria-label="Anthus on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg></a>
   </div>
 </footer>
+<script>
+(function () {
+  // Search: show only the guide sections (and questions) that contain every word typed.
+  var q = document.getElementById('hp-q'), none = document.getElementById('hp-none');
+  var secs = [].slice.call(document.querySelectorAll('.hp-sec')), quick = document.querySelector('.hp-quick');
+  if (q) q.addEventListener('input', function () {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    secs.forEach(function (s) {
+      var dets = [].slice.call(s.querySelectorAll('details'));
+      var hit = !words.length || words.every(function (w) { return s.textContent.toLowerCase().indexOf(w) > -1; });
+      s.hidden = !hit; if (hit) shown++;
+      dets.forEach(function (d) {
+        var m = words.length && words.every(function (w) { return d.textContent.toLowerCase().indexOf(w) > -1; });
+        d.hidden = words.length && !m && hit && dets.some(function (x) { return words.every(function (w) { return x.textContent.toLowerCase().indexOf(w) > -1; }); });
+        if (m) d.open = true;
+      });
+    });
+    if (quick) quick.hidden = !!words.length;
+    none.hidden = shown > 0;
+  });
+  // Topic bar: mark the section you are reading.
+  var links = [].slice.call(document.querySelectorAll('.hp-sub a'));
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + e.target.id;
+        a.classList.toggle('on', on);
+        if (on && a.scrollIntoView) { var bar = a.parentNode; bar.scrollTo({ left: a.offsetLeft - bar.clientWidth / 2 + a.clientWidth / 2, behavior: 'smooth' }); }
+      });
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(function (s) { io.observe(s); });
+})();
+</script>
 <script src="nav.js?v=1"></script>
 </body></html>
