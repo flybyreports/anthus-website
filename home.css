@@ -839,3 +839,6 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 700px) { .approach { padding-top: 56px; padding-bottom: 56px; } }
 .approach + .cta { margin-top: 0; }
 .features .ways-types { margin: 44px auto 0; max-width: 720px; font-size: 17px; text-align: center; }
+footer .social a.foot-mail { width: auto; height: auto; margin-right: 6px; font-size: 14px; color: inherit; text-underline-offset: 3px; }
+.brandfoot footer .social a.foot-mail { color: #ECECEC; }
+.brandfoot footer .social a.foot-mail:hover { color: #FBC403; }
