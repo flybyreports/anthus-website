@@ -792,3 +792,4 @@ html { scroll-padding-top: 96px; }
 /* How it works on a warm full-width band (owner, 30 December 2026) */
 .how { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); padding-bottom: 88px; margin-top: 40px; }
 @media (max-width: 700px) { .how { padding-bottom: 56px; margin-top: 24px; } }
+.hero-word { width: 96%; }

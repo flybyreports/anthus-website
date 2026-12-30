@@ -183,3 +183,8 @@ html { scroll-padding-top: 150px; }
 @media (max-width: 600px) { .hp-groups { grid-template-columns: 1fr; } }
 
 .hp-results .hp-none a { color: var(--fg); font-weight: 500; }
+.hp-offline { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 14px; }
+.hp-offline > div { background: var(--card); box-shadow: var(--lift); border-radius: 16px; padding: 16px 18px; }
+.hp-offline h3 { margin: 0 0 6px !important; }
+.hp-offline p { margin: 0; }
+@media (max-width: 600px) { .hp-offline { grid-template-columns: 1fr; } }

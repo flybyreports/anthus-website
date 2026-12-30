@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=close,group,help,photo_camera,rocket_launch,search,send,wifi_off&display=block">
-<link rel="stylesheet" href="home.css?v=49"><link rel="stylesheet" href="help.css?v=6">
+<link rel="stylesheet" href="home.css?v=50"><link rel="stylesheet" href="help.css?v=7">
 <link rel="canonical" href="https://anthusapp.com/help.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
@@ -22,7 +22,7 @@
 {"@type":"Question","name":"Can I change what the report says?","acceptedAnswer":{"@type":"Answer","text":"Yes, every word. The app drafts the report from what you said, and you can change anything before it goes."}},
 {"@type":"Question","name":"Can I work without a signal?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can take photos and video, make and edit a report and preview its PDF with no connection. Everything uploads by itself when you're back online. Signing in, the client link, emailing the office, inviting people and buying a plan need a connection."}},
 {"@type":"Question","name":"How do I cancel my plan?","acceptedAnswer":{"@type":"Answer","text":"Plans are billed by the app store, so you cancel there. On iPhone or iPad: Settings, your name, Subscriptions, Anthus. On Android: Google Play, your profile, Payments and subscriptions, Subscriptions. Your work is yours to keep: save any report as a PDF or an editable Word copy, and if you connect Google Drive, your photos and reports are already copied to your own Drive, where they stay."}},
-{"@type":"Question","name":"Where are my photos kept?","acceptedAnswer":{"@type":"Answer","text":"In the job, in your company's Anthus account, so your team sees the same work and nothing is lost with a phone. They are not added to your phone's photo library. If you connect Google Drive, the app also copies them to a Anthus folder in your own Drive."}},
+{"@type":"Question","name":"Where are my photos kept?","acceptedAnswer":{"@type":"Answer","text":"In the job, in your company's Anthus account, so your team sees the same work once it has synced. They are not added to your phone's photo library. If you connect Google Drive, the app also copies them to a Anthus folder in your own Drive."}},
 {"@type":"Question","name":"How do I delete my account?","acceptedAnswer":{"@type":"Answer","text":"In the app: Account, scroll to the bottom, Delete my account. You can also ask from the delete account page on this website."}}
 ]}</script>
 </head>
@@ -89,9 +89,9 @@
       <ol class="hp-steps">
         <li><div><b>Sign in with your email</b><span>Type your email, enter the 6-digit code we send, and name your company.</span></div></li>
         <li><div><b>Make a job</b><span>Jobs, then the plus. Add the job name, customer and address.</span></div></li>
-        <li><div><b>Take your photos</b><span>Each one keeps its time and place.</span></div></li>
-        <li><div><b>Walk and talk</b><span>Say what you see. The report is drafted from your own words.</span></div></li>
-        <li><div><b>Check it and send</b><span>Change any word, pick a style, then Send to client.</span></div></li>
+        <li><div><b>Start a report</b><span>Open the job and choose New report. Walk &amp; Talk is the quickest; a checklist, your photos or a blank report work too.</span></div></li>
+        <li><div><b>Capture the work</b><span>Take photos and say what you see, answer the checklist or add your own notes.</span></div></li>
+        <li><div><b>Review and share</b><span>Check the wording and layout, then Send to client.</span></div></li>
       </ol>
     </div>
     <figure class="phone">
@@ -109,7 +109,8 @@
       <li>Enter the 6-digit code from the email.</li>
       <li>Add your name, name your company and tap <b>Create company</b>.</li>
     </ol>
-    <p>That's it. Everything you make is saved to your company's account, so your team sees the same jobs and nothing is lost with a phone.</p>
+    <p>That's it. Everything you make is saved to your company's account, so your team sees the same jobs once your work has synced.</p>
+    <p>The code works once and expires after 10 minutes. Didn't get it? Tap <b>Send a new code</b> (the old code stops working), or see <a href="#no-code">I did not receive my sign-in code</a>.</p>
     <p class="hp-tip"><b>Joining a team?</b> Sign in with the email address your admin invited. You'll go straight into their company.</p>
   </div>
 </section>
@@ -179,7 +180,7 @@
       <li>Choose how: <b>Email</b>, <b>Other apps</b>, <b>Print</b>, <b>Copy link</b> or <b>Editable copy</b> (opens in Word, Google Docs or Pages).</li>
     </ol>
     <p>A link opens as a view-only page in any browser. You can see how many times it was opened, and switch it off under <b>Share with client</b> on the job.</p>
-    <p>Sending marks the report <b>Submitted</b> and locks it. Need a change? Tap <b>Reopen as draft</b>.</p>
+    <p>Sending marks the report <b>Submitted</b> and locks it. Need a change? Tap <b>Reopen as draft</b>. While it is reopened it is hidden from the client link; once you send it again, the link shows the new version and PDF. If your client already approved it on the link, the link keeps the approved copy until you ask for approval again. PDFs you already emailed stay as they were.</p>
     <p class="hp-tip"><b>Team notes stay private.</b> Comments and to-dos on a report are for your team only and never appear in anything sent to a client.</p>
   </div>
 </section>
@@ -212,7 +213,7 @@
       <li><b>Editor:</b> jobs, photos and reports.</li>
       <li><b>Viewer:</b> can look but not change anything. Always free.</li>
     </ul>
-    <p>Remove someone and the company's work leaves their device. One person can belong to more than one company and switch between them.</p>
+    <p>Remove someone and they lose access to the company; its work is removed from their phone at its next sync. Files they already exported or saved elsewhere may remain. One person can belong to more than one company and switch between them.</p>
   </div>
 </section>
 
@@ -247,10 +248,12 @@
 <section class="hp-sec" id="offline" aria-labelledby="offline-h">
   <header><p class="eyebrow">Offline and syncing</p><h2 id="offline-h">Working offline and your data</h2><p>No signal? Keep working in a basement or out in the country.</p></header>
   <div class="hp-body">
-    <h3>Without a connection you can</h3>
-    <p>Take photos and video, make and edit a report and preview its PDF. The job shows <b>Kept on this phone</b>, and everything uploads by itself when you're back online.</p>
-    <h3>These need a connection</h3>
-    <p>Signing in, the client link, emailing the office, inviting people and buying a plan.</p>
+    <div class="hp-offline">
+      <div><h3>Keep working offline</h3><p>Take photos and video, scan documents, create or edit a report, preview its PDF and share the PDF through your phone's own options (email, print, other apps).</p></div>
+      <div><h3>Connection required</h3><p>Signing in, making a client link, inviting people, buying a plan, payment requests and invoices, connecting Google Drive or other tools, and looking up a job address.</p></div>
+    </div>
+    <p>Work you make offline is kept on your phone and uploads when you're back online. <span class="hp-path">Account</span> shows what's waiting. Keep unsynced work on the phone until it has uploaded. Your office email goes out by itself once a submitted report syncs.</p>
+    <p class="hp-tip"><b>Good to know:</b> a teammate's report can't be previewed or sent until its photos have downloaded to your phone, and dictation may not work offline on some Android phones (photos still do).</p>
     <h3>Your data</h3>
     <p>Jobs, photos, video, scans and reports are saved to your company's Anthus account. Want your own copy too? <span class="hp-path">Account › Connect Google Drive</span> copies photos, videos, report PDFs and scans to a Anthus folder in your Drive. The app can only see the files it puts there. See our <a href="privacy.html">Privacy Policy</a>.</p>
     <h3>Connect your office</h3>
@@ -264,7 +267,7 @@
     <h3 id="no-code">I did not receive my sign-in code</h3>
     <p>Check that your email is spelled correctly and look in your spam or junk folder. If you were invited to a company, use the email address your admin invited. If the code still does not arrive, contact support. Never share your sign-in code with anyone, including us.</p>
     <h3 id="sync-waiting">My work is still waiting to sync</h3>
-    <p>Reconnect to the internet and check the job again. Keep unsynced work on the phone until it has uploaded. If it is still pending, contact support before deleting files or reinstalling the app.</p>
+    <p>Reconnect to the internet and check <span class="hp-path">Account</span>, which shows what is still waiting to upload. Keep unsynced work on the phone until it has uploaded. If it is still pending, contact support before deleting files or reinstalling the app.</p>
     <h3 id="plan-missing">My plan is not showing</h3>
     <p>Sign in with the company account that has the subscription. An admin can open the plan screen and use <b>Restore purchases</b> if needed. If your plan still does not appear, contact support. See <a href="pricing.html">Pricing</a> for plan details.</p>
   </div>
@@ -289,8 +292,8 @@
     <details><summary>I sent a report and need to fix it</summary><p>Open the report and tap <b>Reopen as draft</b>, make your change, then send it again.</p></details>
     <details><summary>Can I work without a signal?</summary><p>Yes. You can take photos and video, make and edit a report and preview its PDF with no connection. Everything uploads by itself when you're back online. Signing in, the client link, emailing the office, inviting people and buying a plan need a connection.</p></details>
     <details><summary>How do I cancel my plan?</summary><p>Plans are billed by the app store, so you cancel there. On iPhone or iPad: Settings › your name › Subscriptions › Anthus. On Android: Google Play › your profile › Payments and subscriptions › Subscriptions. Your work is yours to keep: save any report as a PDF or an editable Word copy, and if you connect Google Drive, your photos and reports are already copied to your own Drive, where they stay.</p></details>
-    <details><summary>Where are my photos kept?</summary><p>In the job, in your company's Anthus account, so your team sees the same work and nothing is lost with a phone. They aren't added to your phone's photo library. If you connect Google Drive, the app also copies them to a Anthus folder in your own Drive.</p></details>
-    <details><summary>What happens when I remove a teammate?</summary><p>They lose access to your company, and the company's work leaves their device.</p></details>
+    <details><summary>Where are my photos kept?</summary><p>In the job, in your company's Anthus account, so your team sees the same work once it has synced. They aren't added to your phone's photo library. If you connect Google Drive, the app also copies them to a Anthus folder in your own Drive.</p></details>
+    <details><summary>What happens when I remove a teammate?</summary><p>They lose access to your company, and the company's work is removed from their phone at its next sync. Copies they already exported may remain.</p></details>
     <details><summary>How do I delete my account?</summary><p>In the app: <span class="hp-path">Account</span>, scroll to the bottom and tap <b>Delete my account</b>. You can also ask on our <a href="delete-account.html">delete account page</a>.</p></details>
   </div>
 </section>
