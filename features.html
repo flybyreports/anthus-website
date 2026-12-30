@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=52"><link rel="canonical" href="https://anthusapp.com/features.html">
+<link rel="stylesheet" href="home.css?v=53"><link rel="canonical" href="https://anthusapp.com/features.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
 <meta property="og:title" content="Features: Anthus">
@@ -150,18 +150,14 @@
   <div class="vote-head">
     <p class="eyebrow">Feature feedback</p>
     <h2 id="vote-h">What would make Anthus more useful?</h2>
-    <p>Tell us which upcoming capability would help you on the job. These ideas are not in the app yet.</p>
+    <p>Tell us what would help you on the job. We read every idea.</p>
   </div>
   <form id="vote-form" novalidate>
-    <fieldset>
-      <legend class="sr">Features you'd like</legend>
-      <label class="vopt"><input type="checkbox" name="f" value="Estimates and quotes"><span>Estimates and quotes</span></label>
-      <label class="vopt other"><span>Something else</span><input name="other" maxlength="300" placeholder="Tell us in a few words"></label>
-    </fieldset>
+    <label class="videa">Your idea <textarea name="other" rows="4" maxlength="1000" placeholder="What would help you on the job?" required></textarea></label>
     <div class="vote-row">
       <label class="vmail">Email <span class="opt-note">(optional: we'll tell you when it's ready, nothing else)</span><input name="email" type="email" autocomplete="email" maxlength="200"></label>
       <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
-      <button type="submit">Send my vote</button>
+      <button type="submit">Send my idea</button>
     </div>
     <p id="vote-note" role="status" aria-live="polite"></p>
   </form>
@@ -354,16 +350,16 @@
   if (!form) return;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var picks = Array.prototype.slice.call(form.querySelectorAll('input[name="f"]:checked')).map(function (x) { return x.value; });
+    var picks = [];
     var other = form.elements.other.value.trim(), email = form.elements.email.value.trim();
-    if (!picks.length && !other) { note.className = 'bad'; note.textContent = 'Pick at least one, or tell us something else.'; return; }
+    if (!picks.length && !other) { note.className = 'bad'; note.textContent = 'Tell us your idea in a few words.'; form.elements.other.focus(); return; }
     if (email && !/^\S+@\S+\.\S+$/.test(email)) { note.className = 'bad'; note.textContent = 'That email doesn\'t look right. You can also leave it empty.'; form.elements.email.focus(); return; }
     var button = form.querySelector('button'); button.disabled = true; note.className = ''; note.textContent = 'Sending…';
-    var body = { name: 'Feature vote', email: email, company: '', kind: 'vote', website: form.elements.website.value,
-      message: 'Feature vote: ' + (picks.join('; ') || '(none ticked)') + (other ? ' | Other: ' + other : '') + (email ? ' | Wants a note when ready' : '') };
+    var body = { name: 'Feature idea', email: email, company: '', kind: 'vote', website: form.elements.website.value,
+      message: 'Feature idea: ' + other + (email ? ' | Wants a note when ready' : '') };
     fetch('https://flyby-team.boogli.workers.dev/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || ''); }); })
-      .then(function () { form.reset(); note.className = 'good'; note.textContent = 'Thanks! We read every vote.'; })
+      .then(function () { form.reset(); note.className = 'good'; note.textContent = 'Thanks! We read every idea.'; })
       .catch(function (err) { note.className = 'bad'; note.textContent = (err && err.message) || 'That didn\'t send. Please try again, or email support@anthusapp.com.'; })
       .then(function () { button.disabled = false; });
   });

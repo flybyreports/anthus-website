@@ -826,3 +826,6 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 900px) { .fcards { grid-template-columns: 1fr; } .ways { margin-bottom: 72px; } }
 @media (max-width: 700px) { .ways-h { font-size: 26px; } .page-head.big .ph-sub { font-size: 17px; } }
 .ways .approach-grid.four { margin-bottom: 0; } .ways-types { margin-top: 40px; } .ways { padding-top: 8px; }
+.videa { display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
+.videa textarea { font: inherit; font-weight: 400; color: inherit; background: var(--card); border: 1px solid var(--line); box-shadow: var(--lift); border-radius: 14px; padding: 12px 14px; min-height: 120px; resize: vertical; }
+.videa textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
