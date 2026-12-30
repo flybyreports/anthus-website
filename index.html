@@ -6,7 +6,7 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="home.css?v=42"><link rel="canonical" href="https://anthusapp.com/">
+<link rel="stylesheet" href="home.css?v=43"><link rel="canonical" href="https://anthusapp.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
 <meta property="og:title" content="Anthus: Run the job from the job site">
@@ -31,13 +31,23 @@
 </header>
 
 <main>
-<section class="hero">
+<section class="hero big">
+<svg class="hero-word" viewBox="0 12 640 148" role="img" aria-label="Anthus"><g fill="currentColor"><path fill-rule="evenodd" d="M17 37H60C85 37 102 51 108 74 112 85 112 98 112 116V150H92V136C81 147 67 154 48 154 23 154 3 137 3 112 3 81 29 64 68 64 75 64 81 65 85 67 78 59 70 57 57 57H17ZM49 138C68 138 91 117 91 96 91 87 87 79 76 79 55 79 22 99 22 120 22 132 34 138 49 138Z"/><path d="M128 37H170C199 37 218 58 218 87V150H198V88C198 69 187 57 169 57H148V150H128Z"/><path d="M234 19H254V47H282V67H254V110C254 125 266 130 281 130H300V150H278C251 150 234 135 234 111Z"/><path d="M316 19H336V47C344 40 354 37 366 37 394 37 412 58 412 87V150H392V88C392 69 381 57 363 57 346 57 336 68 336 88V150H316Z"/><path transform="translate(300 0) rotate(180 173 93.5)" d="M128 37H170C199 37 218 58 218 87V150H198V88C198 69 187 57 169 57H148V150H128Z"/><path transform="translate(-21 0)" d="M648 57H596C583 57 576 62 576 71 576 80 583 84 599 87L617 91C642 96 654 105 654 122 654 139 639 151 616 151H555V131H614C627 131 634 127 634 119 634 111 628 107 614 104L595 100C569 94 556 85 556 68 556 50 572 37 596 37H648Z"/></g></svg>
+<div class="hero-body">
 <div class="pitch">
   <p class="eyebrow">Built for the people doing the work</p>
   <h1>Run the job from the job site.</h1>
-  <p>Organize photos and videos, capture notes by simply speaking, mark up images, scan documents, complete inspections, and create professional reports your clients can open without downloading an app.</p>
-  <p>Work offline. Keep your team connected. Get the job done.</p>
-  <p class="own">Your words. Your facts. Our reporting technology.</p>
+  <p class="sub">Photos, notes, checklists and reports in one simple app.</p>
+
+  <div class="get" id="download">
+    <!-- Until Apple approves the app there is no App Store link (the store page does not exist yet). On approval, add:
+         <a class="btn primary" href="https://apps.apple.com/app/id6835507781">Download for iPhone</a> -->
+    <div class="btn-pair">
+      <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a>
+      <a class="btn dark" href="#how">See how it works</a>
+    </div>
+    <p class="soon-note">iPhone app coming soon.</p>
+  </div>
 
   <div class="facts">
     <div><b>14 days</b><span>free to try</span></div>
@@ -45,17 +55,11 @@
     <div><b>$9.99</b><span>a month to start</span></div>
     <div><b>Free</b><span>view-only teammates</span></div>
   </div>
-
-  <div class="get" id="download">
-    <!-- Until Apple approves the app this is not a link (the store page does not exist yet). On approval, put back:
-         <a class="btn primary" href="https://apps.apple.com/app/id6835507781">Download for iPhone</a> -->
-    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a>
-    <p class="soon-note">iPhone app coming soon.</p>
-  </div>
 </div>
   <figure class="phone hero-phone">
     <div class="bezel"><img src="shots/home.jpg" width="690" height="1500" alt="Anthus on an iPhone: the Home screen"></div>
   </figure>
+</div>
 </section>
 
 <section class="built" aria-label="Built for">
@@ -64,12 +68,17 @@
 </section>
 
 <section class="how" id="how" aria-labelledby="how-h">
-  <div class="how-head"><p class="eyebrow">How it works</p><h2 id="how-h">Walk. Talk. Report.</h2></div>
+  <div class="how-head"><p class="eyebrow">How it works</p><h2 id="how-h">Walk. Talk. Report.</h2>
+    <p class="lead">Organize photos and videos, capture notes by simply speaking, mark up images, scan documents, complete inspections, and create professional reports your clients can open without downloading an app. Work offline. Keep your team connected. Get the job done.</p></div>
   <ol class="steps">
     <li><figure class="mini"><img src="shots/job.jpg" width="690" height="1500" alt="A job in Anthus with its photos" loading="lazy"></figure><div><span class="n">1</span><h3>Walk</h3><p>Take your photos on site. Each one is filed under the job and keeps the time and place it was taken.</p></div></li>
     <li><figure class="mini"><img src="step-talk.jpg?v=2" width="690" height="1500" alt="Recording a Walk &amp; Talk on site, with photos taken along the way" loading="lazy"></figure><div><span class="n">2</span><h3>Talk</h3><p>Say what you see as you go. Anthus drafts the report from your own words. Rather type? Use a checklist or start from your photos.</p></div></li>
     <li><figure class="mini"><img src="step-send.jpg?v=2" width="690" height="1500" alt="Previewing a finished roof inspection report before sending it to the client" loading="lazy"></figure><div><span class="n">3</span><h3>Send</h3><p>Read it, change any word, pick a style and send your client a clean PDF or a view-only link.</p></div></li>
   </ol>
+  <div class="btn-pair center">
+    <a class="btn primary" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get the app</a>
+    <a class="btn dark" href="features.html">See all features</a>
+  </div>
 </section>
 
 <section class="approach" id="approach" aria-labelledby="approach-h">
@@ -78,7 +87,8 @@
     <h2 id="approach-h">Your expertise drives the report. Our technology helps put it together.</h2>
     <p class="lead"><b>Your work shouldn't be AI guesswork.</b> Anthus builds the report from what you said and saw on site, and you read every line before it goes.</p>
   </div>
-  <div class="approach-grid">
+  <div class="slider">
+  <div class="approach-grid track" id="approach-track" tabindex="0" aria-label="How we work, six cards. Scroll sideways for more.">
     <div><h3>Your words first</h3><p>The report is drafted from what you said on site and the photos you took. Anthus organizes your observations into a professional report; the findings are yours.</p></div>
     <div><h3>You're in charge of every word</h3><p>Read every line and change anything before it goes.</p></div>
     <div><h3>Facts that stay attached</h3><p>Every photo keeps the time and place it was taken, with a mark when it was taken at the job address, printed right beside it in the report.</p></div>
@@ -86,10 +96,16 @@
     <div><h3>Your company's work stays yours</h3><p>Jobs, photos and reports live in your company's account, seen by your team and whoever you choose to share a report with, never in anyone's personal camera roll.</p></div>
     <div><h3>Dependable, report after report</h3><p>Twelve report types, your logo and your choice of style, so every report from your company looks and reads like your company.</p></div>
   </div>
+  <div class="slide-nav"><button type="button" data-dir="-1" aria-label="Previous cards" aria-controls="approach-track">&larr;</button><button type="button" data-dir="1" aria-label="Next cards" aria-controls="approach-track">&rarr;</button></div>
+  </div>
   <div class="approach-next">
     <p class="eyebrow">Where we're headed</p>
     <p>We're developing our own specialized reporting technology around how contractors and inspectors actually work, to keep improving factual integrity, privacy and consistency, with fully offline reporting as the goal. That's our direction, not a list of what the app does today.</p>
     <p class="own">Your words. Your facts. Our reporting technology.</p>
+  </div>
+  <div class="btn-pair center">
+    <a class="btn primary" data-getapp href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get the app</a>
+    <a class="btn dark" href="pricing.html">See pricing</a>
   </div>
 </section>
 
@@ -303,7 +319,9 @@
   // Everyone else (computers, iPhones, iPads): open the Get the app panel.
   var d = document.getElementById('getdlg');
   if (!d || typeof d.showModal !== 'function') return;
-  b.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
+  [b].concat([].slice.call(document.querySelectorAll('[data-getapp]'))).forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); d.showModal(); });
+  });
   document.getElementById('getdlg-x').addEventListener('click', function () { d.close(); });
   d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
 })();
@@ -317,6 +335,22 @@
     var m = f.elements.message; if (!m.value.trim()) m.value = a.getAttribute('data-prefill');
     setTimeout(function () { m.focus(); m.setSelectionRange(m.value.length, m.value.length); }, 400);
   });
+})();
+</script>
+<script>
+(function () {
+  // Sideways cards: the arrows move one card at a time and grey out at either end.
+  var t = document.getElementById('approach-track'); if (!t) return;
+  var btns = document.querySelectorAll('.slide-nav button');
+  function step() { var c = t.children[0]; return c ? c.getBoundingClientRect().width + 16 : t.clientWidth; }
+  function sync() {
+    var max = t.scrollWidth - t.clientWidth - 2;
+    btns[0].disabled = t.scrollLeft <= 2; btns[1].disabled = t.scrollLeft >= max;
+    t.parentNode.querySelector('.slide-nav').hidden = max <= 0;
+  }
+  [].forEach.call(btns, function (b) { b.addEventListener('click', function () { t.scrollBy({ left: step() * +b.getAttribute('data-dir'), behavior: 'smooth' }); }); });
+  t.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+  window.addEventListener('resize', sync); sync();
 })();
 </script>
 <script src="nav.js?v=1"></script>

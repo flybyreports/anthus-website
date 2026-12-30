@@ -521,3 +521,113 @@ footer .social svg { width: 20px; height: 20px; fill: currentColor; }
   footer div:first-child { gap: 10px 18px; }
   footer .social { margin-left: -4px; }
 }
+
+/* ===== Open, product-first pass (30 December 2026) =====
+   Floating pill header, gold + ink button pairs, giant wordmark hero with the phone in front,
+   more air between sections, a soft ground shadow under products, and sideways-scrolling cards. */
+
+/* 1. Floating header: a white rounded bar that floats just below the top edge */
+.bar { background: transparent; border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 12px 0 0; pointer-events: none; }
+.bar-in { pointer-events: auto; width: min(1120px, 100% - 24px); min-height: 60px; padding: 0 10px 0 24px; background: var(--card);
+  border-radius: 999px; box-shadow: 0 0 0 1px var(--line), 0 6px 24px rgba(21, 21, 21, .08); }
+.nav { margin-left: auto; margin-right: auto; }
+.nav a:hover { background: var(--band); }
+.nav a[aria-current="page"] { background: var(--band); box-shadow: none; }
+html { scroll-padding-top: 96px; }
+@media (max-width: 1000px) { .nav { margin-right: 0; } }
+@media (max-width: 700px) {
+  .bar { padding-top: 8px; }
+  .bar-in { width: calc(100% - 16px); padding: 0 8px 0 18px; min-height: 56px; }
+  .bar.open .bar-in { border-radius: 28px 28px 0 0; }
+  .bar.open .nav { left: 0; right: 0; top: 100%; padding: 4px 18px 14px; background: var(--card); border-bottom: 0;
+    border-radius: 0 0 28px 28px; box-shadow: 0 0 0 1px var(--line), 0 18px 30px rgba(21, 21, 21, .10); clip-path: inset(0 -40px -60px -40px); }
+}
+
+/* 2. Buttons come in pairs: gold for the main action, ink for the second */
+.btn.primary { background: var(--gold); color: var(--on-gold); }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.dark, .btn.ghost { background: var(--brand); color: var(--on-brand); border-color: transparent; display: inline-flex; }
+.btn.dark:hover, .btn.ghost:hover { filter: brightness(1.15); }
+.btn-pair { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn-pair .btn { min-width: 180px; }
+.btn-pair.center { justify-content: center; }
+.cta .btn.light { background: #151515; color: #fff; }
+
+/* 3. Hero: the wordmark set huge, the phone standing in front of it */
+.hero.big { display: block; width: min(1120px, 100% - 48px); padding: 72px 0 24px; }
+.hero-word { display: block; width: 100%; height: auto; color: var(--fg); margin: 0; }
+.hero-body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: start; }
+.hero.big .pitch { grid-column: 1 / span 6; padding-top: 40px; }
+.hero.big h1 { font-size: 52px; letter-spacing: -.015em; margin-bottom: 14px; }
+.hero.big .sub { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 34ch; }
+.hero.big .facts { grid-template-columns: repeat(4, auto); justify-content: start; border-top: 0; margin: 36px 0 0; gap: 0; }
+.hero.big .facts div, .hero.big .facts div:nth-child(even) { border: 0; padding: 0 16px 0 0; }
+.hero.big .facts div + div { border-left: 1px solid var(--line); padding-left: 16px; }
+.hero.big .facts b { font-size: 22px; }
+.hero.big .facts span { font-size: 13.5px; }
+.hero.big .soon-note { text-align: left; margin-top: 12px; }
+.hero.big .hero-phone { grid-column: 8 / span 5; justify-self: center; max-width: 300px; width: 100%; margin-top: -170px; position: relative; z-index: 1; }
+@media (max-width: 1000px) {
+  .hero.big .pitch { grid-column: 1 / span 7; }
+  .hero.big .hero-phone { grid-column: 8 / span 5; margin-top: -110px; }
+  .hero.big h1 { font-size: 44px; }
+  .hero.big .facts { grid-template-columns: 1fr 1fr; row-gap: 16px; }
+  .hero.big .facts div:nth-child(3) { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .hero.big { width: calc(100% - 32px); padding: 40px 0 8px; }
+  .hero-body { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hero.big .pitch, .hero.big .hero-phone { grid-column: 1 / -1; }
+  .hero.big .pitch { padding-top: 20px; }
+  .hero.big h1 { font-size: 36px; }
+  .hero.big .sub { font-size: 17px; }
+  .hero.big .hero-phone { margin-top: 40px; max-width: 250px; }
+  .btn-pair .btn { flex: 1 1 100%; }
+  .hero.big .soon-note { text-align: center; }
+}
+
+/* 5. Products sit on the page with a soft ground shadow, no frames or busy backgrounds */
+.hero-phone::after, .mini::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: -26px; height: 28px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 21, 21, .22), transparent); z-index: -1; }
+.hero-phone .bezel { box-shadow: 0 30px 50px -20px rgba(21, 21, 21, .35); }
+.mini { position: relative; box-shadow: 0 16px 26px -14px rgba(21, 21, 21, .40); }
+.mini::after { bottom: -16px; height: 16px; }
+@media (prefers-color-scheme: dark) { .hero-phone::after, .mini::after { background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); } }
+
+/* 4. More air: fewer things per screen, bigger headings, centered section openers */
+.built { border-top: 0; justify-content: center; padding: 48px 0 8px; }
+.how { padding: 112px 0 32px; }
+.how-head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+.how-head h2, .approach h2 { font-size: 44px; line-height: 1.08; letter-spacing: -.015em; margin: 0 0 16px; }
+.how-head .lead { font-size: 18px; color: var(--muted); margin: 0 auto; max-width: 62ch; }
+.steps { gap: 40px; }
+.how .btn-pair { margin-top: 64px; }
+.approach { border-top: 0; margin-top: 64px; padding-top: 96px; }
+.approach-head { text-align: center; margin: 0 auto; }
+.approach .lead { margin: 0 auto; max-width: 60ch; }
+.approach-next { margin: 40px auto 0; text-align: center; }
+.approach .btn-pair { margin-top: 36px; }
+.next-row { padding: 96px 0 96px; }
+@media (max-width: 700px) {
+  .how { padding-top: 72px; }
+  .how-head { margin-bottom: 36px; }
+  .how-head h2, .approach h2 { font-size: 32px; }
+  .approach { padding-top: 64px; margin-top: 32px; }
+  .next-row { padding: 56px 0; }
+  .how .btn-pair { margin-top: 44px; }
+}
+
+/* 6. Sideways cards: swipe or use the arrows */
+.slider { position: relative; margin-top: 40px; }
+.approach-grid.track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(280px, calc((100% - 32px) / 3)); grid-template-columns: none;
+  gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; padding: 4px 2px 18px; margin: 0; scrollbar-width: none; overscroll-behavior-x: contain; }
+.approach-grid.track::-webkit-scrollbar { display: none; }
+.approach-grid.track > div { scroll-snap-align: start; padding: 26px 24px; border-radius: 22px; min-height: 200px; text-align: left; }
+.approach-grid.track h3 { font-size: 19px; color: var(--fg); margin-bottom: 10px; }
+.slide-nav { display: flex; justify-content: center; gap: 10px; margin-top: 12px; }
+.slide-nav button { width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--card); box-shadow: var(--lift); color: var(--fg); cursor: pointer;
+  display: inline-grid; place-items: center; font-size: 22px; line-height: 1; }
+.slide-nav button:hover { background: var(--gold); color: var(--on-gold); }
+.slide-nav button[disabled] { opacity: .35; cursor: default; background: var(--card); color: var(--fg); }
+@media (max-width: 1000px) { .approach-grid.track { grid-auto-columns: minmax(260px, calc((100% - 16px) / 2)); } }
+@media (max-width: 700px) { .approach-grid.track { grid-auto-columns: 82%; } }
