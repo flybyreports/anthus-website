@@ -829,3 +829,11 @@ html { scroll-padding-top: 96px; }
 .videa { display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
 .videa textarea { font: inherit; font-weight: 400; color: inherit; background: var(--card); border: 1px solid var(--line); box-shadow: var(--lift); border-radius: 14px; padding: 12px 14px; min-height: 120px; resize: vertical; }
 .videa textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* How we work on a soft yellow band (owner, 30 December 2026) */
+.approach { background: var(--soft); color: var(--on-soft); box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); margin-top: 0; padding-top: 88px; padding-bottom: 88px; }
+.approach .lead, .approach .eyebrow { color: var(--on-soft); }
+.approach .lead { opacity: .8; }
+.approach-grid.four > div { box-shadow: 0 0 0 1px rgba(21, 21, 21, .06), 0 8px 24px -12px rgba(21, 21, 21, .18); }
+.approach + .next-row { padding-top: 88px; }
+@media (max-width: 700px) { .approach { padding-top: 56px; padding-bottom: 56px; } }
