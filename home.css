@@ -742,3 +742,49 @@ html { scroll-padding-top: 96px; }
 @media (max-width: 1000px) { .plans.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .tryfirst { padding: 18px; } .tryfirst p:last-child { font-size: 16px; } }
 @media (max-width: 700px) { .soon-note .how-link { display: block; margin: 6px 0 0; } }
+
+/* Field Pencil on an ink band (owner, 30 December 2026) */
+.gear { background: #151515; color: #FFFFFF; }
+@media (max-width: 860px) { .gear { background: #151515; } }
+.gear-copy h2, .gear .vmail, .gear-prices b { color: #FFFFFF; }
+.gear-copy > p, .gear .small, .gear .vmail .opt-note, .gear-prices span, .gear-img figcaption { color: #B8B8B3; }
+.gear-prices li { background: #232323; box-shadow: 0 0 0 1px #2E2E2E; }
+.gear .vmail input { background: #1F1F1F; border-color: #3A3A3A; color: #FFFFFF; }
+.gear .vmail input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.gear button { background: var(--gold); color: var(--on-gold); }
+#gear-note.good { color: var(--gold); } #gear-note.bad { color: #FFB4AB; }
+.gear :focus-visible { outline-color: var(--gold); }
+
+/* Pricing pass 2 (30 December 2026): free-first stepper, icon grid for what every plan includes */
+.ms { font-family: "Material Symbols Outlined"; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased; font-feature-settings: "liga"; }
+.pricing { padding-top: 80px; }
+.pricing-head { margin-bottom: 36px; }
+.pricing-head p { font-size: 18px; max-width: 620px; margin: 0 auto; }
+.tryfirst { background: transparent; color: var(--fg); padding: 0; max-width: 1000px; margin: 0 auto 48px; text-align: center; }
+.tryfirst .eyebrow { color: var(--muted); margin: 0 0 16px; }
+.trysteps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: var(--card); border-radius: 22px; box-shadow: var(--lift); position: relative; }
+.trysteps li { padding: 22px 22px 20px; display: grid; gap: 4px; justify-items: center; position: relative; }
+.trysteps li + li::before { content: ""; position: absolute; left: 0; top: 22px; bottom: 22px; width: 1px; background: var(--line); }
+.trysteps li + li::after { content: ""; position: absolute; left: -9px; top: 33px; width: 18px; height: 18px; border-radius: 50%; background: var(--card); box-shadow: 0 0 0 1px var(--line);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%23151515' stroke-width='2.4'/%3E%3C/svg%3E"); background-size: 12px; background-repeat: no-repeat; background-position: center; }
+.trysteps .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-weight: 500; margin-bottom: 6px; }
+.trysteps b { font-weight: 500; font-size: 16.5px; }
+.trysteps li > span:last-child { font-size: 14px; color: var(--muted); }
+.includes { max-width: 1000px; margin: 56px auto 0; padding: 40px 36px; background: var(--band); border-radius: 28px; text-align: center; }
+.includes h2 { font-size: 30px; line-height: 1.15; font-weight: 500; letter-spacing: -.01em; margin: 0 0 26px; }
+.includes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: left; flex-direction: unset; max-width: none; margin: 0; }
+.includes li { display: flex; align-items: center; gap: 14px; background: var(--card); box-shadow: var(--lift); border-radius: 18px; padding: 16px 18px; font-weight: 500; font-size: 15.5px; }
+.includes li::before { content: none; }
+.includes .ms { flex: none; display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 22px; }
+@media (prefers-color-scheme: dark) { .trysteps li + li::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l6 6-6 6' fill='none' stroke='%23ECECEC' stroke-width='2.4'/%3E%3C/svg%3E"); } }
+@media (max-width: 900px) { .includes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .pricing { padding-top: 48px; }
+  .trysteps { grid-template-columns: 1fr; }
+  .trysteps li { grid-template-columns: 34px 1fr; justify-items: start; text-align: left; column-gap: 14px; padding: 16px 18px; }
+  .trysteps .n { grid-row: span 2; margin: 0; }
+  .trysteps li + li::before { left: 18px; right: 18px; top: 0; bottom: auto; width: auto; height: 1px; }
+  .trysteps li + li::after { display: none; }
+  .includes { padding: 28px 16px; border-radius: 22px; } .includes h2 { font-size: 24px; }
+  .includes ul { grid-template-columns: 1fr; }
+}

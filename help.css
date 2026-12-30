@@ -154,3 +154,32 @@ html { scroll-padding-top: 150px; }
   html { scroll-padding-top: 140px; }
   .hp-help { padding: 44px 20px; } .hp-help h2 { font-size: 30px; }
 }
+
+/* Help review pass (30 December 2026): grouped task cards, search results with snippets, clear button */
+.hp-search input { padding-right: 56px; }
+.hp-clear { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--band); color: var(--fg); cursor: pointer; display: inline-grid; place-items: center; }
+.hp-clear[hidden] { display: none; }
+.hp-search input::-webkit-search-cancel-button { display: none; }
+.hp-eg { margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+.hp-eg button { border: 0; background: var(--card); box-shadow: var(--lift); border-radius: 999px; padding: 4px 12px; margin: 2px; font-size: 14px; cursor: pointer; color: var(--fg); }
+.hp-eg button:hover { background: var(--gold); color: var(--on-gold); }
+.hp-results { max-width: 720px; margin: 16px auto 0; text-align: left; }
+.hp-results ul { list-style: none; margin: 0; padding: 6px; background: var(--card); border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 14px 34px rgba(21, 21, 21, .10); }
+.hp-results li a { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; color: var(--fg); text-decoration: none; }
+.hp-results li a:hover, .hp-results li a:focus-visible { background: var(--band); }
+.hp-results b { font-weight: 500; font-size: 16px; }
+.hp-results .in { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hp-results .snip { font-size: 14px; color: var(--muted); }
+.hp-results .hp-none { text-align: center; margin: 4px 0 0; }
+.hp-groups { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.hp-groups > li { background: var(--card); box-shadow: var(--lift); border-radius: 22px; padding: 20px 22px; }
+.hp-groups .ms { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 22px; margin-bottom: 12px; }
+.hp-groups h2 { font-size: 18px; font-weight: 500; margin: 0 0 8px; }
+.hp-groups ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hp-groups ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.hp-groups ul a:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.hp-help p a { color: var(--fg); font-weight: 500; }
+@media (max-width: 900px) { .hp-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hp-groups { grid-template-columns: 1fr; } }
+
+.hp-results .hp-none a { color: var(--fg); font-weight: 500; }
