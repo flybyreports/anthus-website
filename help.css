@@ -260,3 +260,4 @@ html { scroll-padding-top: 150px; }
 .hp-sub-center .hp-sub-in > a:first-child { margin-left: auto; }
 .hp-sub-center .hp-sub-in > a:last-child { margin-right: auto; }
 .hp-search .hp-clear .ms { position: static; left: auto; top: auto; transform: none; color: var(--fg); font-size: 22px; }
+.hp-sub-center .hp-sub-in { width: fit-content; max-width: min(var(--wrap), 100% - 2 * var(--gutter)); }
