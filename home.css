@@ -933,3 +933,14 @@ footer .social a.foot-mail { width: auto; height: auto; margin-right: 6px; font-
 /* No cream strip between the yellow call-to-action and the black footer */
 main:has(> section.cta:last-child) + .brandfoot { margin-top: 0; }
 main > section.cta:last-child { margin-bottom: 0; }
+
+/* Features rows: phone and copy grouped tightly, text aligned near the top third (31 December 2026) */
+@media (min-width: 901px) {
+  .features .frow { grid-template-columns: minmax(220px, 300px) minmax(0, 520px); justify-content: center; column-gap: clamp(32px, 4vw, 56px); align-items: start; }
+  .features .frow .frow-phone { grid-column: 1; order: 0; justify-self: end; }
+  .features .frow .frow-text { grid-column: 2; order: 0; padding-top: clamp(48px, 9vw, 120px); }
+  .features .frow.flip { grid-template-columns: minmax(0, 520px) minmax(220px, 300px); }
+  .features .frow.flip .frow-text { grid-column: 1; order: 0; }
+  .features .frow.flip .frow-phone { grid-column: 2; order: 0; justify-self: start; }
+}
+@media (min-width: 901px) { .features .frow .frow-phone, .features .frow .frow-text { grid-row: 1; } }
