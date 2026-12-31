@@ -238,3 +238,21 @@ html { scroll-padding-top: 150px; }
 @media (min-width: 1180px) { .hp-sub-in:has(.hp-mini) { -webkit-mask-image: none; mask-image: none; padding-right: 6px; justify-content: center; } }
 .hp-body .hp-tip { clear: both; }
 .hp-body:has(.hp-shot)::after { content: ""; display: block; clear: both; }
+
+/* Help preview: app + Office shown with real screenshots */
+.hp-duo { margin: 40px auto 0; max-width: 1040px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; align-items: center; text-align: left; background: var(--card); box-shadow: var(--lift); border-radius: 28px; padding: 36px 40px; overflow: hidden; }
+.hp-duo-text h2 { font-size: 26px; line-height: 1.2; font-weight: 500; margin: 0 0 14px; }
+.hp-duo-text p { margin: 0 0 12px; color: var(--muted); font-size: 15.5px; }
+.hp-duo-text b { color: var(--fg); font-weight: 500; }
+.hp-duo-text a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.hp-duo-foot { font-size: 14px !important; margin-top: 16px !important; }
+.hp-duo-art { position: relative; padding: 0 0 28px; }
+.hp-browser { position: relative; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 24px 48px -24px rgba(21, 21, 21, .35); padding-top: 26px; }
+.hp-browser .dots { position: absolute; top: 9px; left: 12px; display: flex; gap: 6px; }
+.hp-browser .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.hp-browser img { display: block; width: 100%; height: auto; border-top: 1px solid var(--line); }
+.hp-duo-phone { position: absolute; right: -6px; bottom: 0; width: 30%; max-width: 150px; margin: 0; }
+.hp-duo-phone .bezel { border-radius: 24px; padding: 5px; box-shadow: 0 20px 40px -16px rgba(21, 21, 21, .45); }
+.hp-duo-phone .bezel img { border-radius: 20px; }
+.hp-duo-phone .bezel::before { top: 9px; width: 36px; height: 10px; }
+@media (max-width: 860px) { .hp-duo { grid-template-columns: 1fr; padding: 28px 24px; gap: 28px; } }
