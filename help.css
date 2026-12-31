@@ -256,3 +256,4 @@ html { scroll-padding-top: 150px; }
 .hp-duo-phone .bezel img { border-radius: 20px; }
 .hp-duo-phone .bezel::before { top: 9px; width: 36px; height: 10px; }
 @media (max-width: 860px) { .hp-duo { grid-template-columns: 1fr; padding: 28px 24px; gap: 28px; } }
+.hp-duo { max-width: none; width: 100%; box-sizing: border-box; }
