@@ -189,3 +189,18 @@ html { scroll-padding-top: 150px; }
 .hp-offline p { margin: 0; }
 @media (max-width: 600px) { .hp-offline { grid-template-columns: 1fr; } }
 .hp-soon a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+
+/* Two ways to work: mobile app + Anthus Office (31 December 2026) */
+.hp-ways { margin: 36px auto 0; max-width: 880px; text-align: left; }
+.hp-ways > h2 { text-align: center; font-size: 24px; font-weight: 500; margin: 0 0 16px; }
+.hp-ways-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.hp-way { background: var(--card); box-shadow: var(--lift); border-radius: 22px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; }
+.hp-way .ms { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 22px; margin-bottom: 12px; }
+.hp-way h3 { margin: 0 0 6px; font-size: 18px; font-weight: 500; }
+.hp-way > p { margin: 0 0 16px; color: var(--muted); flex: 1; }
+.hp-way .hp-way-note { flex: 0; margin: 10px 0 0; font-size: 13.5px; }
+.hp-way-note a, .hp-ways-foot a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.hp-ways-foot { text-align: center; color: var(--muted); margin: 14px 0 0; font-size: 15px; }
+.hp-plat { display: inline-block; font-size: 12px; font-weight: 500; line-height: 1; padding: 4px 8px; border-radius: 999px; background: var(--band); color: var(--fg); margin-right: 6px; vertical-align: 2px; }
+@media (min-width: 1100px) { .hp-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .hp-ways-grid { grid-template-columns: 1fr; } }
