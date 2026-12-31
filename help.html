@@ -5,8 +5,8 @@
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_back,chevron_right,close,search&display=block">
-<link rel="stylesheet" href="home.css?v=65"><link rel="stylesheet" href="help.css?v=11">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=build,close,computer,description,group,help,photo_camera,rocket_launch,search,smartphone,wifi_off&display=block">
+<link rel="stylesheet" href="home.css?v=65"><link rel="stylesheet" href="help.css?v=12">
 <link rel="canonical" href="https://anthusapp.com/help.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://anthusapp.com/help.html">
 <meta property="og:image" content="https://anthusapp.com/share.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I open my report in Word or Google Docs?", "acceptedAnswer": {"@type": "Answer", "text": "Share it as an Editable copy: a standard .docx file that opens in Word, Google Docs or Pages. Export a PDF for sharing or printing. Changes to an exported copy do not update the report in Anthus."}}, {"@type": "Question", "name": "Is there a free version?", "acceptedAnswer": {"@type": "Answer", "text": "Every new company gets its first job and first complete report free, PDF included, before choosing a plan. Every paid plan also starts with a 14-day free trial for new subscribers, and view-only teammates are always free."}}, {"@type": "Question", "name": "Do I need a password?", "acceptedAnswer": {"@type": "Answer", "text": "No. You sign in with your email address and a 6-digit code we email you. There are no passwords to remember."}}, {"@type": "Question", "name": "Does my client need the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Clients get a PDF, a view-only link that opens in any browser, a printed copy or an editable copy for Word, Google Docs or Pages."}}, {"@type": "Question", "name": "Can I change what the report says?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, every word. The app drafts the report from what you said, and you can change anything before it goes."}}, {"@type": "Question", "name": "Can I work without a signal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can take photos and video, make and edit a report and preview its PDF with no connection. Everything uploads by itself when you're back online. Signing in, the client link, emailing the office, inviting people and buying a plan need a connection."}}, {"@type": "Question", "name": "How do I cancel my plan?", "acceptedAnswer": {"@type": "Answer", "text": "Plans are billed by the app store, so you cancel there. On iPhone or iPad: Settings, your name, Subscriptions, Anthus. On Android: Google Play, your profile, Payments and subscriptions, Subscriptions. Your work is yours to keep: save any report as a PDF or an editable Word copy, and if you connect Google Drive, your photos and reports are already copied to your own Drive, where they stay."}}, {"@type": "Question", "name": "Where are my photos kept?", "acceptedAnswer": {"@type": "Answer", "text": "In the job, in your company's Anthus account, so your team sees the same work once it has synced. They are not added to your phone's photo library. If you connect Google Drive, the app also copies them to a Anthus folder in your own Drive."}}, {"@type": "Question", "name": "How do I delete my account?", "acceptedAnswer": {"@type": "Answer", "text": "In the app: Account, scroll to the bottom, Delete my account. You can also ask from the delete account page on this website."}}]}</script>
 </head>
 <body>
 
@@ -28,37 +29,54 @@
 </header>
 
 <main>
-<section class="hp-hero" id="hp-home">
+<section class="hp-hero">
+  <p class="eyebrow">Help</p>
   <h1>How can we help?</h1>
+  <p class="lead">Find answers about jobs, reports, sharing, your team, your account and Anthus Office.</p>
   <div class="hp-search" role="search">
     <span class="ms" aria-hidden="true">search</span>
     <label for="hp-q" class="sr">Search help</label>
-    <input id="hp-q" type="search" placeholder="Search for a question or topic" autocomplete="off" aria-controls="hp-results">
+    <input id="hp-q" type="search" placeholder="Search help (e.g., export a report)" autocomplete="off" aria-describedby="hp-eg" aria-controls="hp-results">
     <button type="button" class="hp-clear" id="hp-clear" aria-label="Clear search" hidden><span class="ms" aria-hidden="true">close</span></button>
   </div>
+  <p class="hp-eg" id="hp-eg">Try: <button type="button" data-q="export a report">export a report</button> <button type="button" data-q="no signal">no signal</button> <button type="button" data-q="cancel plan">cancel plan</button></p>
   <div id="hp-results" class="hp-results" aria-live="polite"></div>
-  <ul class="hp-cats" aria-label="Help topics">
-    <li><a href="#topic-getting-started"><b>Getting started</b><span>Set up your account and create your first job.</span><i class="ms" aria-hidden="true">chevron_right</i></a></li>
-    <li><a href="#topic-reports"><b>Reports</b><span>Create, customize, export and share reports.</span><i class="ms" aria-hidden="true">chevron_right</i></a></li>
-    <li><a href="#topic-jobs-photos"><b>Jobs and photos</b><span>Capture and organize your work.</span><i class="ms" aria-hidden="true">chevron_right</i></a></li>
-    <li><a href="#topic-office-team"><b>Office and team</b><span>Manage visits, reports and teammates.</span><i class="ms" aria-hidden="true">chevron_right</i></a></li>
-    <li><a href="#topic-account-billing"><b>Account and billing</b><span>Plans, subscriptions and account settings.</span><i class="ms" aria-hidden="true">chevron_right</i></a></li>
-    <li><a href="#topic-troubleshooting"><b>Troubleshooting</b><span>Offline work, syncing and common problems.</span><i class="ms" aria-hidden="true">chevron_right</i></a></li>
-  </ul>
-</section>
-<nav class="hp-crumbs" id="hp-crumbs" aria-label="Breadcrumb" hidden></nav>
-<section class="hp-topic" id="hp-topic" aria-labelledby="hp-topic-h" hidden></section>
-<section class="hp-sec" id="ways" aria-labelledby="ways-h">
-  <header><p class="eyebrow">Getting started</p><h2 id="ways-h">The mobile app and Anthus Office</h2><p>One Anthus account. Two ways to work.</p></header>
-  <div class="hp-body">
-    <p>Sign in with your Anthus account on your phone or at <a href="https://app.anthusapp.com/">app.anthusapp.com</a>. Capture and create reports on your phone; use Office for reviews, visits and team coordination.</p>
-    <ul>
-      <li><b>Anthus mobile app:</b> capture photos, use Walk &amp; Talk, scan paperwork and create reports in the field. <a href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get it on Google Play</a>. iPhone and iPad app coming soon.</li>
-      <li><b>Anthus Office:</b> manage jobs, assign visits, review and send reports, and manage your team from your computer. <a href="https://app.anthusapp.com/">Sign in to Office</a>.</li>
-    </ul>
-    <p>New to Anthus? <a href="https://app.anthusapp.com/signup/">Create your company on the web</a> or in the mobile app.</p>
+  <div class="hp-ways" aria-labelledby="ways-h">
+    <h2 id="ways-h">One Anthus account. Two ways to work.</h2>
+    <div class="hp-ways-grid">
+      <div class="hp-way"><span class="ms" aria-hidden="true">smartphone</span><h3>Anthus mobile app</h3><p>Capture photos, use Walk &amp; Talk, document jobs and create reports in the field.</p><a class="btn primary sm" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get the app</a><p class="hp-way-note">On Google Play. iPhone and iPad app coming soon.</p></div>
+      <div class="hp-way"><span class="ms" aria-hidden="true">computer</span><h3>Anthus Office</h3><p>Manage jobs, assign visits, review reports and coordinate your team from your computer.</p><a class="btn dark sm" href="https://app.anthusapp.com/">Sign in to Office</a><p class="hp-way-note"><a href="#office">How Anthus Office works</a></p></div>
+    </div>
+    <p class="hp-ways-foot">Use the same Anthus account on both. New to Anthus? <a href="https://app.anthusapp.com/signup/">Create your company on the web</a> or in the mobile app.</p>
   </div>
+  <ul class="hp-groups" aria-label="Help topics">
+    <li><span class="ms" aria-hidden="true">rocket_launch</span><h2>Getting started</h2><ul><li><a href="#start">Create an account and sign in</a></li><li><a href="#first-report">Your first report</a></li></ul></li>
+    <li><span class="ms" aria-hidden="true">photo_camera</span><h2>Jobs and photos</h2><ul><li><a href="#photos">Manage jobs and photos</a></li><li><a href="#share">Share photos</a></li></ul></li>
+    <li><span class="ms" aria-hidden="true">description</span><h2>Reports</h2><ul><li><a href="#report">Create and edit reports</a></li><li><a href="#look">Customize reports</a></li><li><a href="#send">Send and sign reports</a></li><li><a href="#word-docs">Export to PDF, Word or Google Docs</a></li></ul></li>
+    <li><span class="ms" aria-hidden="true">computer</span><h2>Anthus Office</h2><ul><li><a href="#office">Manage jobs, visits, reports and teams</a></li></ul></li>
+    <li><span class="ms" aria-hidden="true">group</span><h2>Account and billing</h2><ul><li><a href="#team">Team access</a></li><li><a href="#plans">Plans, trials and canceling</a></li></ul></li>
+    <li><span class="ms" aria-hidden="true">build</span><h2>Troubleshooting</h2><ul><li><a href="#troubleshooting">Sign-in codes and syncing</a></li><li><a href="#offline">Offline work and data</a></li></ul></li>
+    <li><span class="ms" aria-hidden="true">help</span><h2>Resources</h2><ul><li><a href="#questions">Common questions</a></li><li><a href="#guides">Guides and templates</a></li><li><a href="#contact-support">Contact support</a></li><li><a href="#next">Suggest a feature</a></li></ul></li>
+  </ul>
+  <div class="btn-pair center hp-avail"><a class="btn dark" href="#contact-support">Contact support</a></div>
 </section>
+<nav class="hp-sub" aria-label="Help topics"><div class="hp-sub-in">
+  <a href="#start">Getting started</a>
+  <a href="#first-report">Your first report</a>
+  <a href="#photos">Jobs and photos</a>
+  <a href="#share">Share photos</a>
+  <a href="#report">Create and edit reports</a>
+  <a href="#look">Customize reports</a>
+  <a href="#send">Send and sign reports</a>
+  <a href="#office">Anthus Office</a>
+  <a href="#team">Team access</a>
+  <a href="#plans">Plans and billing</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#offline">Offline work and data</a>
+  <a href="#questions">Common questions</a>
+  <a href="#guides">Guides and templates</a>
+  <a href="#contact-support">Contact support</a>
+</div></nav>
 
 <section class="hp-quick" id="first-report" aria-labelledby="quick-h">
   <div class="hp-quick-in">
@@ -256,27 +274,6 @@
   </div>
 </section>
 
-<section class="hp-sec" id="connect" aria-labelledby="connect-h">
-  <header><p class="eyebrow">Office and team</p><h2 id="connect-h">Connect your office</h2><p>Send finished reports to the systems you already use.</p></header>
-  <div class="hp-body">
-    <p>In <span class="hp-path">Account › Integrations</span> you can have every finished report emailed to your office with the PDF attached. Zapier and an <a href="api.html">API</a> are included too. Use another system? <a href="mailto:support@anthusapp.com?subject=Connect%20my%20system%20to%20Anthus">Tell us which one</a>.</p>
-  </div>
-</section>
-
-<section class="hp-sec" id="data" aria-labelledby="data-h">
-  <header><p class="eyebrow">Account</p><h2 id="data-h">Your data</h2><p>Where your work is kept, and how to keep your own copy.</p></header>
-  <div class="hp-body">
-    <p>Jobs, photos, video, scans and reports are saved to your company's Anthus account. Want your own copy too? <span class="hp-path">Account › Connect Google Drive</span> copies photos, videos, report PDFs and scans to a Anthus folder in your Drive. The app can only see the files it puts there. See our <a href="privacy.html">Privacy Policy</a>.</p>
-  </div>
-</section>
-
-<section class="hp-sec" id="delete-account" aria-labelledby="del-h">
-  <header><p class="eyebrow">Account</p><h2 id="del-h">Delete your account</h2><p>Remove your Anthus account.</p></header>
-  <div class="hp-body">
-    <p>In the mobile app, go to <span class="hp-path">Account</span>, scroll to the bottom and tap <b>Delete my account</b>. You can also ask on our <a href="delete-account.html">delete account page</a>.</p>
-  </div>
-</section>
-
 <section class="hp-sec" id="troubleshooting" aria-labelledby="ts-h">
   <header><p class="eyebrow">Troubleshooting</p><h2 id="ts-h">Fix common problems</h2><p>Short answers for the things that most often get in the way.</p></header>
   <div class="hp-body">
@@ -290,7 +287,7 @@
 </section>
 
 <section class="hp-sec" id="offline" aria-labelledby="offline-h">
-  <header><p class="eyebrow">Offline and syncing</p><h2 id="offline-h">Working offline and syncing</h2><p>No signal? Keep working in a basement or out in the country.</p></header>
+  <header><p class="eyebrow">Offline and syncing</p><h2 id="offline-h">Working offline and your data</h2><p>No signal? Keep working in a basement or out in the country.</p></header>
   <div class="hp-body">
     <div class="hp-offline">
       <div><h3>Keep working offline</h3><p>Take photos and video, scan documents, create or edit a report, and preview its PDF. Everything waits on your phone until you reconnect.</p></div>
@@ -298,7 +295,29 @@
     </div>
     <p>Work you make offline stays on your phone until it syncs, then uploads by itself when you're back online. <span class="hp-path">Account</span> shows what's waiting. Keep unsynced work on the phone until it has uploaded. Sending a report by email or client link needs a connection. Your office email goes out by itself once a submitted report syncs.</p>
     <p class="hp-tip"><b>Good to know:</b> a teammate's report can't be previewed or sent until its photos have downloaded to your phone, and dictation may not work offline on some Android phones (photos still do).</p>
-</div>
+    <h3>Your data</h3>
+    <p>Jobs, photos, video, scans and reports are saved to your company's Anthus account. Want your own copy too? <span class="hp-path">Account › Connect Google Drive</span> copies photos, videos, report PDFs and scans to a Anthus folder in your Drive. The app can only see the files it puts there. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    <h3>Connect your office</h3>
+    <p>In <span class="hp-path">Account › Integrations</span> you can have every finished report emailed to your office with the PDF attached. Zapier and an <a href="api.html">API</a> are included too. Use another system? <a href="mailto:support@anthusapp.com?subject=Connect%20my%20system%20to%20Anthus">Tell us which one</a>.</p>
+  </div>
+</section>
+
+<section class="hp-sec" id="questions" aria-labelledby="q-h">
+  <header><p class="eyebrow">Questions</p><h2 id="q-h">Common questions</h2></header>
+  <div class="hp-body hp-faq">
+    <details><summary>Is there a free version?</summary><p>Every new company gets its first job and first complete report free, PDF included, before choosing a plan. Every paid plan also starts with a 14-day free trial for new subscribers, and view-only teammates are always free.</p></details>
+    <details><summary>Can I use Anthus on my computer?</summary><p>Yes. Sign in to <a href="https://app.anthusapp.com/">Anthus Office</a> with the same email you use in the app to manage jobs, assign visits, review and send reports, and manage your team. See <a href="#office">Anthus Office</a>.</p></details>
+    <details><summary>Do I need a password?</summary><p>No. You sign in with your email address and a 6-digit code we email you. There are no passwords to remember.</p></details>
+    <details><summary>How do I open my report in Word or Google Docs?</summary><p>Share it as an <b>Editable copy</b>: a standard .docx file that opens in Word, Google Docs or Pages. Export a PDF for sharing or printing. Changes to an exported copy do not update the report in Anthus.</p></details>
+    <details><summary>Does my client need the app?</summary><p>No. Clients get a PDF, a view-only link that opens in any browser, a printed copy or an editable copy for Word, Google Docs or Pages.</p></details>
+    <details><summary>Can I change what the report says?</summary><p>Yes, every word. The app drafts the report from what you said, and you can change anything before it goes.</p></details>
+    <details><summary>I sent a report and need to fix it</summary><p>Open the report and tap <b>Reopen as draft</b>, make your change, then send it again.</p></details>
+    <details><summary>Can I work without a signal?</summary><p>Yes. You can take photos and video, make and edit a report and preview its PDF with no connection. Everything uploads by itself when you're back online. Signing in, the client link, emailing the office, inviting people and buying a plan need a connection.</p></details>
+    <details><summary>How do I cancel my plan?</summary><p>Plans are billed by the app store, so you cancel there. On iPhone or iPad: Settings › your name › Subscriptions › Anthus. On Android: Google Play › your profile › Payments and subscriptions › Subscriptions. Your work is yours to keep: save any report as a PDF or an editable Word copy, and if you connect Google Drive, your photos and reports are already copied to your own Drive, where they stay.</p></details>
+    <details><summary>Where are my photos kept?</summary><p>In the job, in your company's Anthus account, so your team sees the same work once it has synced. They aren't added to your phone's photo library. If you connect Google Drive, the app also copies them to a Anthus folder in your own Drive.</p></details>
+    <details><summary>What happens when I remove a teammate?</summary><p>They lose access to your company, and the company's work is removed from their phone at its next sync. Copies they already exported may remain.</p></details>
+    <details><summary>How do I delete my account?</summary><p>In the app: <span class="hp-path">Account</span>, scroll to the bottom and tap <b>Delete my account</b>. You can also ask on our <a href="delete-account.html">delete account page</a>.</p></details>
+  </div>
 </section>
 
 <section class="hp-sec" id="guides" aria-labelledby="guides-h">
@@ -309,6 +328,8 @@
     <p><a href="downloads/roof-inspection-report-template.pdf" target="_blank" rel="noopener">Free roof inspection report template (PDF)</a></p>
   </div>
 </section>
+
+</main>
 
 <section class="vote hp-vote" id="next" aria-labelledby="vote-h">
   <div class="vote-head">
@@ -326,13 +347,11 @@
     <p id="vote-note" role="status" aria-live="polite"></p>
   </form>
 </section>
-</main>
 
 <section class="hp-help" id="contact-support" aria-labelledby="help-h">
   <h2 id="help-h">Still need help?</h2>
   <p>Email <a href="mailto:support@anthusapp.com">support@anthusapp.com</a>. Tell us what you were trying to do and what happened. Include your device, app version and a screenshot if useful, but never include sign-in codes or private client information.</p>
   <div class="btn-pair center"><a class="btn primary" href="mailto:support@anthusapp.com">Email support</a><a class="btn dark" href="index.html#contact">Talk to us</a></div>
-  <p class="hp-more"><a href="#guides">Guides and templates</a> · <a href="#next">Suggest a feature</a></p>
 </section>
 
 <footer>
@@ -350,7 +369,7 @@
   // Search help: list matching topics with a short snippet; each result jumps to its section.
   var q = document.getElementById('hp-q'), out = document.getElementById('hp-results'), clr = document.getElementById('hp-clear');
   var items = [];
-  [].forEach.call(document.querySelectorAll('.hp-sec, .hp-quick, #next'), function (sec) {
+  [].forEach.call(document.querySelectorAll('.hp-sec, .hp-quick'), function (sec) {
     var h2 = sec.querySelector('h2'); if (!h2) return;
     var parts = [].slice.call(sec.querySelectorAll('h3'));
     items.push({ id: sec.id, title: h2.textContent.trim(), text: (sec.innerText + ' ' + [].map.call(sec.querySelectorAll('details p'), function (p) { return p.textContent; }).join(' ')).replace(/\s+/g, ' ') });
@@ -365,7 +384,7 @@
     offline: ['offline', 'signal', 'connection'], signal: ['signal', 'offline', 'connection'], wifi: ['signal', 'offline', 'connection'],
     cancel: ['cancel', 'subscription'], cancellation: ['cancel', 'subscription'], subscription: ['subscription', 'plan'], billing: ['billing', 'plan', 'subscription'],
     photos: ['photo'], photo: ['photo'], pictures: ['photo'], picture: ['photo'], pics: ['photo'], login: ['sign in', 'code'], 'log': ['sign in'], password: ['code', 'sign in'],
-    logo: ['logo'], exports: ['export', 'pdf', 'editable'], exporting: ['export', 'pdf', 'editable'], canceling: ['cancel'], cancelling: ['cancel'], sync: ['sync'], syncing: ['sync'], visit: ['visit'], visits: ['visit'], office: ['office'], web: ['office', 'web'], computer: ['office', 'computer'], browser: ['office', 'browser'], desktop: ['office', 'computer'], pdf: ['pdf'], signup: ['create your company', 'sign'], color: ['color'], colour: ['color'], signature: ['sign-off', 'sign'], sign: ['sign'], team: ['team', 'teammate'], crew: ['crew', 'team'], delete: ['delete', 'remove'] };
+    logo: ['logo'], office: ['office'], web: ['office', 'web'], computer: ['office', 'computer'], browser: ['office', 'browser'], desktop: ['office', 'computer'], pdf: ['pdf'], signup: ['create your company', 'sign'], color: ['color'], colour: ['color'], signature: ['sign-off', 'sign'], sign: ['sign'], team: ['team', 'teammate'], crew: ['crew', 'team'], delete: ['delete', 'remove'] };
   var tie = null;
   function esc(x) { return x.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function run() {
@@ -427,49 +446,6 @@
       .catch(function (err) { note.className = 'bad'; note.textContent = (err && err.message) || 'That didn\'t send. Please try again, or email support@anthusapp.com.'; })
       .then(function () { button.disabled = false; });
   });
-})();
-</script>
-<script>
-(function () {
-  // Help center views: home (search + topics), a topic's article list, or one article. Old #anchors still open the right article.
-  var CATS = [
-    { id: 'getting-started', title: 'Getting started', arts: ['ways', 'start', 'first-report'] },
-    { id: 'reports', title: 'Reports', arts: ['report', 'look', 'send', 'guides'] },
-    { id: 'jobs-photos', title: 'Jobs and photos', arts: ['photos', 'share'] },
-    { id: 'office-team', title: 'Office and team', arts: ['office', 'team', 'connect'] },
-    { id: 'account-billing', title: 'Account and billing', arts: ['plans', 'data', 'delete-account'] },
-    { id: 'troubleshooting', title: 'Troubleshooting', arts: ['troubleshooting', 'offline'] }
-  ];
-  var root = document.documentElement; root.classList.add('hp-js');
-  var home = document.getElementById('hp-home'), topic = document.getElementById('hp-topic'), crumbs = document.getElementById('hp-crumbs');
-  var arts = [].slice.call(document.querySelectorAll('.hp-sec, .hp-quick, #next'));
-  function catOf(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].arts.indexOf(id) > -1) return CATS[i]; return null; }
-  function info(id) { var el = document.getElementById(id); var h = el.querySelector('h2'), d = el.querySelector('header p:not(.eyebrow), .sub'); return { t: h ? h.textContent.trim() : id, d: d ? d.textContent.replace(/^Mobile app\s*/, '').trim() : '' }; }
-  function list(c, skip) { return '<ul class="hp-alist">' + c.arts.filter(function (a) { return a !== skip; }).map(function (a) { var x = info(a); return '<li><a href="#' + a + '"><b>' + x.t + '</b><span>' + x.d + '</span><i class="ms" aria-hidden="true">chevron_right</i></a></li>'; }).join('') + '</ul>'; }
-  var rel = null;
-  function show(view, art, c, target) {
-    home.hidden = view !== 'home'; topic.hidden = view !== 'topic'; crumbs.hidden = view === 'home';
-    arts.forEach(function (a) { a.classList.toggle('is-open', a === art); });
-    if (rel) { rel.remove(); rel = null; }
-    if (view !== 'home') crumbs.innerHTML = '<a href="#"><span class="ms" aria-hidden="true">arrow_back</span>Back to help</a>' + (view === 'article' && c ? '<span aria-hidden="true">/</span><a href="#topic-' + c.id + '">' + c.title + '</a>' : '');
-    if (view === 'article' && c) { rel = document.createElement('div'); rel.className = 'hp-related'; rel.innerHTML = '<h2>More in ' + c.title + '</h2>' + list(c, art.id); art.appendChild(rel); }
-    var t = target || (view === 'home' ? null : (view === 'topic' ? topic : art));
-    if (t && t !== art && t !== topic) { t.scrollIntoView(); if (t.tagName === 'DETAILS') t.open = true; } else window.scrollTo(0, 0);
-    var h = view === 'topic' ? topic.querySelector('h1') : (art && art.querySelector('h2'));
-    if (h && !target) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-    document.title = (view === 'home' ? 'Help: how to use Anthus' : (view === 'topic' ? c.title : info(art.id).t) + ' · Anthus Help');
-  }
-  function route() {
-    var id = decodeURIComponent(location.hash.slice(1));
-    if (!id || id === 'questions' || id === 'hp-home') return show('home');
-    if (id === 'contact-support') { show('home'); document.getElementById('contact-support').scrollIntoView(); return; }
-    if (id.indexOf('topic-') === 0) { var c = CATS.filter(function (x) { return 'topic-' + x.id === id; })[0]; if (!c) return show('home');
-      topic.innerHTML = '<h1 id="hp-topic-h">' + c.title + '</h1>' + list(c); return show('topic', null, c); }
-    var el = document.getElementById(id); if (!el) return show('home');
-    var art = arts.filter(function (a) { return a === el || a.contains(el); })[0]; if (!art) return show('home');
-    show('article', art, catOf(art.id), art === el ? null : el);
-  }
-  window.addEventListener('hashchange', route); route();
 })();
 </script>
 <script src="nav.js?v=1"></script>
