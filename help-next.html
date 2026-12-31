@@ -61,10 +61,8 @@
       <figure class="phone hp-duo-phone"><div class="bezel"><img src="shots/job.jpg" width="690" height="1500" alt="" loading="lazy"></div></figure>
     </div>
   </div>
-  <p class="hp-near">Can't find it? Search above, or see <a href="#questions">common questions</a> and <a href="#guides">guides and templates</a>.</p>
 </section>
 <nav class="hp-sub" aria-label="Help topics"><div class="hp-sub-in">
-  <div class="hp-mini" role="search"><span class="ms" aria-hidden="true">search</span><label for="hp-q2" class="sr">Search help</label><input id="hp-q2" type="search" placeholder="Search help" autocomplete="off" aria-controls="hp-results2"></div>
   <a href="#hp-top">All topics</a>
   <a href="#start">Getting started</a>
   <a href="#photos">Jobs and photos</a>
@@ -73,7 +71,7 @@
   <a href="#plans">Account and billing</a>
   <a href="#troubleshooting">Troubleshooting</a>
   <a href="#questions">Questions</a>
-</div><div id="hp-results2" class="hp-results hp-results2" aria-live="polite"></div></nav>
+</div></nav>
 
 <section class="hp-sec" id="start" aria-labelledby="start-h">
   <header><h2 id="start-h">Create an account and sign in</h2><p>Create your company in the Anthus app or on the web. Sign in with your account email and a six-digit code. No password needed.</p></header>
@@ -420,14 +418,14 @@
   function keep(v) { try { var u = new URL(location.href); if (v.trim()) u.searchParams.set('q', v.trim()); else u.searchParams.delete('q'); history.replaceState(history.state, '', u); } catch (e) {} }
   function run() { clr.hidden = !q.value; render(out, q.value); keep(q.value); }
   function run2() { render(out2, q2.value); keep(q2.value); }
-  q.addEventListener('input', run); q2.addEventListener('input', run2);
+  q.addEventListener('input', run); if (q2) q2.addEventListener('input', run2);
   function keys(inp, box, fn) { inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.value = ''; fn(); } if (e.key === 'Enter') { var a = box.querySelector('a'); if (a) a.click(); } }); }
-  keys(q, out, run); keys(q2, out2, run2);
+  keys(q, out, run); if (q2) keys(q2, out2, run2);
   clr.addEventListener('click', function () { q.value = ''; run(); q.focus(); });
   [].forEach.call(document.querySelectorAll('.hp-eg button'), function (b) { b.addEventListener('click', function () { q.value = b.getAttribute('data-q'); run(); q.focus(); }); });
-  function open(e) { var a = e.target.closest('a[href^="#"]'); if (!a) return; var t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; if (e.currentTarget === out2) out2.innerHTML = ''; }
-  out.addEventListener('click', open); out2.addEventListener('click', open);
-  document.addEventListener('click', function (e) { if (!e.target.closest('.hp-sub')) out2.innerHTML = ''; });
+  function open(e) { var a = e.target.closest('a[href^="#"]'); if (!a) return; var t = document.getElementById(a.getAttribute('href').slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; if (out2 && e.currentTarget === out2) out2.innerHTML = ''; }
+  out.addEventListener('click', open); if (out2) out2.addEventListener('click', open);
+  if (out2) document.addEventListener('click', function (e) { if (!e.target.closest('.hp-sub')) out2.innerHTML = ''; });
   var start = new URLSearchParams(location.search).get('q'); if (start) { q.value = start; run(); }
   // Topic bar: mark the section you are reading.
   var links = [].slice.call(document.querySelectorAll('.hp-sub a'));
