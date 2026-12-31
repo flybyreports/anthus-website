@@ -929,3 +929,7 @@ footer .social a.foot-mail { width: auto; height: auto; margin-right: 6px; font-
 .office-band .office-shot figcaption { padding: 10px 14px; font-size: 13.5px; color: var(--muted); background: var(--card); }
 .office-in { padding-bottom: 32px; }
 @media (max-width: 700px) { .office-band .office-shot { margin: 0 14px 14px; } }
+
+/* No cream strip between the yellow call-to-action and the black footer */
+main:has(> section.cta:last-child) + .brandfoot { margin-top: 0; }
+main > section.cta:last-child { margin-bottom: 0; }
