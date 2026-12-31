@@ -924,3 +924,8 @@ footer .social a.foot-mail { width: auto; height: auto; margin-right: 6px; font-
   .sample-img { max-width: 360px; justify-self: center; }
 }
 .sample-img, .sample-img img, .sample-img:hover, .sample-img:hover img { transform: none !important; }
+.office-band .office-shot { margin: 0 28px 28px; border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: #fff; }
+.office-band .office-shot img { display: block; width: 100%; height: auto; }
+.office-band .office-shot figcaption { padding: 10px 14px; font-size: 13.5px; color: var(--muted); background: var(--card); }
+.office-in { padding-bottom: 32px; }
+@media (max-width: 700px) { .office-band .office-shot { margin: 0 14px 14px; } }
