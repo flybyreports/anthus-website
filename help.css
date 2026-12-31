@@ -204,3 +204,33 @@ html { scroll-padding-top: 150px; }
 .hp-plat { display: inline-block; font-size: 12px; font-weight: 500; line-height: 1; padding: 4px 8px; border-radius: 999px; background: var(--band); color: var(--fg); margin-right: 6px; vertical-align: 2px; }
 @media (min-width: 1100px) { .hp-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .hp-ways-grid { grid-template-columns: 1fr; } }
+
+/* Calmer Help center: home, topic and article views (31 December 2026) */
+.hp-js .hp-sec, .hp-js .hp-quick, .hp-js #next { display: none; }
+.hp-js .hp-sec.is-open, .hp-js .hp-quick.is-open, .hp-js #next.is-open { display: block; }
+.hp-hero h1 { margin-bottom: 22px; }
+.hp-cats { list-style: none; padding: 0; margin: 32px auto 0; max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+.hp-cats a, .hp-alist a { position: relative; display: block; background: var(--card); box-shadow: var(--lift); border-radius: 18px; padding: 18px 48px 18px 20px; color: var(--fg); text-decoration: none; height: 100%; box-sizing: border-box; transition: transform .15s ease, box-shadow .15s ease; }
+.hp-cats a:hover, .hp-alist a:hover { transform: translateY(-1px); }
+.hp-cats a:focus-visible, .hp-alist a:focus-visible, .hp-crumbs a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.hp-cats b, .hp-alist b { display: block; font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+.hp-cats span, .hp-alist span { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.hp-cats i, .hp-alist i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-style: normal; color: var(--muted); font-size: 22px; }
+.hp-crumbs { width: min(860px, 100% - 48px); margin: 104px auto 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; font-size: 14.5px; color: var(--muted); }
+.hp-crumbs a { color: var(--fg); font-weight: 500; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.hp-crumbs a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.hp-crumbs .ms { font-size: 18px; }
+.hp-topic { width: min(860px, 100% - 48px); margin: 20px auto 56px; }
+.hp-topic h1 { font-size: 36px; font-weight: 500; line-height: 1.15; margin: 0 0 22px; }
+.hp-alist { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.hp-related { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.hp-related h2 { font-size: 18px !important; font-weight: 500; margin: 0 0 14px !important; }
+.hp-js .hp-sec.is-open, .hp-js .hp-quick.is-open, .hp-js #next.is-open { margin-top: 12px; }
+.hp-more { margin: 14px 0 0; font-size: 14.5px; }
+.hp-more a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+h1:focus, h2:focus { outline: none; }
+@media (max-width: 700px) { .hp-cats { grid-template-columns: 1fr; } .hp-crumbs { margin-top: 88px; } .hp-topic h1 { font-size: 28px; } }
+.hp-js .hp-sec.is-open, .hp-js #next.is-open { width: min(860px, 100% - 48px); border-top: 0; padding-top: 8px; }
+.hp-js .hp-sec.is-open > header { position: static; margin-bottom: 22px; }
+.hp-js .hp-sec.is-open > header h2 { font-size: 36px; line-height: 1.15; }
+@media (max-width: 700px) { .hp-js .hp-sec.is-open > header h2 { font-size: 28px; } }
