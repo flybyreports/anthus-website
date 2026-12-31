@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=build,close,computer,description,group,help,photo_camera,rocket_launch,search,smartphone,wifi_off&display=block">
-<link rel="stylesheet" href="home.css?v=63"><link rel="stylesheet" href="help.css?v=9">
+<link rel="stylesheet" href="home.css?v=64"><link rel="stylesheet" href="help.css?v=9">
 <link rel="canonical" href="https://anthusapp.com/help.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
@@ -56,7 +56,7 @@
     <li><span class="ms" aria-hidden="true">computer</span><h2>Anthus Office</h2><ul><li><a href="#office">Manage jobs, visits, reports and teams</a></li></ul></li>
     <li><span class="ms" aria-hidden="true">group</span><h2>Account and billing</h2><ul><li><a href="#team">Team access</a></li><li><a href="#plans">Plans, trials and canceling</a></li></ul></li>
     <li><span class="ms" aria-hidden="true">build</span><h2>Troubleshooting</h2><ul><li><a href="#troubleshooting">Sign-in codes and syncing</a></li><li><a href="#offline">Offline work and data</a></li></ul></li>
-    <li><span class="ms" aria-hidden="true">help</span><h2>Resources</h2><ul><li><a href="#questions">Common questions</a></li><li><a href="#guides">Guides and templates</a></li><li><a href="#contact-support">Contact support</a></li></ul></li>
+    <li><span class="ms" aria-hidden="true">help</span><h2>Resources</h2><ul><li><a href="#questions">Common questions</a></li><li><a href="#guides">Guides and templates</a></li><li><a href="#contact-support">Contact support</a></li><li><a href="#next">Suggest a feature</a></li></ul></li>
   </ul>
   <div class="btn-pair center hp-avail"><a class="btn dark" href="#contact-support">Contact support</a></div>
 </section>
@@ -331,6 +331,23 @@
 
 </main>
 
+<section class="vote hp-vote" id="next" aria-labelledby="vote-h">
+  <div class="vote-head">
+    <p class="eyebrow">Feature feedback</p>
+    <h2 id="vote-h">What would make Anthus more useful?</h2>
+    <p>Tell us what would help you on the job. We read every idea.</p>
+  </div>
+  <form id="vote-form" novalidate>
+    <label class="videa">Your idea <textarea name="other" rows="4" maxlength="1000" placeholder="What would help you on the job?" required></textarea></label>
+    <div class="vote-row">
+      <label class="vmail">Email <span class="opt-note">(optional: we'll tell you when it's ready, nothing else)</span><input name="email" type="email" autocomplete="email" maxlength="200"></label>
+      <label class="trap" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit">Send my idea</button>
+    </div>
+    <p id="vote-note" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
 <section class="hp-help" id="contact-support" aria-labelledby="help-h">
   <h2 id="help-h">Still need help?</h2>
   <p>Email <a href="mailto:support@anthusapp.com">support@anthusapp.com</a>. Tell us what you were trying to do and what happened. Include your device, app version and a screenshot if useful, but never include sign-in codes or private client information.</p>
@@ -408,6 +425,27 @@
     });
   }, { rootMargin: '-40% 0px -55% 0px' });
   [].forEach.call(document.querySelectorAll('.hp-sec, .hp-quick, .hp-help'), function (s) { if (s.id) io.observe(s); });
+})();
+</script>
+<script>
+(function () {
+  var form = document.getElementById('vote-form'), note = document.getElementById('vote-note');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var picks = [];
+    var other = form.elements.other.value.trim(), email = form.elements.email.value.trim();
+    if (!picks.length && !other) { note.className = 'bad'; note.textContent = 'Tell us your idea in a few words.'; form.elements.other.focus(); return; }
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) { note.className = 'bad'; note.textContent = 'That email doesn\'t look right. You can also leave it empty.'; form.elements.email.focus(); return; }
+    var button = form.querySelector('button'); button.disabled = true; note.className = ''; note.textContent = 'Sending…';
+    var body = { name: 'Feature idea', email: email, company: '', kind: 'vote', website: form.elements.website.value,
+      message: 'Feature idea: ' + other + (email ? ' | Wants a note when ready' : '') };
+    fetch('https://flyby-team.boogli.workers.dev/contact', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error(d.error || ''); }); })
+      .then(function () { form.reset(); note.className = 'good'; note.textContent = 'Thanks! We read every idea.'; })
+      .catch(function (err) { note.className = 'bad'; note.textContent = (err && err.message) || 'That didn\'t send. Please try again, or email support@anthusapp.com.'; })
+      .then(function () { button.disabled = false; });
+  });
 })();
 </script>
 <script src="nav.js?v=1"></script>
