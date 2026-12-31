@@ -5,8 +5,8 @@
 <meta name="referrer" content="no-referrer">
 <title>Shared job · Anthus</title>
 <style>
-:root{--ink:#151515;--soft:#5B5B57;--line:#E9E9E9;--bg:#FEFDF9;--card:#fff;--brand:#2b2b2b;--ok:#16794a;--okbg:#e5f5ec}
-@media (prefers-color-scheme:dark){:root{--ink:#ECECEC;--soft:#A8A8A8;--line:#2E2E2E;--bg:#151515;--card:#1F1F1F;--brand:#ececec;--ok:#6fd6a2;--okbg:#17352a}}
+:root{--ink:#1c1b22;--soft:#6b6877;--line:#e6e3ee;--bg:#f7f6fb;--card:#fff;--brand:#5b3fd6;--ok:#16794a;--okbg:#e5f5ec}
+@media (prefers-color-scheme:dark){:root{--ink:#f1eff8;--soft:#a9a5b8;--line:#34313f;--bg:#14131a;--card:#1e1c27;--brand:#a895ff;--ok:#6fd6a2;--okbg:#17352a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:24px 16px 56px}header{margin-bottom:20px}.co{color:var(--brand);font-weight:600;font-size:14px;letter-spacing:.02em}
 h1{font-size:26px;line-height:1.2;margin:4px 0 4px}h2{font-size:20px;margin:0 0 2px}h3{font-size:16px;margin:18px 0 6px}.soft{color:var(--soft);font-size:14px}
@@ -15,6 +15,10 @@ h1{font-size:26px;line-height:1.2;margin:4px 0 4px}h2{font-size:20px;margin:0 0 
 .pill.ok{background:var(--okbg);color:var(--ok)}p{margin:8px 0;white-space:pre-wrap}ul{margin:8px 0;padding-left:22px}
 figure{margin:14px 0}figure img,figure video{width:100%;height:auto;border-radius:10px;display:block;background:var(--line)}figcaption{font-size:14px;color:var(--soft);margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}.grid a{display:block}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:var(--line)}
+.logo{display:block;max-width:200px;max-height:56px;width:auto;height:auto;margin:0 0 8px}
+/* The gallery: each photo with its caption, date and its own download; "Download all photos" above it. */
+.gal figure{margin:0}.gal figcaption{font-size:13px;margin-top:4px}.gal .cap,.gal .date{display:block}.gal a.dl{display:inline-block;min-height:44px;line-height:44px}.dlall{margin:8px 0 0}.dlall .btn{margin-right:6px}
+button.btn{background:none;color:var(--brand);font:inherit;font-weight:600;font-size:14px;cursor:pointer}button.btn:disabled{opacity:.6;cursor:progress}
 a{color:var(--brand)}.btn{display:inline-block;margin-top:12px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
 .view{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:10;cursor:zoom-out}.view img{max-width:100%;max-height:100%;object-fit:contain}
 .view button{position:absolute;top:12px;right:12px;font:600 15px/1 inherit;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:10px 14px;cursor:pointer}
@@ -42,12 +46,40 @@ a{color:var(--brand)}.btn{display:inline-block;margin-top:12px;padding:9px 14px;
 .paybtn{display:block;width:100%;max-width:420px;min-height:48px;margin-top:14px;padding:12px 18px;text-align:center;font-weight:600;text-decoration:none;color:var(--card);background:var(--brand);border-radius:10px}
 .paybtn:focus-visible,.jump:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .jump{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;min-height:52px;padding:8px 16px;margin:12px 0 0;font:inherit;font-weight:600;color:var(--brand);text-align:left;cursor:pointer}.jump span{color:var(--ink);font-weight:400}
+/* Estimate: only drawn when the service sends a section with kind "estimate" (estimates on for the company). 4-point grid. */
+.est{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}.est h3{margin:0 0 4px}
+.est .it,.est .sum,.est .tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.est .it{padding:12px 0;border-bottom:1px solid var(--line)}
+.est .it>span:first-child{min-width:0;overflow-wrap:anywhere}.est small{display:block;color:var(--soft);font-size:14px;line-height:20px}
+.est .amt{font-variant-numeric:tabular-nums;white-space:nowrap}.est .tbd{color:var(--soft);font-size:14px}
+.est .sums{padding-top:4px}.est .sum{color:var(--soft);font-size:14px;line-height:20px;padding-top:8px}
+.est .tot{padding-top:12px;font-size:22px;line-height:28px}.est .tot>span:first-child{font-size:16px;font-weight:600}
+.est .note{color:var(--soft);font-size:14px;line-height:20px;margin-top:8px}
+.est .terms{color:var(--soft);font-size:14px;line-height:20px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.approve .opt{font-weight:400;color:var(--soft)}.changes{margin-top:16px}.changes summary{display:inline-block;min-height:48px;line-height:48px;font-weight:600;color:var(--brand);cursor:pointer}
+.changes textarea{display:block;width:100%;max-width:420px;min-height:120px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px}
+.changes button{color:var(--ink);background:var(--line)}
+.deposit{margin-top:16px}.deposit .dep{font-size:22px;line-height:28px;margin:0 0 4px}
+.est .opt label{display:flex;gap:12px;align-items:flex-start;min-width:0;cursor:pointer;overflow-wrap:anywhere}.est .opt input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--brand)}
+.est .opt input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}.est[aria-busy=true] .tot{opacity:.6}
+/* Invoice: only drawn when the service sends `invoices` (invoices on, a sent invoice on the job). Same grid as estimates. */
+.inv h2{margin:0}.inv .due{margin:2px 0 0}.inv .over{color:var(--ink);font-weight:600}
+.inv .it,.inv .sum,.inv .tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.inv .it{padding:12px 0;border-bottom:1px solid var(--line)}
+.inv .it>span:first-child{min-width:0;overflow-wrap:anywhere}.inv small{display:block;color:var(--soft);font-size:14px;line-height:20px}.inv .amt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.inv .sums{padding-top:4px}.inv .sum{color:var(--soft);font-size:14px;line-height:20px;padding-top:8px}.inv .tot{padding-top:12px;font-size:22px;line-height:28px}.inv .tot>span:first-child{font-size:16px;font-weight:600}
+.inv progress{display:block;width:100%;height:8px;margin:12px 0 4px;accent-color:var(--brand)}.inv .done{margin-top:12px;white-space:normal}
+.inv .notes{color:var(--soft);font-size:14px;line-height:20px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere}
+.inv .pics{margin-top:12px;padding-top:4px;border-top:1px solid var(--line)}
+.claim{margin-top:16px}.claim summary{display:inline-block;min-height:48px;line-height:48px;font-weight:600;color:var(--brand);cursor:pointer}
+.claim label{display:block;font-weight:600;margin:12px 0 4px}.claim .opt{font-weight:400;color:var(--soft)}
+.claim input,.claim select,.claim textarea{display:block;width:100%;max-width:420px;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--soft);border-radius:10px}
+.claim button{display:block;width:100%;max-width:420px;min-height:48px;margin-top:12px;padding:10px 16px;font:inherit;font-weight:600;color:var(--ink);background:var(--line);border:0;border-radius:10px;cursor:pointer}.claim button:disabled{opacity:.6;cursor:progress}
+.claim summary:focus-visible,.claim input:focus-visible,.claim select:focus-visible,.claim textarea:focus-visible,.claim button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
 /* A company's own report colour (sent by the service as `look`, only when the company chose one).
    Words and links use the darkened --look-ink, which is tuned for white, so it is used in light mode only;
-   in dark mode words keep the page's own light ink. Filled areas use the colour itself with the text colour sent for it. */
+   in dark mode words keep the page's own light purple. Filled areas use the colour itself with the text colour sent for it. */
 :root.look{--brand:var(--look-ink)}
-@media (prefers-color-scheme:dark){:root.look{--brand:#ececec}}
+@media (prefers-color-scheme:dark){:root.look{--brand:#a895ff}}
 .look .btn{background:var(--look-fill);color:var(--look-on-fill);border-color:var(--look-fill)}
 .look .paybtn{background:var(--look-fill);color:var(--look-on-fill)}
 </style></head>
@@ -55,7 +87,7 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
 <noscript><main><h1>This page needs JavaScript</h1><p class="soft">Turn JavaScript on in your browser to see the shared job.</p></main></noscript>
 <script>
 // A client link: the code after the # names one shared job, or one payment request. The same file is served at
-// anthusapp.com/cloud/ (job links) and anthusapp.com/pay/ (payment links). The job is fetched from the Anthus service and drawn here.
+// flybyreports.com/cloud/ (job links) and flybyreports.com/pay/ (payment links). The job is fetched from the Flyby service and drawn here.
 // Everything is put on the page as text, never as HTML, so nothing typed into a report can run as code.
 (function () {
   var API = "https://flyby-team.boogli.workers.dev";
@@ -64,7 +96,7 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
   var page = document.getElementById("page");
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function add(parent) { for (var i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]); return parent; }
-  function show() { page.textContent = ""; for (var i = 0; i < arguments.length; i++) if (arguments[i]) page.appendChild(arguments[i]); page.appendChild(el("footer", "", "Shared with Anthus")); }
+  function show() { page.textContent = ""; for (var i = 0; i < arguments.length; i++) if (arguments[i]) page.appendChild(arguments[i]); page.appendChild(el("footer", "", "Powered by Anthus")); }
   function unavailable() {
     document.title = "Link not available · Anthus";
     show(add(el("header"), el("h1", "", "This link isn't available"), el("p", "soft", "It may have been switched off. Ask the company that sent it for a new one.")));
@@ -81,6 +113,28 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
       add(v, i, b); document.body.appendChild(v); b.focus();
     });
   }
+  // One gallery photo: the picture (opens large), its caption and date, and a link that downloads it.
+  function tile(ph) {
+    if (!ph || typeof ph.url !== "string" || ph.url.indexOf(API + "/") !== 0) return null;
+    var f = el("figure"), a = el("a"), i = el("img"), cap = el("figcaption");
+    a.href = ph.url; i.loading = "lazy"; i.alt = ph.caption || "Job photo"; i.src = ph.url; a.appendChild(i); enlarge(a, ph.url, ph.caption);
+    if (ph.caption) cap.appendChild(el("span", "cap", ph.caption));
+    if (ph.date) cap.appendChild(el("span", "date", ph.date));
+    if (typeof ph.download === "string" && ph.download.indexOf(API + "/") === 0) { var dl = el("a", "dl", "Download"); dl.href = ph.download; cap.appendChild(dl); }
+    return add(f, a, cap);
+  }
+  // "Download all photos": the service's ZIP links (they download as files, so this page stays open).
+  function downloadArea(x) {
+    if (!x || typeof x !== "object" || !Array.isArray(x.parts) || !x.parts.length) return null;
+    var parts = x.parts.filter(function (pt) { return pt && typeof pt.url === "string" && pt.url.indexOf(API + "/") === 0; });
+    if (parts.length !== x.parts.length) return null;
+    var words = Number(x.count).toLocaleString("en-US") + (x.count === 1 ? " photo" : " photos") + " on this page";
+    if (parts.length === 1) { var b = el("a", "btn", "Download all photos"); b.href = parts[0].url; return add(el("p", "dlall"), b, el("span", "soft", " " + words + ", " + sizeWords(x.bytes))); }
+    var box = add(el("div", "dlall"), el("p", "soft", x.note || ("There are " + words + ", in " + parts.length + " parts.")));
+    parts.forEach(function (pt, n) { var b = el("a", "btn", "Download part " + (n + 1) + " (photos " + pt.first + "–" + pt.last + ")"); b.href = pt.url; box.appendChild(b); });
+    return box;
+  }
+  function sizeWords(b) { b = Number(b) || 0; return b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : b >= 1e6 ? Math.max(1, Math.round(b / 1e6)) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB"; }
   function openPdf(link, url) {
     link.addEventListener("click", function (ev) {
       ev.preventDefault();
@@ -101,27 +155,133 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     if (p.caption) f.appendChild(el("figcaption", "", p.caption));
     return f;
   }
+  // The apps' rule for what a client sees (the service already sends only these; kept here too so an older service's
+  // data draws the same): no empty heading, text, list or list item, no photo that is gone, and no heading with
+  // nothing under it. An empty title reads "Report".
+  function words(v) { return typeof v === "string" && v.trim() !== ""; }
+  // An unanswered checklist line ("#3 Question? Not answered.", optional " Note: ...") is never shown.
+  function shownItem(v) { return words(v) && !/^#\d+ [\s\S]*? Not answered\.( Note: [\s\S]*)?$/.test(v.trim()); }
+  function shownSections(list) {
+    var kept = (Array.isArray(list) ? list : []).filter(function (s) {
+      if (!s || typeof s !== "object") return false;
+      if (s.kind === "bullets") return Array.isArray(s.items) && s.items.some(shownItem);
+      if (s.kind === "photo") return !!s.photo;
+      if (s.kind === "estimate") return !!(s.estimate && typeof s.estimate === "object");
+      return words(s.text);
+    });
+    return kept.filter(function (s, i) { return s.kind !== "heading" || (i + 1 < kept.length && kept[i + 1].kind !== "heading"); });
+  }
   function report(r) {
     var c = el("section", "card");
-    add(c, el("h2", "", r.title), el("div", "soft", [r.type, r.date].filter(Boolean).join(" · ")));
+    add(c, el("h2", "", words(r.title) ? r.title : "Report"), el("div", "soft", [r.type, r.date].filter(Boolean).join(" · ")));
     if (r.signoff) c.appendChild(el("span", "pill ok", "Signed off by " + r.signoff.name + (r.signoff.role ? ", " + r.signoff.role : "") + " on " + r.signoff.date));
     else if (r.awaitingSignoff) c.appendChild(el("span", "pill", "Waiting for sign-off"));
-    r.sections.forEach(function (s) {
+    shownSections(r.sections).forEach(function (s) {
       if (s.kind === "heading") c.appendChild(el("h3", "", s.text));
-      else if (s.kind === "bullets") { var ul = el("ul"); s.items.forEach(function (i) { ul.appendChild(el("li", "", i)); }); c.appendChild(ul); }
+      else if (s.kind === "bullets") { var ul = el("ul"); s.items.filter(shownItem).forEach(function (i) { ul.appendChild(el("li", "", i)); }); c.appendChild(ul); }
       else if (s.kind === "photo") { var m = media(s.photo); if (m) c.appendChild(m); }
+      else if (s.kind === "estimate") { if (s.estimate && typeof s.estimate === "object") c.appendChild(estimateCard(s.estimate)); }
       else if (s.text) c.appendChild(el("p", "", s.text));
     });
     // A draft shown for approval has no PDF yet.
     if (r.pdf) { var pdf = el("a", "btn", "Open the PDF"); pdf.href = r.pdf; openPdf(pdf, r.pdf); c.appendChild(pdf); }
     return c;
   }
+  // ---- Estimate ----
+  // The service works the money out (whole cents) and sends it; the page only draws it, all as text.
+  function cents(c) { return typeof c === "number" && isFinite(c) && c >= 0 ? Math.floor(c) : 0; }
+  function usd(c) { c = cents(c); return "$" + ((c - c % 100) / 100).toLocaleString("en-US") + "." + String(c % 100).padStart(2, "0"); }
+  function estRow(cls, left, right) { return add(el("div", cls), left, right); }
+  // Optional items: while the client can choose (e.choosing), each is a checkbox; ticking asks the service for the total
+  // with that choice (choice.quoteUrl) and draws the card again. Approving sends the choice and the total shown.
+  var choice = { quoteUrl: "", ids: null, totalCents: null };
+  function estimateCard(e) {
+    var box = el("div", "est"); box.setAttribute("role", "group"); box.setAttribute("aria-label", "Estimate");
+    box.appendChild(el("h3", "", "Estimate"));
+    var picking = e.choosing === true && typeof choice.quoteUrl === "string" && choice.quoteUrl.indexOf(API + "/") === 0;
+    if (picking) { choice.ids = Array.isArray(e.chosen) ? e.chosen.slice() : []; choice.totalCents = cents(e.totalCents); }
+    (Array.isArray(e.lines) ? e.lines : []).forEach(function (l, i) {
+      var what = el("span", "", typeof l.what === "string" ? l.what : ""), sub = [l.qty && (l.qty !== "1" || l.unit) ? l.qty : "", l.unit, l.optional ? (e.choosing ? "Optional" : (l.chosen ? "Optional, chosen" : "Optional")) : ""].filter(Boolean).join(" · ");
+      if (sub) what.appendChild(el("small", "", sub));
+      var amt = el("span", "amt"); if (typeof l.amountCents === "number") amt.textContent = usd(l.amountCents); else amt.appendChild(el("span", "tbd", "Price to come"));
+      if (picking && l.optional && typeof l.id === "string") {
+        var lab = el("label"), cb = el("input"); cb.type = "checkbox"; cb.id = "opt-" + i; cb.value = l.id; cb.checked = !!l.chosen; lab.htmlFor = cb.id;
+        cb.addEventListener("change", function () { requote(box); });
+        box.appendChild(add(el("div", "it opt"), add(lab, cb, what), amt));
+      } else box.appendChild(estRow("it", what, amt));
+    });
+    if (picking) box.appendChild(el("div", "note", "Tick the optional items you want. The total includes only what you tick."));
+    if (e.hasTax || e.hasDiscount) box.appendChild(add(el("div", "sums"), estRow("sum", el("span", "", "Subtotal"), el("span", "amt", usd(e.subtotalCents))),
+      e.hasDiscount ? estRow("sum", el("span", "", typeof e.discountLabel === "string" && e.discountLabel ? e.discountLabel : "Discount"), el("span", "amt", "\u2212" + usd(e.discountCents))) : null,
+      e.hasTax ? estRow("sum", el("span", "", typeof e.taxLabel === "string" && e.taxLabel ? e.taxLabel : "Tax"), el("span", "amt", usd(e.taxCents))) : null));
+    var tot = estRow("tot", el("span", "", picking ? "Total with your choices" : "Total"), el("span", "amt", usd(e.totalCents)));
+    if (picking) tot.setAttribute("aria-live", "polite");
+    box.appendChild(tot);
+    if (e.unpriced) box.appendChild(el("div", "note", "Some items aren't priced yet. The total is for the priced items."));
+    var days = typeof e.goodForDays === "number" && e.goodForDays >= 1 ? Math.floor(e.goodForDays) : 0;
+    if (days) box.appendChild(el("div", "note", "Good for " + days + (days === 1 ? " day" : " days") + (typeof e.goodUntil === "string" && e.goodUntil ? ", until " + e.goodUntil : "")));
+    if (typeof e.terms === "string" && e.terms.trim()) box.appendChild(el("div", "terms", e.terms));
+    return box;
+  }
+  function requote(box) {
+    var ids = Array.prototype.map.call(box.querySelectorAll(".opt input:checked"), function (c) { return c.value; });
+    choice.ids = ids; choice.totalCents = null; box.setAttribute("aria-busy", "true");
+    fetch(choice.quoteUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chosen: ids }), referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (b) {
+        if (!b || !b.estimate || typeof b.estimate !== "object") { box.removeAttribute("aria-busy"); return; }
+        var focused = document.activeElement && document.activeElement.id, next = estimateCard(b.estimate);
+        box.replaceWith(next); if (focused) { var f = document.getElementById(focused); if (f) f.focus(); }
+      })
+      .catch(function () { box.removeAttribute("aria-busy"); });
+  }
+  var companyName = "";
+  // "Request changes" under an estimate's approve form. Posts only to the Anthus service.
+  function changesArea(a) {
+    var box = el("details", "changes"), sum = el("summary", "", "Request changes"); box.id = "changes"; box.appendChild(sum);
+    function sentBox(c) { var p = add(el("p", "done", "You asked for changes on " + when(c.at) + ". " + (companyName || "The company") + " has your message."), el("span", "", c.message || "")); p.setAttribute("role", "status"); return p; }
+    if (a.changeRequest) box.appendChild(sentBox(a.changeRequest));
+    var form = el("form"), err = el("p", "err"), lm = el("label", "", "What would you like changed?"), ta = el("textarea"), ln = el("label", "", "Your name "), nm = el("input"), bt = el("button", "", "Send to " + (companyName || "the company"));
+    form.noValidate = true; err.hidden = true; err.setAttribute("role", "alert");
+    lm.htmlFor = "changes-message"; ta.id = "changes-message"; ta.maxLength = 1000; ta.required = true;
+    ln.htmlFor = "changes-name"; ln.appendChild(el("span", "opt", "(optional)")); nm.type = "text"; nm.id = "changes-name"; nm.maxLength = 80; nm.autocomplete = "name"; bt.type = "submit";
+    add(form, err, lm, ta, ln, nm, bt); box.appendChild(form);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (bt.disabled) return;
+      var msg = ta.value.trim();
+      if (!msg) { err.textContent = "Write what you'd like changed."; err.hidden = false; ta.focus(); return; }
+      if (typeof a.changesUrl !== "string" || a.changesUrl.indexOf(API + "/") !== 0) { err.textContent = "This isn't available on this link right now."; err.hidden = false; return; }
+      bt.disabled = true; err.hidden = true;
+      fetch(a.changesUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: msg, name: nm.value.trim(), version: a.version }), referrerPolicy: "no-referrer" })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) {
+          if (r.ok && b && b.ok && b.approval && b.approval.changeRequest) { var old = box.querySelector(".done"); if (old) old.remove(); box.insertBefore(sentBox(b.approval.changeRequest), form); ta.value = ""; bt.disabled = false; return; }
+          if (r.status === 409 && b && b.code === "report_changed") return load({ error: b.error });
+          bt.disabled = false; err.textContent = b && typeof b.error === "string" && b.error ? b.error : "Your message wasn't sent. Try again."; err.hidden = false;
+        }); })
+        .catch(function () { bt.disabled = false; err.textContent = "Couldn't reach Anthus. Check your connection and try again."; err.hidden = false; });
+    });
+    return box;
+  }
+  // The deposit asked for when the client approved an estimate.
+  function depositArea(p) {
+    var c = el("div", "deposit"); c.id = "deposit";
+    c.setAttribute("role", "group"); c.setAttribute("aria-label", "Deposit");
+    add(c, el("p", "dep", "Deposit: " + money(p.amountCents) + " (" + Math.floor(Number(p.percent) || 0) + "% of " + money(p.totalCents) + ")"));
+    if (p.state === "paid") { var d = el("p", "done", "Paid. Thank you."); d.setAttribute("role", "status"); return add(c, d); }
+    if (p.receivedCents > 0) c.appendChild(el("p", "soft", money(p.receivedCents) + " received, " + money(p.leftCents) + " left"));
+    var to = payTo(p.link);
+    if (to) { var a = el("a", "paybtn", "Pay online"); a.href = to.href; a.target = "_blank"; a.rel = "noopener noreferrer"; add(c, a, el("p", "soft", "Opens " + to.host + ", " + companyName + "'s own payment page.")); }
+    if (p.how) add(c, el("h3", "", to ? "Other ways to pay" : "How to pay"), el("p", "", p.how));
+    if (!to && !p.how) c.appendChild(el("p", "", "Contact " + companyName + " to arrange payment."));
+    return c;
+  }
   // ---- Client approval ----
   // Only when the service sends `approval` (the company asked on this link). Without it the page is exactly as before.
-  // The name the client types is only ever set as text. The form only ever posts back to the Anthus service itself.
+  // The name the client types is only ever set as text. The form only ever posts back to the Flyby service itself.
   function when(ms) {
     var t = new Date(Number(ms));
-    return isNaN(t) ? "" : t.toLocaleString("en-US", { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+    return isNaN(t) ? "" : t.toLocaleString("en-US", { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
   }
   function approvedBox(a, gone) {
     var box = el("p", "done", "Approved by " + (a.name || "") + " on " + when(a.at)); box.setAttribute("role", "status");
@@ -133,8 +293,12 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
   }
   function approvalArea(a, note, gone) {
     var area = el("div", "approve"); area.id = "approval";
-    if (a.state === "approved" || a.state === "approved_earlier_version") return add(area, approvedBox(a, gone));
+    if (a.state === "approved" || a.state === "approved_earlier_version") return add(area, approvedBox(a, gone), a.state === "approved" && a.deposit && typeof a.deposit === "object" ? depositArea(a.deposit) : null);
     if (a.state !== "asked") return null;
+    if (a.expired && a.expired.atText) {
+      var ex = el("p", "done old", "This estimate expired on " + a.expired.atText + ". Contact " + (companyName || "the company") + " for an updated estimate."); ex.setAttribute("role", "status");
+      return add(area, ex, a.changesUrl ? changesArea(a) : null);
+    }
     var title = el("h3", "", "Approve this report"); title.id = "approve-title";
     var earlier = a.earlier && a.earlier.name ? el("p", "", a.earlier.name + " approved an earlier version of this report on " + when(a.earlier.at) + ". It has changed since then.") : null;
     var means = el("p", "", a.means || "Approving tells the company that sent this link you have read this report and accept it."); means.id = "approve-means";
@@ -143,9 +307,14 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     var label = el("label", "", "Your full name"); label.htmlFor = "approve-name";
     var input = el("input"); input.type = "text"; input.id = "approve-name"; input.name = "name"; input.required = true; input.maxLength = 80;
     input.autocomplete = "name"; input.setAttribute("autocapitalize", "words"); input.spellcheck = false; input.setAttribute("aria-describedby", "approve-means");
-    var button = el("button", "", "Approve"); button.type = "submit";
-    add(form, label, input, button);
-    add(area, title, earlier, means, err, form);
+    var button = el("button", "", a.button === "Approve estimate" ? "Approve estimate" : "Approve"); button.type = "submit";
+    var mailLabel = null, mail = null;
+    if (a.askEmail) {
+      mailLabel = add(el("label", "", "Your email "), el("span", "opt", "(optional, for a copy of the approved estimate)")); mailLabel.htmlFor = "approve-email";
+      mail = el("input"); mail.type = "email"; mail.id = "approve-email"; mail.name = "email"; mail.maxLength = 200; mail.autocomplete = "email";
+    }
+    add(form, label, input, mailLabel, mail, button);
+    add(area, title, earlier, means, err, form, a.changesUrl ? changesArea(a) : null);
     function problem(text, onField) {
       err.textContent = text; err.hidden = false;
       if (onField) { input.setAttribute("aria-invalid", "true"); input.setAttribute("aria-describedby", "approve-error approve-means"); input.focus(); }
@@ -160,13 +329,19 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
       if (!name) return problem("Enter your name to approve this report.", true);
       if (typeof a.approveUrl !== "string" || a.approveUrl.indexOf(API + "/") !== 0) return problem("Approving isn't available on this link right now.", false);
       clear(); button.disabled = true; form.setAttribute("aria-busy", "true");
-      fetch(a.approveUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, version: a.version }), referrerPolicy: "no-referrer" })
+      var send = { name: name, version: a.version };
+      if (mail && mail.value.trim()) send.email = mail.value.trim();
+      if (a.chooseOptional) {
+        if (choice.totalCents === null) { button.disabled = false; form.removeAttribute("aria-busy"); return problem("The total is being worked out for your choices. Try again in a moment.", false); }
+        send.chosen = choice.ids || []; send.totalCents = choice.totalCents;
+      }
+      fetch(a.approveUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(send), referrerPolicy: "no-referrer" })
         .then(function (r) {
           if (r.status === 404) return unavailable();
           return r.json().catch(function () { return {}; }).then(function (b) {
             var text = b && typeof b.error === "string" && b.error ? b.error : "Something went wrong. Try again.";
             if (r.ok && b && b.approval) { var done = approvalArea(b.approval); if (done) { area.replaceWith(done); done.firstChild.setAttribute("tabindex", "-1"); done.firstChild.focus(); } return; }
-            if (r.status === 409 && b && b.code === "report_changed") return load({ error: text });
+            if (r.status === 409 && b && (b.code === "report_changed" || b.code === "total_changed" || b.code === "bad_chosen")) return load({ error: text });
             button.disabled = false; form.removeAttribute("aria-busy");
             problem(text, r.status === 400);
           });
@@ -176,7 +351,7 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     return area;
   }
   // The company's report colour, if it chose one. Each value must be exactly six hex digits, and is only ever set as a
-  // CSS variable. Anything else is ignored and the page keeps its own ink color.
+  // CSS variable. Anything else is ignored and the page keeps its own purple.
   function look(l) {
     var hex = /^[0-9A-Fa-f]{6}$/;
     if (!l || typeof l !== "object") return;
@@ -230,7 +405,7 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     document.title = "Payment request not available · Anthus";
     show(add(el("header"), el("h1", "", "This payment request is no longer available"), el("p", "soft", "Ask the company that sent it if you have a question.")), reportForm());
   }
-  // "Report this page": a small form at the foot of every payment page. The report goes to Anthus; the page says
+  // "Report this page": a small form at the foot of every payment page. The report goes to Flyby Reports; the page says
   // only that, never more. Nothing is sent until the person presses Send report.
   var REASONS = [["scam", "It looks like a scam or a fake payment page"], ["unknown", "I don't know this company or didn't expect this"], ["other", "Something else is wrong"]];
   function reportForm() {
@@ -261,8 +436,88 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     });
     return box;
   }
+  // ---- Invoices ----
+  // Only when the service sends `invoices`. The service works out every amount (whole cents); the page draws them as text.
+  // "Pay online" opens the company's own page (its address checked again here). "I've paid" posts only to the Anthus
+  // service and marks nothing paid: it tells the company, who confirms it.
+  var CLAIM_WAYS = [["card", "Card"], ["bank", "Bank transfer"], ["check", "Check"], ["cash", "Cash"], ["other", "Other"]];
+  function invoiceCard(x, paidUrl) {
+    var num = typeof x.number === "string" ? x.number : "", c = el("section", "card inv"), h = el("h2", "", "Invoice " + num), slug = "invoice-" + num.replace(/[^A-Za-z0-9-]/g, "");
+    c.id = slug; h.id = slug + "-title"; c.setAttribute("aria-labelledby", h.id);
+    var paid = x.state === "paid", line = paid ? "Paid" : x.dueOn ? (x.overdue ? "Was due " : "Due ") + (x.dueText || "") : "Due on receipt";
+    add(c, el("div", "co", companyName), h, el("p", "due soft" + (x.overdue ? " over" : ""), line + (x.issuedText ? " \u00b7 Issued " + x.issuedText : "")));
+    (Array.isArray(x.lines) ? x.lines : []).forEach(function (l) {
+      var what = el("span", "", typeof l.what === "string" ? l.what : ""), sub = [l.qty && (l.qty !== "1" || l.unit) ? l.qty : "", l.unit].filter(Boolean).join(" ");
+      if (sub) what.appendChild(el("small", "", sub));
+      c.appendChild(estRow("it", what, el("span", "amt", usd(l.amountCents))));
+    });
+    var sums = el("div", "sums");
+    if (x.hasTax || x.hasDiscount) sums.appendChild(estRow("sum", el("span", "", "Subtotal"), el("span", "amt", usd(x.subtotalCents))));
+    if (x.hasDiscount) sums.appendChild(estRow("sum", el("span", "", typeof x.discountLabel === "string" && x.discountLabel ? x.discountLabel : "Discount"), el("span", "amt", "\u2212" + usd(x.discountCents))));
+    if (x.hasTax) sums.appendChild(estRow("sum", el("span", "", typeof x.taxLabel === "string" && x.taxLabel ? x.taxLabel : "Tax"), el("span", "amt", usd(x.taxCents))));
+    if (x.depositCents || x.paymentsCents) sums.appendChild(estRow("sum", el("span", "", "Total"), el("span", "amt", usd(x.totalCents))));
+    if (x.depositCents) sums.appendChild(estRow("sum", el("span", "", "Deposit paid"), el("span", "amt", "\u2212" + usd(x.depositCents))));
+    if (x.paymentsCents) sums.appendChild(estRow("sum", el("span", "", x.depositCents ? "Payments received" : "Paid"), el("span", "amt", "\u2212" + usd(x.paymentsCents))));
+    add(c, sums, estRow("tot", el("span", "", paid ? "Paid in full" : "Amount due"), el("span", "amt", usd(x.dueCents))));
+    if (cents(x.paidCents) > 0 && !paid) {
+      var bar = el("progress"); bar.max = 100; bar.value = Math.min(100, cents(x.percentPaid)); bar.setAttribute("aria-label", "Paid so far");
+      add(c, bar, el("p", "soft", usd(x.paidCents) + " of " + usd(x.totalCents) + " paid"));
+    }
+    if (paid) { var ok = el("p", "done", "Paid. Thank you."); ok.setAttribute("role", "status"); c.appendChild(ok); }
+    else {
+      var to = payTo(x.link);
+      if (x.allowPartial && !cents(x.paidCents)) c.appendChild(el("p", "soft", "You can pay part now."));
+      if (to) { var a = el("a", "paybtn", "Pay online"); a.href = to.href; a.target = "_blank"; a.rel = "noopener noreferrer"; add(c, a, el("p", "soft", "Opens " + companyName + "'s own payment page.")); }
+      if (x.how) add(c, el("h3", "", to ? "Other ways to pay" : "How to pay"), el("p", "", x.how));
+      if (!to && !x.how) c.appendChild(el("p", "", "Contact " + companyName + " to arrange payment."));
+      c.appendChild(claimArea(x, paidUrl, slug));
+    }
+    if (typeof x.notes === "string" && x.notes.trim()) c.appendChild(el("div", "notes", x.notes));
+    // Photos the business put on the invoice (such as a before/after picture).
+    if (Array.isArray(x.photos) && x.photos.length) { var pics = el("div", "pics"); x.photos.forEach(function (ph) { var m = media(ph && typeof ph === "object" && typeof ph.url === "string" && ph.url.indexOf(API + "/") === 0 ? ph : null); if (m) pics.appendChild(m); }); if (pics.firstChild) c.appendChild(pics); }
+    return c;
+  }
+  function claimArea(x, paidUrl, slug) {
+    var wrap = el("div");
+    function toldBox(cl) {
+      var p = add(el("p", "done", "You told " + companyName + " you paid" + (cl.amountCents ? " " + usd(cl.amountCents) : "") + (cl.at ? " on " + when(cl.at) : "") + "."), el("span", "", "They'll confirm it when the payment arrives."));
+      p.setAttribute("role", "status"); return p;
+    }
+    if (x.claim) wrap.appendChild(toldBox(x.claim));
+    var box = el("details", "claim"), form = el("form"), err = el("p", "err");
+    form.noValidate = true; err.hidden = true; err.setAttribute("role", "alert");
+    var la = add(el("label", "", "Amount "), el("span", "opt", "(optional)")), amt = el("input"), lm = el("label", "", "How you paid"), way = el("select"),
+      ln = add(el("label", "", "Note "), el("span", "opt", "(optional)")), note = el("textarea"), bt = el("button", "", "Send to " + (companyName || "the company"));
+    la.htmlFor = amt.id = slug + "-amount"; amt.type = "text"; amt.inputMode = "decimal"; amt.autocomplete = "off"; amt.maxLength = 12; amt.placeholder = (cents(x.dueCents) / 100).toFixed(2);
+    lm.htmlFor = way.id = slug + "-method"; CLAIM_WAYS.forEach(function (w) { var o = el("option", "", w[1]); o.value = w[0]; way.appendChild(o); });
+    ln.htmlFor = note.id = slug + "-note"; note.maxLength = 200; bt.type = "submit";
+    add(form, err, el("p", "soft", "Tell " + companyName + " you've paid. They'll check and mark it paid."), la, amt, lm, way, ln, note, bt);
+    add(box, el("summary", "", "I've paid"), form);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (bt.disabled) return;
+      var raw = amt.value.trim().replace(/^\$/, "").replace(/,/g, ""), m = /^(\d{1,7})(?:\.(\d{1,2}))?$/.exec(raw), body = { invoice: x.id, method: way.value, note: note.value.trim() };
+      if (raw && !m) { err.textContent = "Enter the amount in dollars and cents, like 400.00, or leave it empty."; err.hidden = false; amt.focus(); return; }
+      if (m) body.amountCents = Number(m[1]) * 100 + Number((m[2] || "").padEnd(2, "0"));
+      if (typeof paidUrl !== "string" || paidUrl.indexOf(API + "/") !== 0) { err.textContent = "This isn't available on this link right now."; err.hidden = false; return; }
+      bt.disabled = true; err.hidden = true;
+      fetch(paidUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), referrerPolicy: "no-referrer" })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) {
+          if (r.ok && b && b.ok) {
+            var now = (Array.isArray(b.invoices) ? b.invoices : []).filter(function (i) { return i.id === x.id; })[0];
+            var old = wrap.querySelector(".done"); if (old) old.remove();
+            wrap.insertBefore(toldBox(now && now.claim ? now.claim : { amountCents: body.amountCents || null, at: Date.now() }), box);
+            box.open = false; amt.value = ""; note.value = ""; bt.disabled = false; return;
+          }
+          bt.disabled = false; err.textContent = b && typeof b.error === "string" && b.error ? b.error : "That wasn't sent. Try again."; err.hidden = false;
+        }); })
+        .catch(function () { bt.disabled = false; err.textContent = "Couldn't reach Anthus. Check your connection and try again."; err.hidden = false; });
+    });
+    return add(wrap, box);
+  }
   function draw(d, note) {
     look(d.look);
+    companyName = d.company || "";
     var p = d.payment && typeof d.payment === "object" ? d.payment : null;
     if (d.paymentOnly) {
       if (!p) return payGone();
@@ -270,11 +525,24 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
       return show(add(el("header"), el("div", "co", d.company), el("h1", "", "Payment request")), paymentArea(p, d.company), reportForm());
     }
     document.title = d.job.name + " · " + d.company;
-    var head = add(el("header"), el("div", "co", d.company), el("h1", "", d.job.name), d.job.address ? el("div", "soft", d.job.address) : null);
+    // The company's logo from its report settings, in place of its name; the name when there is none.
+    var logo = null;
+    if (typeof d.logo === "string" && d.logo.indexOf(API + "/") === 0) { logo = el("img", "logo"); logo.src = d.logo; logo.alt = d.company || "Company logo"; }
+    var head = add(el("header"), d.preview ? el("p", "soft", "Preview. This visit isn't counted as your client opening the link.") : null, logo || el("div", "co", d.company), el("h1", "", d.job.name), d.job.address ? el("div", "soft", d.job.address) : null);
     var a = d.approval && typeof d.approval === "object" && d.approval.asked ? d.approval : null, placed = false;
-    var parts = [head].concat(d.reports.map(function (r, i) {
+    choice.quoteUrl = a && a.state === "asked" && a.chooseOptional && typeof a.quoteUrl === "string" ? a.quoteUrl : "";
+    // Invoices first, each its own card, then a way down to the work.
+    var bills = (Array.isArray(d.invoices) ? d.invoices : []).filter(function (x) { return x && typeof x === "object"; }).map(function (x) { return invoiceCard(x, d.paidUrl); });
+    var work = null;
+    if (bills.length && d.reports.length) {
+      var jumpWork = el("a", "", "See the job report and photos"); jumpWork.href = "#";
+      jumpWork.addEventListener("click", function (ev) { ev.preventDefault(); if (work) work.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      bills.push(add(el("p"), jumpWork));
+    }
+    var parts = [head].concat(bills, d.reports.map(function (r, i) {
       var c = report(r);
       if (a && a.report === i) { var area = approvalArea(a, note); if (area) { c.appendChild(area); placed = area.querySelector("form") !== null; } }
+      if (!work) work = c;
       return c;
     }));
     // The payment area, right after the reports (as on the page the service draws); a button at the top jumps to it.
@@ -283,12 +551,28 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
     if (a && a.at && (a.report == null || !d.reports[a.report])) { var gone = approvalArea(a, null, true); if (gone) parts.push(add(el("section", "card"), gone)); }
     // A message from approving that has no form to sit beside (the report changed and there is nothing to approve now).
     if (note && note.error && !placed) { var e = el("p", "err", note.error); e.setAttribute("role", "alert"); head.appendChild(e); }
+    // The gallery: a page of photos at a time ("Show more photos" asks the service for the next page), and "Download all
+    // photos" (one ZIP, or parts when there are many). An older service sends only `photos`, all at once.
+    var total = typeof d.photosTotal === "number" ? d.photosTotal : d.photos.length, getAll = downloadArea(d.downloadAll);
     if (d.photos.length) {
-      var g = el("div", "grid");
-      d.photos.forEach(function (p) { var a = el("a"), i = el("img"); a.href = p.url; i.loading = "lazy"; i.alt = p.caption || "Job photo"; i.src = p.url; a.appendChild(i); enlarge(a, p.url, p.caption); g.appendChild(a); });
-      parts.push(add(el("section", "card"), el("h2", "", "Photos"), el("div", "soft", d.photos.length + " from this job"), g));
-    }
-    if (!d.reports.length && !d.photos.length && !p) parts.push(add(el("section", "card"), el("p", "soft", "Nothing has been shared for this job yet. Reports appear here once they're finished.")));
+      var g = el("div", "grid gal"), shownCount = 0, moreRow = el("p"), moreBtn = el("button", "btn", "Show more photos"), moreNote = el("span", "soft");
+      var addTiles = function (list) { list.forEach(function (ph) { var t = tile(ph); if (t) { g.appendChild(t); shownCount++; } }); moreNote.textContent = " Showing " + shownCount.toLocaleString("en-US") + " of " + total.toLocaleString("en-US"); };
+      var next = typeof d.photosNext === "string" && d.photosNext.indexOf(API + "/") === 0 ? d.photosNext : null;
+      addTiles(d.photos);
+      moreBtn.type = "button";
+      moreBtn.addEventListener("click", function () {
+        if (!next || moreBtn.disabled) return;
+        moreBtn.disabled = true; moreBtn.textContent = "Loading…";
+        fetch(next, { referrerPolicy: "no-referrer" }).then(function (r) { if (!r.ok) throw new Error("gone"); return r.json(); })
+          .then(function (pg) { var first = g.children.length; addTiles(Array.isArray(pg.photos) ? pg.photos : []); next = typeof pg.next === "string" && pg.next.indexOf(API + "/") === 0 ? pg.next : null;
+            if (!next) moreRow.remove(); var f = g.children[first] && g.children[first].querySelector("a"); if (f) f.focus(); })
+          .catch(function () { moreNote.textContent = " Those photos couldn't load. Try again."; })
+          .then(function () { moreBtn.disabled = false; moreBtn.textContent = "Show more photos"; });
+      });
+      add(moreRow, moreBtn, moreNote);
+      parts.push(add(el("section", "card"), el("h2", "", "Photos"), el("div", "soft", total.toLocaleString("en-US") + " from this job"), getAll, g, next ? moreRow : null));
+    } else if (getAll) parts.push(add(el("section", "card"), el("h2", "", "Photos"), getAll));
+    if (!d.reports.length && !d.photos.length && !p && !bills.length) parts.push(add(el("section", "card"), el("p", "soft", "Nothing has been shared for this job yet. Reports appear here once they're finished.")));
     if (p) parts.push(reportForm());
     show.apply(null, parts);
   }
@@ -296,7 +580,9 @@ footer{margin-top:32px;text-align:center;font-size:13px;color:var(--soft)}
   // A job's link (40 hex), or a payment link: "<company>-<CODE>" (12 letters and digits; the company part is only for people).
   if (!/^[a-f0-9]{40}$/.test(code) && !/^([A-Za-z0-9-]{0,80}-)?[A-Za-z0-9]{12}$/.test(code)) return unavailable();
   function load(note) {
-    return fetch(API + "/s/" + code + ".json", { referrerPolicy: "no-referrer", cache: note ? "no-store" : "default" })
+    // The contractor's preview (?preview=<key> before the #): passed on, so the visit isn't counted as the client's.
+    var pv = (location.search.match(/[?&]preview=([a-f0-9]{16,64})(&|$)/) || [])[1];
+    return fetch(API + "/s/" + code + ".json" + (pv ? "?preview=" + pv : ""), { referrerPolicy: "no-referrer", cache: note ? "no-store" : "default" })
       .then(function (r) { if (r.status === 410) throw new Error("payment"); if (r.status === 429) throw new Error("tries"); if (!r.ok) throw new Error("gone"); return r.json(); })
       .then(function (d) { draw(d, note); if (note) { var f = document.getElementById("approve-name") || document.getElementById("approval"); if (f) f.scrollIntoView({ block: "center" }); } })
       .catch(function (e) {
