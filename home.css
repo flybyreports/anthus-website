@@ -958,3 +958,73 @@ section.also { padding-top: 72px; padding-bottom: 80px; }
 section.also + .tour { padding-top: 80px; }
 @media (max-width: 700px) { section.also { padding-top: 48px; padding-bottom: 56px; } section.also + .tour { padding-top: 56px; } }
 #features .frows { margin-top: 0; }
+
+/* ===== Material 3 alignment layer (31 December 2026) =====
+   Spacing: 8dp grid; section padding 96 desktop / 64 phone.
+   Shape: full for buttons, 16 for cards (Large), 28 for big panels (Extra large).
+   Type: M3 roles. Display L 57, Display M 45, Display S 36, Headline L 32, Headline M 28,
+   Title L 22, Title M 16, Body L 16, Body M 14, Body S 12, Label L 14. */
+:root { --sec: 96px; --r-card: 16px; --r-panel: 28px; }
+@media (max-width: 700px) { :root { --sec: 64px; } }
+
+/* Section rhythm */
+section.how, section.approach, section.gear, section.also, section.qa, section.contact, .tour, .pricing { padding-top: var(--sec) !important; padding-bottom: var(--sec) !important; }
+.sample-in { padding-top: var(--sec) !important; padding-bottom: var(--sec) !important; }
+#features.features { padding-top: var(--sec) !important; padding-bottom: var(--sec) !important; }
+#features .frows { margin-bottom: 0 !important; gap: var(--sec) !important; }
+section.also + .tour { padding-top: var(--sec) !important; }
+.cta-in { padding-top: 72px; padding-bottom: 72px; }
+.hero-photo { margin-bottom: 0 !important; }
+.page-head.big + .hero-photo { margin-top: 40px; }
+.page-head.big + .hero-photo + .sample { margin-top: var(--sec) !important; }
+.how { margin-top: 0 !important; }
+.how-head { margin-bottom: 48px !important; }
+.contact { margin-top: 0 !important; border-top: 0 !important; }
+.hp-sec { padding-top: 48px !important; padding-bottom: 48px !important; }
+@media (max-width: 700px) { .hp-sec { padding-top: 32px !important; padding-bottom: 32px !important; } .cta-in { padding-top: 56px; padding-bottom: 56px; } }
+
+/* Buttons: small 40 (Label L 14) and medium 56 (Title M 16) */
+.btn { min-height: 56px; padding: 0 28px; font-size: 16px; font-weight: 500; border-radius: 999px; }
+.btn.sm, .nav a.nav-signin, .nav a { min-height: 40px; font-size: 14px; }
+.btn.sm { padding: 0 20px; }
+.vote button, .contact button, .contact form button { min-height: 56px; font-size: 16px; border-radius: 999px; }
+
+/* Shape */
+.plan, .includes li, .also-grid li, .hp-groups > li, .hp-tip, .example, .hp-way, .figure.mini, figure.mini, .hp-tiles a, .hp-results ul { border-radius: var(--r-card) !important; }
+.includes, .hp-duo, .hero-photo, .hp-help, .office-band, .vote-card { border-radius: var(--r-panel) !important; }
+
+/* Type: headings */
+.hero h1, .page-head h1, .pricing h1, .hp-hero h1, .page-head.big h1 { font-size: 57px !important; line-height: 64px !important; letter-spacing: -0.25px !important; }
+.features-head h2, .how-head h2, .approach-head h2, .cta h2 { font-size: 45px !important; line-height: 52px !important; }
+.sample h2, .tour .tour-text h2, .pricing h2, .vote-head h2, .gear-copy h2, .also h2, .contact h2, .offer h2, .hp-help h2, .hp-sec > header h2, .frow-text h3 { font-size: 36px !important; line-height: 44px !important; }
+.hp-groups h2, .plan h3, .hp-duo-text h2, .hp-sec h3, .qa h2 + p, .also-grid b { font-size: 22px; line-height: 28px; }
+.hp-groups h2, .plan h3, .hp-duo-text h2, .hp-sec h3 { font-weight: 500; }
+.also-grid b { font-size: 16px; line-height: 24px; }
+@media (max-width: 700px) {
+  .hero h1, .page-head h1, .pricing h1, .hp-hero h1, .page-head.big h1 { font-size: 36px !important; line-height: 44px !important; }
+  .features-head h2, .how-head h2, .approach-head h2, .cta h2 { font-size: 32px !important; line-height: 40px !important; }
+  .sample h2, .tour .tour-text h2, .pricing h2, .vote-head h2, .gear-copy h2, .also h2, .contact h2, .offer h2, .hp-help h2, .hp-sec > header h2, .frow-text h3 { font-size: 28px !important; line-height: 36px !important; }
+}
+/* Type: lead, body, small */
+.pitch .sub, .ph-sub, .hp-hero .lead, .pricing-head p, .offer p { font-size: 22px !important; line-height: 30px !important; }
+@media (max-width: 700px) { .pitch .sub, .ph-sub, .hp-hero .lead, .pricing-head p, .offer p { font-size: 16px !important; line-height: 24px !important; } }
+.sample-text p, .gear-copy p, .frow-text p:not(.eyebrow), .frow-link a, .hp-duo-text p, .hp-groups li, .qa summary, .qa p, .also-grid span, .contact p, .vote-head p, .hp-body, .hp-body p, .hp-body li, main > p, main li, details summary, details p, .includes li { font-size: 16px !important; line-height: 24px; }
+.plan p, .plans-note, .small, .hp-near, .hp-way-note, .opt-note, label, .contact label, .vote label, .cta-get span, .hp-duo-foot { font-size: 14px !important; }
+figcaption, .hp-shot figcaption, .gear-img figcaption { font-size: 12px !important; }
+.nav a, .bar a { font-size: 14px; }
+
+/* Feature feedback card (Help) */
+.vote.vote-card { display: block; width: min(760px, 100% - 2 * var(--gutter)); margin: var(--sec) auto; padding: 40px; border-top: 0; background: var(--card); box-shadow: var(--lift); text-align: center; }
+.vote-card .vote-icon { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 28px; margin-bottom: 16px; }
+.vote-card .vote-head { margin: 0 auto 24px; max-width: 520px; }
+.vote-card .vote-head h2 { margin-bottom: 8px; }
+.vote-card form { text-align: left; }
+.vote-card textarea, .vote-card input[type=email] { border-radius: 12px !important; }
+.vote-card .vote-row { align-items: flex-end; }
+.vote-card .vote-row .vmail { flex: 1 1 260px; }
+@media (max-width: 700px) { .vote.vote-card { padding: 28px 20px; } }
+.hero-photo.home-photo { margin-bottom: var(--sec) !important; }
+.plan p.price { font-size: 36px !important; line-height: 44px; }
+.plan p.price span { font-size: 14px !important; }
+.plan p.who { font-size: 16px !important; }
+@media (max-width: 700px) { .plan p.price { font-size: 32px !important; line-height: 40px; } }
