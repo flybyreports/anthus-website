@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=build,close,computer,description,group,help,photo_camera,rocket_launch,search,smartphone,wifi_off&display=block">
-<link rel="stylesheet" href="home.css?v=70"><link rel="stylesheet" href="help.css?v=13">
+<link rel="stylesheet" href="home.css?v=71"><link rel="stylesheet" href="help.css?v=14">
 <link rel="canonical" href="https://anthusapp.com/help.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
@@ -30,9 +30,9 @@
 </header>
 
 <main>
-<section class="hp-hero">
+<section class="hp-hero" id="hp-top">
   <h1>How can we help?</h1>
-  <p class="lead">Find answers about jobs, reports, sharing, your team, your account and Anthus Office.</p>
+  <p class="lead">Find answers about jobs, reports, your team, your account and Anthus Office.</p>
   <div class="hp-search" role="search">
     <span class="ms" aria-hidden="true">search</span>
     <label for="hp-q" class="sr">Search help</label>
@@ -41,14 +41,6 @@
   </div>
   <p class="hp-eg" id="hp-eg">Try: <button type="button" data-q="export a report">export a report</button> <button type="button" data-q="no signal">no signal</button> <button type="button" data-q="cancel plan">cancel plan</button></p>
   <div id="hp-results" class="hp-results" aria-live="polite"></div>
-  <div class="hp-ways" aria-labelledby="ways-h">
-    <h2 id="ways-h">One Anthus account. Two ways to work.</h2>
-    <div class="hp-ways-grid">
-      <div class="hp-way"><span class="ms" aria-hidden="true">smartphone</span><h3>Anthus mobile app</h3><p>Capture photos, use Walk &amp; Talk, document jobs and create reports in the field.</p><a class="btn primary sm" href="https://play.google.com/store/apps/details?id=com.flybyreports.app">Get the app</a><p class="hp-way-note">On Google Play. iPhone and iPad app coming soon.</p></div>
-      <div class="hp-way"><span class="ms" aria-hidden="true">computer</span><h3>Anthus Office</h3><p>Manage jobs, assign visits, review reports and coordinate your team from your computer.</p><a class="btn dark sm" href="https://app.anthusapp.com/">Sign in to Office</a><p class="hp-way-note"><a href="#office">How Anthus Office works</a></p></div>
-    </div>
-    <p class="hp-ways-foot">Use the same Anthus account on both. New to Anthus? <a href="https://app.anthusapp.com/signup/">Create your company on the web</a> or in the mobile app.</p>
-  </div>
   <ul class="hp-groups six" aria-label="Help topics">
     <li><span class="ms" aria-hidden="true">rocket_launch</span><h2>Getting started</h2><ul><li><a href="#start">Create your company and sign in</a></li><li><a href="#first-report">Make your first report</a></li></ul></li>
     <li><span class="ms" aria-hidden="true">photo_camera</span><h2>Jobs and photos</h2><ul><li><a href="#photos">Add a job, photos and paperwork</a></li><li><a href="#share">Share chosen photos</a></li></ul></li>
@@ -57,19 +49,26 @@
     <li><span class="ms" aria-hidden="true">group</span><h2>Account and billing</h2><ul><li><a href="#plans">Plans, trials and canceling</a></li><li><a href="#plan-missing">My plan is not showing</a></li><li><a href="#questions">Common questions</a></li></ul></li>
     <li><span class="ms" aria-hidden="true">build</span><h2>Troubleshooting</h2><ul><li><a href="#no-code">I didn't get my sign-in code</a></li><li><a href="#sync-waiting">My work is waiting to sync</a></li><li><a href="#offline">Working offline</a></li></ul></li>
   </ul>
-  <p class="hp-near">Can't find it? <a href="#contact-support">Contact support</a> · <a href="#guides">Guides and templates</a> · <a href="#next">Suggest a feature</a></p>
+  <div class="hp-ways hp-ways-compact" aria-labelledby="ways-h">
+    <h2 id="ways-h">One Anthus account. Two ways to work.</h2>
+    <div class="hp-ways-grid">
+      <div class="hp-way"><span class="ms" aria-hidden="true">smartphone</span><div><h3>Anthus mobile app</h3><p>Capture photos, use Walk &amp; Talk and create reports in the field. On Google Play; iPhone and iPad app coming soon.</p></div></div>
+      <div class="hp-way"><span class="ms" aria-hidden="true">computer</span><div><h3>Anthus Office</h3><p>Manage jobs, assign visits, review reports and coordinate your team from your computer. <a href="#office">How Office works</a></p></div></div>
+    </div>
+    <p class="hp-ways-foot">Use the same account on both. New to Anthus? <a href="https://app.anthusapp.com/signup/">Create your company on the web</a> or in the mobile app.</p>
+  </div>
+  <p class="hp-near">Can't find it? Search above, or see <a href="#questions">common questions</a> and <a href="#guides">guides and templates</a>.</p>
 </section>
 <nav class="hp-sub" aria-label="Help topics"><div class="hp-sub-in">
   <div class="hp-mini" role="search"><span class="ms" aria-hidden="true">search</span><label for="hp-q2" class="sr">Search help</label><input id="hp-q2" type="search" placeholder="Search help" autocomplete="off" aria-controls="hp-results2"></div>
+  <a href="#hp-top">All topics</a>
   <a href="#start">Getting started</a>
   <a href="#photos">Jobs and photos</a>
   <a href="#report">Reports</a>
-  <a href="#office">Office</a>
-  <a href="#team">Team</a>
-  <a href="#plans">Plans</a>
+  <a href="#office">Office and team</a>
+  <a href="#plans">Account and billing</a>
   <a href="#troubleshooting">Troubleshooting</a>
   <a href="#questions">Questions</a>
-  <a href="#contact-support">Contact</a>
 </div><div id="hp-results2" class="hp-results hp-results2" aria-live="polite"></div></nav>
 
 <section class="hp-quick" id="first-report" aria-labelledby="quick-h">
@@ -385,7 +384,7 @@
     photos: ['photo'], photo: ['photo'], pictures: ['photo'], login: ['sign in', 'code'], password: ['code', 'password'], code: ['code'],
     office: ['office'], web: ['office', 'web'], computer: ['office', 'computer'], color: ['color'], colour: ['color'], logo: ['logo'],
     signature: ['sign-off'], team: ['team', 'teammate'], crew: ['crew', 'team'], delete: ['delete', 'remove'], fix: ['fix', 'reopen'], edit: ['edit', 'change'] };
-  var STOP = { a: 1, an: 1, the: 1, to: 1, i: 1, my: 1, how: 1, do: 1, in: 1, on: 1, of: 1, for: 1, is: 1, can: 1, and: 1 };
+  var STOP = { a: 1, an: 1, the: 1, to: 1, i: 1, my: 1, how: 1, do: 1, in: 1, on: 1, of: 1, for: 1, is: 1, can: 1, and: 1, missing: 1, lost: 1, get: 1, got: 1, not: 1, didnt: 1, "didn't": 1, cant: 1, "can't": 1, wont: 1, "won't": 1, help: 1, with: 1 };
   function esc(x) { return x.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function search(v) {
     v = v.trim().toLowerCase(); if (!v) return null;
@@ -393,6 +392,7 @@
     var hits = items.map(function (it) {
       var title = it.title.toLowerCase(), lead = it.lead.toLowerCase(), low = it.text.toLowerCase(), score = 0, first = null;
       if (title.indexOf(v) > -1) score += 20;
+      if (it.sub) score += 2;
       for (var i = 0; i < words.length; i++) {
         var w = words[i], alts = SYN[w] || [w], best = 0;
         for (var k = 0; k < alts.length; k++) {

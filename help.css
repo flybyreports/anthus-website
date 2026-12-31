@@ -221,3 +221,20 @@ html { scroll-padding-top: 150px; }
 @media (max-width: 600px) { .hp-mini input { width: 140px; } }
 .hp-results2 .snip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hp-results2 ul { max-height: 60vh; overflow-y: auto; }
+
+/* Help preview, pass 2: compact two-ways strip below topics, rail fits, tidy articles */
+.hp-ways-compact { margin-top: 28px; max-width: 980px; }
+.hp-ways-compact > h2 { font-size: 20px; margin-bottom: 12px; }
+.hp-ways-compact .hp-way { flex-direction: row; gap: 14px; padding: 16px 18px; border-radius: 18px; }
+.hp-ways-compact .hp-way .ms { flex: none; margin: 0; width: 36px; height: 36px; font-size: 20px; }
+.hp-ways-compact .hp-way h3 { font-size: 16px; margin: 0 0 2px; }
+.hp-ways-compact .hp-way p { margin: 0; font-size: 14.5px; }
+.hp-ways-compact .hp-way p a { color: var(--fg); font-weight: 500; text-underline-offset: 3px; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+.hp-ways-compact .hp-ways-foot { font-size: 14px; margin-top: 10px; }
+.hp-hero:has(.hp-groups.six) { padding-top: 56px; }
+.hp-hero:has(.hp-groups.six) h1 { font-size: 46px; }
+.hp-groups.six { margin-top: 32px; }
+.hp-sub-in:has(.hp-mini) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); padding-right: 32px; }
+@media (min-width: 1180px) { .hp-sub-in:has(.hp-mini) { -webkit-mask-image: none; mask-image: none; padding-right: 6px; justify-content: center; } }
+.hp-body .hp-tip { clear: both; }
+.hp-body:has(.hp-shot)::after { content: ""; display: block; clear: both; }
