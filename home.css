@@ -1031,3 +1031,9 @@ figcaption, .hp-shot figcaption, .gear-img figcaption { font-size: 12px !importa
 /* Pages whose main is narrow (legal, API): the yellow band sits right after main */
 main + section.cta { margin-top: var(--sec); }
 main + section.cta + .brandfoot { margin-top: 0; }
+
+/* Office sign in sits beside Get the app on desktop (1 Jan 2027) */
+@media (min-width: 1001px) {
+  .bar-in { position: relative; }
+  .nav a.nav-signin { position: absolute; top: 50%; right: 132px; transform: translateY(-50%); margin-left: 0; }
+}
