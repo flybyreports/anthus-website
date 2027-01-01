@@ -1028,3 +1028,6 @@ figcaption, .hp-shot figcaption, .gear-img figcaption { font-size: 12px !importa
 .plan p.price span { font-size: 14px !important; }
 .plan p.who { font-size: 16px !important; }
 @media (max-width: 700px) { .plan p.price { font-size: 32px !important; line-height: 40px; } }
+/* Pages whose main is narrow (legal, API): the yellow band sits right after main */
+main + section.cta { margin-top: var(--sec); }
+main + section.cta + .brandfoot { margin-top: 0; }
