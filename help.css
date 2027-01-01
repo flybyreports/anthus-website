@@ -269,3 +269,5 @@ html:has(.hp-sub) { scroll-padding-top: 156px; }
 }
 /* Phones: the topic bar matches the main nav's width */
 @media (max-width: 700px) { .hp-sub-center .hp-sub-in { width: calc(100% - 16px); max-width: none; } }
+/* No divider line touching the topic bar; give the first section room below it */
+.hp-sub + .hp-sec { border-top: 0; margin-top: 16px; }
