@@ -267,3 +267,5 @@ html:has(.hp-sub) { scroll-padding-top: 156px; }
   html:has(.hp-sub) { scroll-padding-top: 148px; }
   .hp-sub-center .hp-sub-in { -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent); }
 }
+/* Phones: the topic bar matches the main nav's width */
+@media (max-width: 700px) { .hp-sub-center .hp-sub-in { width: calc(100% - 16px); max-width: none; } }
