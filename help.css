@@ -261,3 +261,9 @@ html { scroll-padding-top: 150px; }
 .hp-sub-center .hp-sub-in > a:last-child { margin-right: auto; }
 .hp-search .hp-clear .ms { position: static; left: auto; top: auto; transform: none; color: var(--fg); font-size: 22px; }
 .hp-sub-center .hp-sub-in { width: fit-content; max-width: min(var(--wrap), 100% - 2 * var(--gutter)); }
+/* Topic bar: tapped topics land below the header and the bar */
+html:has(.hp-sub) { scroll-padding-top: 156px; }
+@media (max-width: 760px) {
+  html:has(.hp-sub) { scroll-padding-top: 148px; }
+  .hp-sub-center .hp-sub-in { -webkit-mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent); }
+}

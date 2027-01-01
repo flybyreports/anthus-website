@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=build,close,computer,description,group,help,lightbulb,photo_camera,rocket_launch,search,smartphone,wifi_off&display=block">
-<link rel="stylesheet" href="home.css?v=72"><link rel="stylesheet" href="help.css?v=20">
+<link rel="stylesheet" href="home.css?v=72"><link rel="stylesheet" href="help.css?v=21">
 <link rel="canonical" href="https://anthusapp.com/help.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anthus">
@@ -426,16 +426,25 @@
   out.addEventListener('click', open); if (out2) out2.addEventListener('click', open);
   if (out2) document.addEventListener('click', function (e) { if (!e.target.closest('.hp-sub')) out2.innerHTML = ''; });
   var start = new URLSearchParams(location.search).get('q'); if (start) { q.value = start; run(); }
-  // Topic bar: mark the section you are reading.
+  // Topic bar: mark the topic you are reading and keep its chip in view.
+  var bar = document.querySelector('.hp-sub-in');
   var links = [].slice.call(document.querySelectorAll('.hp-sub a'));
-  if (!('IntersectionObserver' in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (a) { var on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); });
-    });
-  }, { rootMargin: '-40% 0px -55% 0px' });
-  [].forEach.call(document.querySelectorAll('.hp-sec, .hp-quick, .hp-help'), function (s) { if (s.id) io.observe(s); });
+  var byId = {}; links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var secs = [], cur = null;
+  [].forEach.call(document.querySelectorAll('.hp-sec[id], .hp-help[id]'), function (s) { if (byId[s.id]) cur = byId[s.id]; if (cur) secs.push([s, cur]); });
+  var shown = null, tick = false;
+  function spy() {
+    tick = false;
+    var line = bar.getBoundingClientRect().bottom + 120, hit = null;
+    for (var k = 0; k < secs.length; k++) { if (secs[k][0].getBoundingClientRect().top <= line) hit = secs[k][1]; else break; }
+    var nav = bar.parentNode; if (nav.getBoundingClientRect().top > 160) hit = byId['hp-top'];
+    if (hit === shown) return; shown = hit;
+    links.forEach(function (a) { a.classList.toggle('on', a === hit); if (a === hit) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (hit && bar.scrollWidth > bar.clientWidth) { var br = bar.getBoundingClientRect(), hr = hit.getBoundingClientRect(); bar.scrollTo({ left: bar.scrollLeft + (hr.left - br.left) - (br.width - hr.width) / 2, behavior: 'smooth' }); }
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener('resize', function () { shown = undefined; spy(); });
+  spy();
 })();
 </script>
 <script>
